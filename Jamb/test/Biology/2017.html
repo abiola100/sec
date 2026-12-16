@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Biology.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2017  JAMB: BIOLOGY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2017 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   
+   
+    
+    const quizData = [
+  { question: "1. The association between a termite and the cellulose-digesting protozoans in its gut is an example of?", a: "Commensalism", b: "Parasitism", c: "Saprophytism", d: "Mutualism", correct: "d", explanation: "This is a mutualistic relationship where both organisms benefit. The termite provides a home and food for the protozoans, and the protozoans digest cellulose, making nutrients available to both." },
+  { question: "2. The part of the ear responsible for balancing is the?", a: "Cochlea", b: "Eustachian tube", c: "Semi-circular canals", d: "Ossicles", correct: "c", explanation: "The semi-circular canals in the inner ear contain fluid and hair cells that detect movement, helping to maintain balance and equilibrium." },
+  { question: "3. In a plant cell, the structure that controls the passage of substances into and out of the cell is the?", a: "Cell wall", b: "Cell membrane", c: "Nucleus", d: "Cytoplasm", correct: "b", explanation: "The cell membrane is a semi-permeable barrier that regulates the movement of substances into and out of the cell." },
+  { question: "4. The process by which a single stock with desirable qualities is artificially propagated is known as?", a: "Grafting", b: "Layering", c: "Budding", d: "Vegetative propagation", correct: "d", explanation: "Vegetative propagation is the artificial propagation of plants using vegetative parts like stems or roots to maintain desirable traits." },
+  { question: "5. Which of the following is a characteristic of the animal kingdom?", a: "Presence of chloroplasts", b: "Ability to photosynthesize", c: "Heterotrophic mode of nutrition", d: "Cell walls made of cellulose", correct: "c", explanation: "Animals are heterotrophic; they cannot make their own food and must feed on other organisms for energy." },
+  { question: "6. The blood vessel that carries blood from the lungs to the heart is the?", a: "Pulmonary artery", b: "Pulmonary vein", c: "Aorta", d: "Vena cava", correct: "b", explanation: "The pulmonary vein carries oxygenated blood from the lungs to the left atrium of the heart." },
+  { question: "7. In an ecosystem, the least efficient energy transfer link between producers and consumers is?", a: "Primary consumers", b: "Secondary consumers", c: "Decomposers", d: "Tertiary consumers", correct: "d", explanation: "Energy transfer efficiency decreases up the food chain; tertiary consumers receive the least energy." },
+  { question: "8. The F1 generation in a genetic cross is known to be?", a: "The first filial generation", b: "The second filial generation", c: "The parental generation", d: "The hybrid generation", correct: "a", explanation: "The F1 generation is the first filial generation resulting from a cross between two parental organisms." },
+  { question: "9. Which of the following is a method of conserving natural resources?", a: "Deforestation", b: "Overgrazing", c: "Establishing game reserves", d: "Industrial pollution", correct: "c", explanation: "Establishing game reserves helps to protect wildlife and their habitats from destruction and poaching." },
+  { question: "10. The part of the flower that develops into the seed after fertilization is the?", a: "Ovary", b: "Ovule", c: "Style", d: "Stigma", correct: "b", explanation: "After fertilization, the ovule develops into the seed, while the ovary becomes the fruit." },
+  { question: "11. The process by which plants manufacture their food using sunlight is called?", a: "Photosynthesis", b: "Chemosynthesis", c: "Respiration", d: "Transpiration", correct: "a", explanation: "Photosynthesis is the process where green plants use sunlight to synthesize food from carbon dioxide and water." },
+  { question: "12. Which of the following is a primary consumer in a grassland ecosystem?", a: "Grass", b: "Lion", c: "Grasshopper", d: "Snake", correct: "c", explanation: "Grasshoppers are herbivores that feed on producers like grass, making them primary consumers." },
+  { question: "13. The part of the human brain responsible for controlling voluntary actions is the?", a: "Cerebellum", b: "Medulla oblongata", c: "Cerebrum", d: "Hypothalamus", correct: "c", explanation: "The cerebrum controls voluntary actions such as movement, speech, and reasoning." },
+  { question: "14. In genetics, the term 'phenotype' refers to?", a: "The genetic makeup of an organism", b: "The physical appearance of an organism", c: "The number of chromosomes", d: "The recessive traits only", correct: "b", explanation: "Phenotype refers to the observable physical traits resulting from genotype and environment." },
+  { question: "15. Which of the following is a method of asexual reproduction in animals?", a: "Fertilization", b: "Budding", c: "Pollination", d: "Conjugation", correct: "b", explanation: "Budding is an asexual method where a new organism develops from an outgrowth of the parent." },
+  { question: "16. The blood vessels that carry blood away from the heart are called?", a: "Veins", b: "Arteries", c: "Capillaries", d: "Venules", correct: "b", explanation: "Arteries transport blood away from the heart under high pressure to different parts of the body." },
+  { question: "17. In the nitrogen cycle, the conversion of atmospheric nitrogen into nitrates is called?", a: "Denitrification", b: "Nitrification", c: "Nitrogen fixation", d: "Ammonification", correct: "c", explanation: "Nitrogen fixation converts atmospheric nitrogen into a usable form like ammonia or nitrates by bacteria." },
+  { question: "18. Which of the following is a characteristic of insects?", a: "Two pairs of antennae", b: "Three pairs of legs", c: "Four pairs of wings", d: "Presence of internal skeleton", correct: "b", explanation: "Insects have three body parts and three pairs of jointed legs, making them distinct among arthropods." },
+  { question: "19. The part of the flower that produces pollen grains is the?", a: "Stigma", b: "Anther", c: "Filament", d: "Ovary", correct: "b", explanation: "The anther produces pollen grains, which contain the male gametes of flowering plants." },
+  { question: "20. The process by which water moves through a semi-permeable membrane from a region of high concentration to low concentration is called?", a: "Diffusion", b: "Osmosis", c: "Active transport", d: "Plasmolysis", correct: "b", explanation: "Osmosis is the diffusion of water through a semi-permeable membrane from high to low water concentration." },
+  { question: "21. The organ responsible for the production of bile in mammals is the?", a: "Gall bladder", b: "Liver", c: "Pancreas", d: "Stomach", correct: "b", explanation: "The liver produces bile, which helps in the emulsification of fats during digestion." },
+  { question: "22. Which of the following is a decomposer in an ecosystem?", a: "Grass", b: "Hawk", c: "Fungus", d: "Rabbit", correct: "c", explanation: "Fungi act as decomposers, breaking down dead organisms into simpler substances for nutrient recycling." },
+  { question: "23. The part of the mammalian eye that contains light-sensitive cells is the?", a: "Cornea", b: "Lens", c: "Retina", d: "Iris", correct: "c", explanation: "The retina contains photoreceptor cells (rods and cones) that detect light and send visual signals to the brain." },
+  { question: "24. In humans, the number of chromosomes in each gamete is?", a: "46", b: "23", c: "44", d: "22", correct: "b", explanation: "Gametes contain 23 chromosomes, half of the total in somatic cells, to ensure the correct number after fertilization." },
+  { question: "25. Which of the following is a method of preserving food by removing water content?", a: "Refrigeration", b: "Canning", c: "Dehydration", d: "Pasteurization", correct: "c", explanation: "Dehydration removes water, preventing microbial growth and extending food shelf life." },
+  { question: "26. The process by which green plants respond to touch is called?", a: "Phototropism", b: "Geotropism", c: "Thigmotropism", d: "Hydrotropism", correct: "c", explanation: "Thigmotropism is the movement of plants in response to touch, seen in climbing plants like vines." },
+  { question: "27. In a food chain, the initial source of energy is always the?", a: "Producer", b: "Sun", c: "Primary consumer", d: "Soil nutrients", correct: "b", explanation: "The sun is the ultimate energy source for all ecosystems; producers convert sunlight into chemical energy." },
+  { question: "28. Which of the following pairs represents a parasitic relationship?", a: "Tick and cow", b: "Bee and flower", c: "Lichen on a tree", d: "Nitrogen-fixing bacteria and legumes", correct: "a", explanation: "A tick feeds on a cow's blood, benefiting itself while harming the host—an example of parasitism." },
+  { question: "29. The part of the kidney where urine is collected before passing to the ureter is the?", a: "Glomerulus", b: "Pelvis", c: "Bowman's capsule", d: "Loop of Henle", correct: "b", explanation: "The renal pelvis collects urine and channels it into the ureter for excretion." },
+  { question: "30. In genetics, when two heterozygous individuals are crossed, the expected genotypic ratio is?", a: "3:1", b: "1:2:1", c: "9:3:3:1", d: "1:1", correct: "b", explanation: "A cross between two heterozygotes (Aa × Aa) produces a genotypic ratio of 1AA : 2Aa : 1aa." },
+  { question: "31. The type of fruit that develops from a single flower with multiple pistils is called?", a: "Simple fruit", b: "Aggregate fruit", c: "Multiple fruit", d: "Fleshy fruit", correct: "b", explanation: "Aggregate fruits form from a single flower with many pistils, like strawberries or raspberries." },
+  { question: "32. Which of the following is a function of the mammalian skeleton?", a: "Protein synthesis", b: "Hormone production", c: "Support and protection", d: "Blood circulation", correct: "c", explanation: "The skeleton provides body support, protects vital organs, and allows movement." },
+  { question: "33. The process by which white blood cells engulf and destroy bacteria is known as?", a: "Phagocytosis", b: "Pinocytosis", c: "Dialysis", d: "Osmosis", correct: "a", explanation: "Phagocytosis is when white blood cells engulf and digest bacteria as part of immune defense." },
+  { question: "34. In plants, the tissue responsible for the transport of organic nutrients is the?", a: "Xylem", b: "Phloem", c: "Epidermis", d: "Cambium", correct: "b", explanation: "Phloem transports dissolved organic compounds, mainly sugars, throughout the plant." },
+  { question: "35. Which of the following is a characteristic of amphibians?", a: "Dry, scaly skin", b: "Constant body temperature", c: "Gills throughout life", d: "Moist, permeable skin", correct: "d", explanation: "Amphibians have moist, permeable skin for gas exchange and often live both in water and on land." },
+  { question: "36. The part of a seed that develops into the root system is the?", a: "Plumule", b: "Radicle", c: "Cotyledon", d: "Testa", correct: "b", explanation: "The radicle is the first part of the seedling to emerge, growing downward to form roots." },
+  { question: "37. In an ecosystem, the role of producers is to?", a: "Decompose dead organisms", b: "Feed on other animals", c: "Convert solar energy to chemical energy", d: "Release nutrients from the soil", correct: "c", explanation: "Producers capture solar energy through photosynthesis and store it as chemical energy." },
+  { question: "38. The hormone that regulates blood sugar level in humans is?", a: "Adrenaline", b: "Thyroxine", c: "Insulin", d: "Estrogen", correct: "c", explanation: "Insulin regulates blood sugar by promoting glucose uptake and storage in the body." },
+  { question: "39. Which of the following is an example of a discontinuous variation in humans?", a: "Height", b: "Weight", c: "Blood groups", d: "Skin color", correct: "c", explanation: "Blood groups show distinct categories with no intermediates, making them discontinuous variations." },
+  { question: "40. The process by which plants release water vapor into the atmosphere is called?", a: "Respiration", b: "Transpiration", c: "Evaporation", d: "Guttation", correct: "b", explanation: "Transpiration is the release of water vapor through stomata in plant leaves into the atmosphere." }
+];
+
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

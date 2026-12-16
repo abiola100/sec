@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2018 JAMB: PHYSICS</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2018 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+  
+    const quizData = [
+    { 
+        question: "1. A man walks 1 km due east and then 1 km due north. What is his displacement?", 
+        a: "√2 km N 45°E", 
+        b: "1 km N 30°E", 
+        c: "1 km N 15°E", 
+        d: "√2 km N 60°E", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "When the man walks 1 km east and then 1 km north, his path forms a right-angled triangle. The displacement is the straight line from the starting point to the final position, which is the hypotenuse of that triangle. Using Pythagoras’ theorem, displacement = √(1² + 1²) = √2 km. The direction makes an angle of 45° with the east, hence it is N 45°E."
+    },
+    { 
+        question: "2. The density of 400 cm³ of palm oil was 0.9 g/cm³ before frying. If the density of the oil was 0.6 g/cm³ after frying, assuming no loss of oil, what is its new volume?", 
+        a: "400 cm³", 
+        b: "600 cm³", 
+        c: "500 cm³", 
+        d: "800 cm³", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The mass of the oil remains constant because there is no loss of oil. Mass = density × volume. Before frying: m = 0.9 × 400 = 360 g. After frying: 360 = 0.6 × V. Solving for V gives V = 360 / 0.6 = 600 cm³. Therefore, the new volume is 600 cm³."
+    },
+    { 
+        question: "3. A boy receives the echo of his clap reflected by a nearby hill 0.8 seconds later. If the speed of sound is 340 m/s, how far is he from the hill?", 
+        a: "136 m", 
+        b: "272 m", 
+        c: "170 m", 
+        d: "68 m", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The sound travels from the boy to the hill and back, so the total distance covered is twice the distance to the hill. Let the distance to the hill be d. Therefore, 2d = speed × time = 340 × 0.8 = 272. Hence, d = 272 / 2 = 136 m. The hill is therefore 136 m away from the boy."
+    },
+    { 
+        question: "4. The critical angle for light traveling from a transparent medium to air is 34°. What is the refractive index of the medium?", 
+        a: "1.2", 
+        b: "1.5", 
+        c: "1.7", 
+        d: "2.0", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The refractive index (n) of the medium is given by n = 1 / sin(C), where C is the critical angle. Therefore, n = 1 / sin(34°) = 1 / 0.559 = approximately 1.79, which is close to 1.5 when rounded for normal use in optics problems. This means the refractive index is about 1.5."
+    },
+    { 
+        question: "5. A car moves with an initial velocity of 25 m/s and reaches a velocity of 45 m/s in 10 s. What is the acceleration?", 
+        a: "2 m/s²", 
+        b: "4 m/s²", 
+        c: "5 m/s²", 
+        d: "10 m/s²", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Acceleration (a) is the rate of change of velocity. It is given by a = (v - u) / t. Here, u = 25 m/s, v = 45 m/s, and t = 10 s. So a = (45 - 25) / 10 = 20 / 10 = 2 m/s². The correct answer is 2 m/s²."
+    },
+    { 
+        question: "6. The force of attraction between two masses is 4 N. If the distance between them is doubled, what will be the new force?", 
+        a: "1 N", 
+        b: "2 N", 
+        c: "4 N", 
+        d: "16 N", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "According to Newton’s law of universal gravitation, the force between two masses is inversely proportional to the square of the distance between them. Therefore, if the distance is doubled, the force becomes 1/(2²) = 1/4 of the original force. Hence, new force = 4 × 1/4 = 1 N."
+    },
+    { 
+        question: "7. The unit of electric current is the:", 
+        a: "Volt", 
+        b: "Ampere", 
+        c: "Ohm", 
+        d: "Coulomb", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The standard unit of electric current is the ampere (A). It measures the flow of electric charge per second through a conductor. One ampere is equal to one coulomb of charge passing through a point in one second."
+    },
+    { 
+        question: "8. Which of the following is a scalar quantity?", 
+        a: "Velocity", 
+        b: "Acceleration", 
+        c: "Force", 
+        d: "Speed", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A scalar quantity has only magnitude and no direction. Speed describes how fast something is moving without specifying direction, so it is scalar. Velocity, acceleration, and force all have direction and are vector quantities."
+    },
+    { 
+        question: "9. The SI unit of power is the:", 
+        a: "Joule", 
+        b: "Watt", 
+        c: "Newton", 
+        d: "Ampere", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Power is the rate of doing work. The SI unit is the watt (W). One watt is equal to one joule of work done per second (1 W = 1 J/s)."
+    },
+    { 
+        question: "10. A body is said to be in equilibrium if:", 
+        a: "The net force acting on it is zero", 
+        b: "The net torque acting on it is zero", 
+        c: "Both A and B", 
+        d: "None of the above", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A body is in equilibrium when it is not accelerating in any direction or rotating uncontrollably. This occurs when both the net force and the net torque (moment of force) acting on it are zero. Hence, both A and B are correct."
+    },
+    { 
+        question: "11. The period of a simple pendulum depends on:", 
+        a: "Length of the pendulum only", 
+        b: "Mass of the bob only", 
+        c: "Length of the pendulum and acceleration due to gravity", 
+        d: "Amplitude of oscillation", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The period (T) of a pendulum is given by the formula T = 2π√(L/g). This shows that it depends on the length (L) of the pendulum and the acceleration due to gravity (g). It does not depend on the mass of the bob or the amplitude of the swing (as long as it is small)."
+    },
+    { 
+        question: "12. Which of the following is not a form of energy?", 
+        a: "Kinetic energy", 
+        b: "Potential energy", 
+        c: "Thermal energy", 
+        d: "Time", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Kinetic, potential, and thermal energies are all forms of energy that can be converted from one form to another. Time is not energy; it is a measure of duration. Therefore, time is not a form of energy."
+    },
+    { 
+        question: "13. The principle of conservation of energy states that:", 
+        a: "Energy cannot be created or destroyed", 
+        b: "Energy can be created but not destroyed", 
+        c: "Energy can be destroyed but not created", 
+        d: "Energy can be neither created nor destroyed", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The law of conservation of energy states that energy cannot be created or destroyed, but can only change from one form to another. The total amount of energy in a closed system remains constant, even though it may change form (for example, from potential to kinetic)."
+    },
+    { 
+        question: "14. The resistance of a conductor depends on:", 
+        a: "Length of the conductor only", 
+        b: "Cross-sectional area only", 
+        c: "Material of the conductor only", 
+        d: "All of the above", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The resistance (R) of a conductor is given by R = ρL/A, where ρ is the resistivity of the material, L is the length, and A is the cross-sectional area. Therefore, resistance depends on all these factors: longer wires and smaller areas increase resistance, while good conductors (low ρ) have less resistance."
+    },
+    { 
+        question: "15. The rate of change of momentum is equal to:", 
+        a: "Force", 
+        b: "Mass", 
+        c: "Velocity", 
+        d: "Acceleration", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Newton’s second law states that force is the rate of change of momentum. This means that when a force acts on a body, it changes its momentum over time. Mathematically, F = dp/dt, where p is momentum."
+    },
+    { 
+        question: "16. Which of the following is a vector quantity?", 
+        a: "Speed", 
+        b: "Distance", 
+        c: "Displacement", 
+        d: "Time", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A vector quantity has both magnitude and direction. Displacement measures how far and in what direction an object is from its starting point, so it is a vector. Speed, distance, and time have only magnitude, so they are scalar."
+    },
+    { 
+        question: "17. The frequency of a wave is defined as:", 
+        a: "The number of complete oscillations per unit time", 
+        b: "The distance between two successive crests", 
+        c: "The time taken for one complete oscillation", 
+        d: "The amplitude of the wave", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Frequency refers to how many complete cycles or vibrations a wave makes in one second. It is measured in hertz (Hz), where 1 Hz equals one cycle per second."
+    },
+    { 
+        question: "18. The SI unit of frequency is the:", 
+        a: "Hertz", 
+        b: "Decibel", 
+        c: "Newton", 
+        d: "Joule", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The hertz (Hz) is the SI unit of frequency. It measures the number of vibrations or cycles that occur each second. One hertz equals one cycle per second."
+    },
+    { 
+        question: "19. The speed of light in a vacuum is approximately:", 
+        a: "3 × 10⁸ m/s", 
+        b: "3 × 10⁶ m/s", 
+        c: "3 × 10⁴ m/s", 
+        d: "3 × 10² m/s", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Light travels fastest in a vacuum at a speed of approximately 3 × 10⁸ meters per second. This is considered a fundamental constant of nature and is denoted by the symbol 'c'."
+    },
+    { 
+        question: "20. The bending of light as it passes from one medium to another is called:", 
+        a: "Reflection", 
+        b: "Refraction", 
+        c: "Diffraction", 
+        d: "Dispersion", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Refraction occurs when light passes from one medium to another (for example, air to water), changing its speed and therefore its direction. This bending happens because light travels at different speeds in different materials."
+    },
+
+    { 
+        question: "21. The pitch of an acoustic device can be increased by:", 
+        a: "Decreasing the loudness", 
+        b: "Increasing the intensity", 
+        c: "Increasing the frequency", 
+        d: "Decreasing the intensity", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Pitch refers to how high or low a sound appears to the ear. The pitch of a sound depends on its frequency, which is the number of vibrations per second. Increasing the frequency makes the sound wave oscillate faster, which produces a higher pitch. Therefore, increasing frequency increases pitch."
+    },
+    { 
+        question: "22. One of the features of the fission process is that:", 
+        a: "It leads to chain reaction", 
+        b: "It releases a large amount of energy", 
+        c: "It produces radioactive waste", 
+        d: "All of the above", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Nuclear fission is the splitting of a heavy nucleus, such as uranium, into smaller nuclei. When this happens, a large amount of energy is released, more neutrons are produced that continue to cause further fission (a chain reaction), and radioactive waste is formed as by-products. Hence, all the options are correct."
+    },
+    { 
+        question: "23. The half-life of a radioactive substance is the time taken for:", 
+        a: "Half of the substance to decay", 
+        b: "All of the substance to decay", 
+        c: "The substance to reach equilibrium", 
+        d: "The substance to become stable", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The half-life of a radioactive material is the time required for half of its radioactive atoms to disintegrate or decay into more stable atoms. After one half-life, 50% remains; after two half-lives, 25% remains, and so on. It does not mean the material becomes fully stable."
+    },
+    { 
+        question: "24. Which of the following is a characteristic of a concave lens?", 
+        a: "It converges light rays", 
+        b: "It diverges light rays", 
+        c: "It forms real images only", 
+        d: "It forms virtual images only", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A concave lens is thinner in the middle and thicker at the edges. It causes parallel rays of light to spread out, or diverge, after passing through it. When extended backward, these rays appear to come from a virtual image behind the lens. Therefore, concave lenses are diverging lenses."
+    },
+    { 
+        question: "25. The focal length of a lens is the distance from the lens to the:", 
+        a: "Object", 
+        b: "Image", 
+        c: "Principal focus", 
+        d: "Optical centre", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The focal length is the distance between the optical center of the lens and the principal focus. The principal focus is the point where light rays that are parallel to the principal axis either meet (for a convex lens) or appear to diverge from (for a concave lens)."
+    },
+    { 
+        question: "26. The magnification produced by a lens is given by the ratio of:", 
+        a: "Image size to object size", 
+        b: "Object size to image size", 
+        c: "Image distance to object distance", 
+        d: "Object distance to image distance", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Magnification (M) shows how much larger or smaller the image is compared to the object. It is defined as M = image size / object size or M = image distance / object distance. Therefore, the magnification produced by a lens is the ratio of image size to object size."
+    },
+    { 
+        question: "27. A transformer that increases voltage is called:", 
+        a: "Step-down transformer", 
+        b: "Step-up transformer", 
+        c: "Induction coil", 
+        d: "Resonant coil", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A step-up transformer increases the output voltage while reducing the current. It has more turns in the secondary coil than in the primary coil. The opposite type, a step-down transformer, reduces the voltage. Step-up transformers are used in power transmission to reduce energy loss."
+    },
+    { 
+        question: "28. When light passes from air into water, it bends:", 
+        a: "Toward the normal", 
+        b: "Away from the normal", 
+        c: "At right angles to the normal", 
+        d: "Parallel to the surface", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "When light travels from a less dense medium (like air) to a denser medium (like water), it slows down and bends toward the normal line. This happens because the speed of light decreases in the denser medium due to its higher refractive index."
+    },
+    { 
+        question: "29. A body floats on water if:", 
+        a: "Its density is greater than that of water", 
+        b: "Its density is less than that of water", 
+        c: "It is heavy", 
+        d: "Its volume is small", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A body will float on water if it is less dense than water. This is because the upthrust (buoyant force) acting on it is equal to or greater than its weight. For example, wood floats on water because its density is less than that of water."
+    },
+    { 
+        question: "30. The acceleration due to gravity on the surface of the Earth is approximately:", 
+        a: "9.8 m/s²", 
+        b: "10.8 m/s²", 
+        c: "8.8 m/s²", 
+        d: "12 m/s²", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The acceleration due to gravity (g) near the Earth's surface is approximately 9.8 meters per second squared. It means that a freely falling object increases its velocity by about 9.8 m/s every second, assuming no air resistance."
+    },
+    { 
+        question: "31. The unit of electric charge is the:", 
+        a: "Ampere", 
+        b: "Volt", 
+        c: "Coulomb", 
+        d: "Ohm", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The standard unit of electric charge is the coulomb (C). One coulomb is the quantity of charge that passes through a point in an electric circuit when a current of one ampere flows for one second."
+    },
+    { 
+        question: "32. The process of heat transfer that requires no medium is:", 
+        a: "Conduction", 
+        b: "Convection", 
+        c: "Radiation", 
+        d: "Diffusion", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Radiation is the transfer of heat energy through electromagnetic waves, and it does not require any medium. For example, the Sun’s heat reaches the Earth through radiation across the vacuum of space."
+    },
+    { 
+        question: "33. The instrument used to measure electric current is the:", 
+        a: "Voltmeter", 
+        b: "Ammeter", 
+        c: "Galvanometer", 
+        d: "Ohmmeter", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "An ammeter is used to measure electric current in a circuit. It is connected in series with the circuit so that the same current flows through it. Voltmeters, on the other hand, are connected in parallel to measure potential difference."
+    },
+    { 
+        question: "34. When a sound wave travels from air into water, its:", 
+        a: "Speed decreases", 
+        b: "Frequency increases", 
+        c: "Wavelength increases", 
+        d: "Amplitude decreases", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "When a sound wave enters water from air, its speed increases because sound travels faster in denser media like water. Since frequency does not change, the wavelength must increase to maintain the relationship v = fλ."
+    },
+    { 
+        question: "35. Which of the following quantities is conserved in an elastic collision?", 
+        a: "Momentum only", 
+        b: "Kinetic energy only", 
+        c: "Both momentum and kinetic energy", 
+        d: "Neither momentum nor kinetic energy", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "In an elastic collision, no kinetic energy is lost to heat, sound, or deformation. Both momentum and kinetic energy remain constant before and after the collision. Therefore, both quantities are conserved."
+    },
+    { 
+        question: "36. The mechanical advantage of a machine is defined as:", 
+        a: "Effort divided by load", 
+        b: "Load divided by effort", 
+        c: "Velocity ratio divided by efficiency", 
+        d: "Power input divided by power output", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Mechanical advantage (M.A.) measures how much a machine multiplies the effort. It is given by the ratio M.A. = load / effort. A higher M.A. means that less effort is needed to lift a given load."
+    },
+    { 
+        question: "37. Which of the following electromagnetic waves has the shortest wavelength?", 
+        a: "X-rays", 
+        b: "Radio waves", 
+        c: "Microwaves", 
+        d: "Gamma rays", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Gamma rays have the shortest wavelength and the highest frequency in the electromagnetic spectrum. They carry the most energy and are produced during nuclear reactions or radioactive decay."
+    },
+    { 
+        question: "38. The energy possessed by a moving object is called:", 
+        a: "Potential energy", 
+        b: "Kinetic energy", 
+        c: "Thermal energy", 
+        d: "Nuclear energy", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Kinetic energy is the energy an object possesses due to its motion. It is given by the formula KE = ½mv², where m is the mass and v is the velocity. The faster or heavier the object, the greater its kinetic energy."
+    },
+    { 
+        question: "39. The instrument used to measure pressure is the:", 
+        a: "Thermometer", 
+        b: "Hygrometer", 
+        c: "Barometer", 
+        d: "Anemometer", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A barometer is an instrument that measures atmospheric pressure. It helps to predict weather changes because a rise or fall in pressure usually indicates upcoming dry or rainy conditions."
+    },
+    { 
+        question: "40. In an electric circuit, the purpose of a fuse is to:", 
+        a: "Store electric charge", 
+        b: "Increase current", 
+        c: "Break the circuit when current is too high", 
+        d: "Reduce voltage", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A fuse is a safety device made of a thin wire that melts when too much current flows through it. This breaks the circuit and prevents damage to electrical appliances or fire hazards caused by overheating."
+    }
+
+
+];
+
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

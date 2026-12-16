@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2019 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2019 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+
+    const quizData = [
+  {
+    question: "1. According to the passage, what is one major reason rural youth migrate to cities?",
+    a: "They believe cities provide better opportunities and living standards",
+    b: "They are forced out by government relocation policies",
+    c: "They prefer the city’s culture to traditional customs",
+    d: "They want to escape family responsibilities",
+    correct: "a",
+    section: "Passage I — Comprehension (Questions 1–5)",
+    passage: "Read the passage and answer Questions 1 to 5.",
+    sp: "Passage:",
+    p: "Rural–urban migration has remained one of the most challenging social trends confronting many developing countries. Across Africa and Asia in particular, thousands of young people leave their villages each year in search of what they perceive as greener pastures in the cities. To many of them, the city represents prosperity, education, employment, and a higher quality of life. Yet, upon arrival, reality often shatters this illusion. The urban environment, though full of bright lights and bustling activity, is also characterized by overcrowded housing, insufficient sanitation, and limited job opportunities. Consequently, many migrants end up as street vendors, commercial motorcyclists, or domestic workers barely able to survive. Meanwhile, the villages they leave behind suffer serious labour shortages, especially in agriculture, leading to declining productivity and food insecurity. Economists and sociologists have long argued that this movement, if unchecked, deepens social inequality and hampers balanced national growth. The solution, therefore, does not lie in discouraging migration entirely but in making rural life more attractive. When rural communities have access to quality schools, healthcare, electricity, and good roads, young people will have genuine reasons to stay. True national progress depends not on the glitter of cities alone but on the strength and vitality of rural development.",
+    explanation: "The correct answer is (a) because the passage clearly states that many young people leave their villages believing that the city represents prosperity, education, employment, and a higher quality of life. This means they migrate due to perceived better opportunities. There is no mention of any government forcing them to move, which eliminates option (b). Option (c) is incorrect because the author does not discuss culture as a reason for migration. Option (d) is also wrong because escaping family responsibilities is never mentioned in the text."
+  },
+  {
+    question: "2. Which of the following best describes the tone of the passage?",
+    a: "Analytical and solution-oriented",
+    b: "Amused and informal",
+    c: "Hostile and confrontational",
+    d: "Indifferent and detached",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The tone of the passage is analytical and solution-oriented because the author first analyzes the causes and effects of rural–urban migration and then proposes solutions. The writer discusses the issue using facts and reasoning rather than emotion, showing an objective and constructive approach. The tone is not amused or informal, as the topic is serious. It is also not hostile or indifferent since the writer expresses concern and offers practical remedies."
+  },
+  {
+    question: "3. Which of the following is NOT mentioned as a problem faced by rural–urban migrants?",
+    a: "Overcrowded housing",
+    b: "Limited job opportunities",
+    c: "Access to quality healthcare",
+    d: "Inadequate sanitation",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage mentions overcrowded housing, limited job opportunities, and inadequate sanitation as major problems faced by migrants in cities. However, there is no reference to access to quality healthcare. This makes option (c) the correct answer. The author focuses more on employment, living conditions, and social challenges rather than medical access. Therefore, (c) stands out as the only issue not discussed."
+  },
+  {
+    question: "4. According to the author, what is the most sustainable way to reduce rural–urban migration?",
+    a: "Developing rural areas through improved infrastructure and services",
+    b: "Banning migration completely",
+    c: "Restricting young people’s movement to cities",
+    d: "Creating more urban entertainment centres",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The author concludes that the solution to rural–urban migration lies in making rural life more attractive through infrastructure and better services such as roads, schools, and electricity. This means that development in rural areas will encourage people to stay instead of moving to cities. The author rejects the idea of banning or restricting migration, as that would be impractical. Creating entertainment centers in cities would only attract more migrants, not reduce migration. Therefore, (a) is the most sustainable option."
+  },
+  {
+    question: "5. The expression “greener pastures” as used in the passage refers to",
+    a: "search for more fertile farmland",
+    b: "hope for better opportunities in cities",
+    c: "desire to engage in rural farming",
+    d: "ambition to study agriculture",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'greener pastures' is used figuratively to describe the hope for better opportunities or improved living conditions. In this passage, rural youth see cities as places where life will be easier and more successful. It does not literally refer to farmland or agriculture, so options (a), (c), and (d) are incorrect. The phrase reflects aspiration rather than physical land."
+  },
+  {
+    question: "6. What does the writer suggest as the best way to prevent the misuse of technology?",
+    a: "By enforcing strict laws and promoting digital ethics",
+    b: "By discouraging people from using social media",
+    c: "By banning young people from owning smartphones",
+    d: "By creating more entertainment content online",
+    correct: "a",
+    section: "Passage II — Comprehension (Questions 6–10)",
+    passage: "Read the passage and answer Questions 6 to 10.",
+    sp: "Passage:",
+    p: "The twenty–first century has been rightly described as the digital age. From communication to commerce, technology has reshaped nearly every aspect of human life. Social media platforms, mobile applications, and artificial intelligence now influence how people learn, work, and relate to one another. Yet, while technology brings convenience and global connection, it also opens a window to new forms of moral and social challenges. Today, it is common to see students plagiarizing assignments from the internet, employees distracted by social media during work hours, or individuals spreading false information for selfish reasons. Even more troubling is the increasing trend of cybercrime — the fraudulent use of technology to exploit others. Unfortunately, many societies have not paid adequate attention to the ethical dimension of technological growth. Laws are often outdated, and moral education is neglected. It is therefore essential to combine innovation with responsibility. Schools must teach not only computer literacy but also digital ethics. Families must guide children on how to use technology wisely. Governments should update cyber laws and enforce them strictly. Only then can society enjoy the benefits of technology without becoming a victim of its misuse.",
+    explanation: "The author emphasizes that technology must be guided by responsibility and ethical behavior. He suggests that laws should be updated and enforced while digital ethics should be taught in schools. Therefore, the correct answer is (a) because it combines both legal and moral control. The other options are unrealistic or incomplete, as banning devices or avoiding social media does not address the root cause of misuse."
+  },
+  {
+    question: "7. According to the passage, one major danger of technology is that it can",
+    a: "reduce the number of skilled workers",
+    b: "promote laziness and moral decay",
+    c: "destroy the environment permanently",
+    d: "increase agricultural productivity",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage describes several moral and behavioral problems caused by technology, such as plagiarism, distraction, and cybercrime. These examples show that technology can promote moral decay and weaken human discipline. Option (a) is not supported, as the passage does not discuss workers or employment directly. Options (c) and (d) are unrelated to the theme of ethics and morality. Thus, (b) captures the main concern of the author."
+  },
+  {
+    question: "8. The author describes the digital age as one that has",
+    a: "transformed many areas of human life",
+    b: "increased the population of rural areas",
+    c: "made society completely free of crime",
+    d: "eliminated human interaction",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "At the beginning of the passage, the author notes that technology has reshaped nearly every aspect of human life—from communication to commerce. This shows that the digital age has transformed many areas of life. None of the other options are true: it did not increase rural population, remove crime, or eliminate interaction. Therefore, (a) correctly describes the author’s view."
+  },
+  {
+    question: "9. The expression 'digital ethics' in the passage refers to",
+    a: "the rules guiding how technology should be used responsibly",
+    b: "the ability to design computer programs",
+    c: "laws about technology ownership",
+    d: "the process of learning how to use machines",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The author explains that people should learn not only computer literacy but also digital ethics, showing that ethics refers to moral guidance in technology use. Therefore, (a) is correct because it involves responsible and fair use of digital tools. The other options talk about technical or legal matters rather than moral behavior. Digital ethics focuses on doing what is right online, not just knowing how to use a computer."
+  },
+  {
+    question: "10. What is the tone of the passage?",
+    a: "Cautionary and instructive",
+    b: "Angry and pessimistic",
+    c: "Humorous and casual",
+    d: "Uncertain and doubtful",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The author uses a cautionary tone to warn about the moral dangers of technology while also giving practical advice. He discusses both the benefits and risks of digital advancement and suggests how to balance innovation with responsibility. The language is serious and educational, not angry or pessimistic. It is also not casual or doubtful because the author speaks with confidence and purpose."
+  },
+  {
+    question: "11. According to the writer, what is one major cause of moral decline among youths?",
+    a: "Poor parental guidance and bad role models",
+    b: "Excessive religious activities in schools",
+    c: "Overdependence on foreign cultures",
+    d: "Strict government regulations on media",
+    correct: "a",
+    section: "Passage III — Comprehension (Questions 11–15)",
+    passage: "Read the passage and answer Questions 11 to 15.",
+    sp: "Passage:",
+    p: "Across many societies today, there is growing concern about the erosion of moral values among young people. Respect for elders, honesty, hard work, and modesty seem to be losing their place in the hearts of many youths. The causes of this moral decline are not far-fetched. The family, which is meant to be the first school of virtue, has gradually lost its authority. Many parents are too busy with careers and social engagements to pay attention to the moral upbringing of their children. In addition, the media now celebrates wealth, fame, and beauty more than integrity and service. It is not uncommon to find television programmes and online influencers promoting lifestyles that encourage pride, greed, and materialism. As a result, many youths begin to see moral discipline as outdated and irrelevant. The education system, too, has failed to help the situation. Schools emphasize academic success but often ignore moral instruction. Teachers rarely discuss ethics, empathy, or community service. Meanwhile, peer pressure continues to push young people into harmful habits, such as cheating, drug abuse, and fraud. Yet, all hope is not lost. With committed parents, teachers, and religious leaders working together, moral renewal is possible. Society must once again teach that character is superior to wealth, and that success without integrity is failure in disguise.",
+    explanation: "The author explains that parents have neglected their role as moral guides, allowing the media and peers to influence children negatively. Therefore, poor parental guidance is presented as one of the root causes of moral decline. The other options are not mentioned in the passage. The writer focuses on family, school, and media as key factors rather than religion or government."
+  },
+  {
+    question: "12. What does the author imply about the role of the media?",
+    a: "It influences young people to value material things over morals",
+    b: "It teaches honesty and discipline to young viewers",
+    c: "It provides moral education to families",
+    d: "It discourages the pursuit of fame and wealth",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage shows that the media celebrates wealth, fame, and beauty more than integrity and service. This leads young people to value material success over moral discipline. Therefore, (a) is correct. The media does the opposite of teaching honesty or discouraging fame, so options (b) and (d) are wrong. It also does not provide moral education to families, making (c) incorrect."
+  },
+  {
+    question: "13. The expression 'success without integrity is failure in disguise' suggests that",
+    a: "true achievement must be built on good character",
+    b: "only rich people are truly successful",
+    c: "integrity is not important in life",
+    d: "failure can lead to great success later",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "This expression means that success achieved without honesty or morality is worthless. It emphasizes that real success is not measured by wealth but by character and integrity. The author uses it to teach that people who succeed dishonestly have only false success. The other options distort the meaning by ignoring the moral lesson in the statement."
+  },
+  {
+    question: "14. According to the passage, the education system has failed because it",
+    a: "neglects moral and character development",
+    b: "focuses too much on sports and entertainment",
+    c: "discourages academic achievement",
+    d: "teaches too many foreign languages",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The author says that schools emphasize academic success but often ignore moral instruction. This shows that the education system’s failure lies in neglecting character development. There is no mention of sports, entertainment, or foreign languages, so the other options are wrong. The passage calls for schools to balance knowledge with values and ethics."
+  },
+  {
+    question: "15. The overall purpose of the passage is to",
+    a: "encourage moral reform among the youth",
+    b: "criticize the government’s education policy",
+    c: "describe changes in modern fashion",
+    d: "praise parents for their moral standards",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The entire passage focuses on the moral decline among young people and how it can be reversed. The writer calls for cooperation among parents, teachers, and religious leaders to rebuild moral values. This makes (a) correct. The passage does not focus on fashion, praise, or government policy, but rather promotes moral renewal and reform."
+  },
+  {
+  question: "16. The meeting was postponed ______ next week due to unforeseen circumstances.",
+  a: "to",
+  b: "for",
+  c: "till",
+  d: "by",
+  correct: "a",
+  section: "Section B — Lexis and Structure (Questions 16–35)",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct preposition to use after 'postponed' when referring to a future date is 'to'. The phrase 'postponed to next week' means the meeting has been moved forward to a later time. 'For' suggests a duration, 'till' indicates a limit of time, and 'by' means 'not later than'. Therefore, only 'to' correctly fits the meaning in this context."
+},
+{
+  question: "17. The boy was accused ______ stealing his classmate’s wallet.",
+  a: "for",
+  b: "with",
+  c: "of",
+  d: "by",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The preposition 'of' is always used after 'accused' when stating the offense someone is blamed for. The correct expression is 'accused of stealing'. 'For' and 'with' do not follow this verb correctly, and 'by' would be used to indicate the person who made the accusation. Hence, 'of' is the grammatically correct choice."
+},
+{
+  question: "18. Hardly ______ the bell rung when the students rushed out of the classroom.",
+  a: "had",
+  b: "has",
+  c: "have",
+  d: "was",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "This sentence uses an inversion because it begins with the adverb 'Hardly'. The correct structure is 'Hardly had...when...', which requires the past perfect tense. Therefore, 'had' is the right auxiliary verb. Using 'has', 'have', or 'was' would make the construction grammatically incorrect."
+},
+{
+  question: "19. The teacher advised the students to be mindful of their studies, ______ they would fail.",
+  a: "but",
+  b: "otherwise",
+  c: "although",
+  d: "unless",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The word 'otherwise' means 'if not' or 'or else', which fits perfectly in this sentence. It implies that if they are not mindful, they will fail. 'But' and 'although' introduce contrast rather than condition, and 'unless' would require a different sentence structure. Therefore, 'otherwise' is the most suitable option."
+},
+{
+  question: "20. If I ______ him earlier, I would have delivered your message.",
+  a: "see",
+  b: "saw",
+  c: "had seen",
+  d: "have seen",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "This is a third conditional sentence referring to a past situation that did not happen. The structure is 'If + past perfect, would have + past participle'. Therefore, 'had seen' correctly expresses a past unreal condition. 'See' and 'saw' are present and past simple forms, while 'have seen' does not fit the conditional rule."
+},
+{
+  question: "21. The manager is very strict, ______ everyone in the office respects him.",
+  a: "but",
+  b: "and",
+  c: "so",
+  d: "for",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The conjunction 'so' indicates result or consequence, which suits this sentence. The manager’s strictness causes everyone to respect him. 'But' introduces contrast, 'and' simply joins two ideas without showing cause and effect, and 'for' means 'because', which would slightly change the meaning. Thus, 'so' is the correct choice."
+},
+{
+  question: "22. One of the students ______ given a prize for punctuality.",
+  a: "were",
+  b: "has",
+  c: "is",
+  d: "was",
+  correct: "d",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The subject of the sentence is 'One', which is singular, even though it is followed by 'of the students'. Therefore, the verb must also be singular. 'Was' agrees with a singular subject in the past tense. 'Were' is plural, and 'has' or 'is' would change the tense, making them incorrect here."
+},
+{
+  question: "23. He promised to complete the project ______ two weeks.",
+  a: "on",
+  b: "within",
+  c: "by",
+  d: "for",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The preposition 'within' means 'not longer than' or 'before the end of', which fits this sentence perfectly. It shows the project will be completed inside a two-week period. 'By' indicates a specific deadline, 'on' refers to a date or day, and 'for' shows duration. Hence, 'within' is the correct choice."
+},
+{
+  question: "24. The students were advised to refrain ______ examination malpractice.",
+  a: "from",
+  b: "of",
+  c: "about",
+  d: "with",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The verb 'refrain' is always followed by the preposition 'from'. The phrase 'refrain from' means 'avoid doing something'. The other prepositions ('of', 'about', and 'with') do not fit grammatically or idiomatically after 'refrain'. Therefore, 'from' is the correct answer."
+},
+{
+  question: "25. The committee will look ______ the matter before making a decision.",
+  a: "through",
+  b: "into",
+  c: "over",
+  d: "after",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The phrasal verb 'look into' means 'to investigate' or 'examine carefully'. This fits the sentence context of the committee examining the matter. 'Look through' means 'read quickly', 'look over' means 'inspect casually', and 'look after' means 'take care of'. Therefore, 'into' is the most accurate preposition."
+},
+{
+  question: "26. His argument was not based on facts but on mere ______.",
+  a: "assumption",
+  b: "presumption",
+  c: "illusion",
+  d: "delusion",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "An 'assumption' is something accepted as true without proof, which matches the idea of an argument not based on facts. 'Presumption' implies belief based on probability, 'illusion' refers to something deceptive to the senses, and 'delusion' means a false belief held despite evidence. Therefore, 'assumption' best fits this context."
+},
+{
+  question: "27. The lawyer spoke in such a ______ manner that everyone listened attentively.",
+  a: "commanding",
+  b: "commanded",
+  c: "command",
+  d: "commandable",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The adjective 'commanding' means impressive or authoritative, fitting a lawyer who speaks confidently. 'Commanded' is a past tense verb, 'command' is a noun or verb, and 'commandable' is not a standard English word. Thus, 'commanding' correctly describes the lawyer’s effective manner of speech."
+},
+{
+  question: "28. The workers demanded that their salaries ______ increased immediately.",
+  a: "is",
+  b: "were",
+  c: "be",
+  d: "being",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "This sentence uses the subjunctive mood, which is required after verbs like 'demand', 'suggest', or 'insist'. The correct form is 'that their salaries be increased'. 'Is' and 'were' are indicative forms, and 'being' is a participle, so they are incorrect in this structure. Hence, 'be' is the right answer."
+},
+{
+  question: "29. The teacher asked whether any of the students ______ completed the assignment.",
+  a: "has",
+  b: "had",
+  c: "have",
+  d: "was",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The reporting verb 'asked' is in the past tense, so the correct tense in the subordinate clause must also be past perfect. Therefore, 'had completed' fits correctly. 'Has' and 'have' are present perfect forms, while 'was' does not fit grammatically. Thus, 'had' is the correct choice."
+},
+{
+  question: "30. The suspect denied ______ seen near the scene of the crime.",
+  a: "to be",
+  b: "have been",
+  c: "being",
+  d: "to have been",
+  correct: "d",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "After the verb 'deny', the correct form to refer to a past action is 'to have been'. The full phrase is 'denied to have been seen'. 'To be' refers to a present state, 'being' would require a different structure, and 'have been' lacks the 'to' needed in this infinitive form. Thus, 'to have been' is correct."
+},
+{
+  question: "31. I prefer eating at home ______ going to a restaurant.",
+  a: "than",
+  b: "to",
+  c: "rather than",
+  d: "instead",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct structure after 'prefer' is 'prefer something to something'. Therefore, 'to' is the right preposition. The expression 'rather than' can also be used but changes the sentence structure slightly. 'Than' and 'instead' are incorrect because they do not follow the verb 'prefer' directly in standard English."
+},
+{
+  question: "32. His explanation was so ______ that everyone accepted it.",
+  a: "convincing",
+  b: "convinced",
+  c: "convince",
+  d: "convincable",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The adjective 'convincing' means 'able to persuade someone to believe something'. It fits perfectly here since his explanation persuaded everyone. 'Convinced' means 'already persuaded', 'convince' is a verb, and 'convincable' is not a standard word. Hence, 'convincing' is the correct option."
+},
+{
+  question: "33. The governor promised to provide employment opportunities to ______ youths.",
+  a: "jobless",
+  b: "unemployment",
+  c: "unemployed",
+  d: "employmentless",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "'Unemployed' is the correct adjective to describe people without jobs. 'Jobless' is also acceptable but slightly less formal. 'Unemployment' is a noun, not an adjective, and 'employmentless' is not an English word. Therefore, 'unemployed youths' is the grammatically correct expression."
+},
+{
+  question: "34. The villagers built a bridge to ______ the two communities.",
+  a: "connect",
+  b: "convey",
+  c: "combine",
+  d: "compare",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The verb 'connect' means to join or link together, which fits the purpose of building a bridge. 'Convey' means to transport or carry, 'combine' means to mix together, and 'compare' means to examine similarities or differences. Hence, 'connect' is the most suitable option here."
+},
+{
+  question: "35. The principal warned the students against ______ to school late.",
+  a: "come",
+  b: "came",
+  c: "coming",
+  d: "to come",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "After 'warned against', the verb must take the gerund (-ing) form. Therefore, 'coming' is correct. 'Come' and 'came' are base and past tense forms, while 'to come' is an infinitive that does not follow 'against'. Thus, 'coming' is the grammatically proper choice."
+},
+{
+  question: "36. Which of the following words contains the same vowel sound as the underlined part in ‘seat’?",
+  a: "sit",
+  b: "beat",
+  c: "set",
+  d: "bit",
+  correct: "b",
+  section: "Section C — Oral English (Questions 36–45)",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The word ‘seat’ has the long vowel sound /iː/, which is the same as in ‘beat’. Both words share the same long ‘ee’ sound. The other options ‘sit’, ‘set’, and ‘bit’ contain the short vowel sound /ɪ/, which is different. Therefore, ‘beat’ is the only correct answer because it matches the vowel sound in ‘seat’."
+},
+{
+  question: "37. The stress is on the first syllable in which of the following words?",
+  a: "allow",
+  b: "today",
+  c: "market",
+  d: "perhaps",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The word ‘market’ is a two-syllable noun with stress on the first syllable: MAR-ket. In contrast, ‘allow’, ‘today’, and ‘perhaps’ all have their stress on the second syllable. English generally stresses the first syllable of many nouns and adjectives. Hence, ‘market’ is the correct option."
+},
+{
+  question: "38. The word that rhymes with ‘pair’ is ______.",
+  a: "peer",
+  b: "pare",
+  c: "pear",
+  d: "peerless",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The word ‘pair’ rhymes with ‘pare’ because both words have the same pronunciation /peə/. Although ‘pear’ is spelled differently, it also shares the same sound, but the question specifically refers to identical rhyming in sound. The words ‘peer’ and ‘peerless’ have the long /ɪə/ sound, which is different. Therefore, ‘pare’ is the best answer."
+},
+{
+  question: "39. The consonant sound at the beginning of ‘ship’ is represented by the letters ______.",
+  a: "ch",
+  b: "sh",
+  c: "s",
+  d: "sch",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The initial sound in ‘ship’ is /ʃ/, which is represented by the letters ‘sh’. The sound ‘ch’ represents /tʃ/ as in ‘church’, which is different. The letter ‘s’ gives the /s/ sound as in ‘sun’, and ‘sch’ can sometimes make /sk/ or /ʃ/ in words from other languages. Therefore, ‘sh’ correctly represents the sound at the beginning of ‘ship’."
+},
+{
+  question: "40. The word ‘photograph’ has its primary stress on the ______ syllable.",
+  a: "first",
+  b: "second",
+  c: "third",
+  d: "last",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "In ‘photograph’, the stress falls on the first syllable: PHO-to-graph. However, when the word changes to ‘photographic’, the stress shifts to the third syllable. This change follows a common English pattern where derived forms alter the stress position. Therefore, for ‘photograph’ itself, the correct answer is the first syllable."
+},
+{
+  question: "41. Which word has the same vowel sound as the underlined part in ‘cut’?",
+  a: "cart",
+  b: "caught",
+  c: "cup",
+  d: "coat",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The word ‘cut’ has the vowel sound /ʌ/, which is the same as in ‘cup’. The words ‘cart’ and ‘caught’ have the long vowel sounds /ɑː/ and /ɔː/ respectively, while ‘coat’ contains the diphthong /əʊ/. Therefore, only ‘cup’ matches the short vowel sound in ‘cut’."
+},
+{
+  question: "42. Which of the following words is stressed on the second syllable?",
+  a: "import (noun)",
+  b: "import (verb)",
+  c: "honest",
+  d: "present (noun)",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The stress in ‘import’ depends on its use. When it is a noun, the stress is on the first syllable (‘IMport’), but when it is a verb, it moves to the second syllable (‘imPORT’). The other words ‘honest’ and ‘present’ (as a noun) have their stress on the first syllable. Therefore, ‘import (verb)’ is the correct option."
+},
+{
+  question: "43. The word that rhymes with ‘lose’ is ______.",
+  a: "close",
+  b: "choose",
+  c: "dose",
+  d: "rose",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The word ‘lose’ rhymes with ‘choose’ because both end with the /uːz/ sound. The word ‘close’ ends with the /oʊz/ sound, while ‘dose’ and ‘rose’ also have the diphthong /oʊ/ sound, which is different. Rhyming focuses on the similarity in the final stressed vowel and following sounds. Hence, ‘choose’ is the correct choice."
+},
+{
+  question: "44. The initial sound in ‘chemistry’ is the same as in ______.",
+  a: "chair",
+  b: "cat",
+  c: "chef",
+  d: "church",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The initial sound in ‘chemistry’ is /k/, which is the same as in ‘cat’. Although the word begins with the letters ‘ch’, they are pronounced as /k/ in this case because the word has a Greek origin. The words ‘chair’, ‘chef’, and ‘church’ all begin with different sounds /tʃ/, /ʃ/, and /tʃ/ respectively. Therefore, ‘cat’ is the correct option."
+},
+{
+  question: "45. Which word has the same consonant sound at the end as ‘leave’?",
+  a: "leaf",
+  b: "love",
+  c: "live",
+  d: "loaf",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The final consonant sound in ‘leave’ is /v/, a voiced sound made with the upper teeth and lower lip. Among the options, only ‘love’ ends with the same /v/ sound. The words ‘leaf’ and ‘loaf’ end with the voiceless /f/ sound, while ‘live’ ends with a slightly different voiced sound /v/ but has a short vowel that changes the tone. Therefore, ‘love’ is the word that shares the exact final consonant sound with ‘leave’."
+},
+{
+  question: "46. Who is the protagonist of the novel *Sweet Sixteen*?",
+  a: "Aliya",
+  b: "Mr. Bello",
+  c: "Mrs. Bello",
+  d: "Grace",
+  correct: "a",
+  section: "Section D — Sweet Sixteen (Novel) (Questions 46–60)",
+  passage: "Answer the following questions based on the novel *Sweet Sixteen* by Bolaji Abdullahi.",
+  sp: "Context:",
+  p: "The novel *Sweet Sixteen* follows Aliya, a thoughtful and curious teenager who navigates the challenges of adolescence, guided by her father’s wisdom and letters filled with moral lessons. Through family conversations, school experiences, and reflective letters, the story explores identity, responsibility, love, and the importance of values in an increasingly complex world.",
+  explanation: "Aliya is the central character and narrator of the novel *Sweet Sixteen*. The story revolves around her experiences, thoughts, and lessons as she transitions into young adulthood. Mr. Bello, her father, plays a supportive and guiding role, while Mrs. Bello and Grace are secondary characters. Therefore, Aliya is rightly identified as the protagonist."
+},
+{
+  question: "47. What was the symbolic significance of Aliya’s sixteenth birthday in the novel?",
+  a: "It marked her first day in school.",
+  b: "It symbolized her transition into maturity and self-awareness.",
+  c: "It represented the end of her friendship with Grace.",
+  d: "It marked her father’s retirement.",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Aliya’s sixteenth birthday serves as a turning point that symbolizes her journey into maturity and deeper self-understanding. It is the moment when she begins to question values, identity, and life’s meaning, guided by her father’s thoughtful letter. The event marks emotional growth rather than any physical milestone. Hence, option (b) captures its symbolic essence."
+},
+{
+  question: "48. What was Mr. Bello’s main way of communicating moral lessons to Aliya?",
+  a: "Through personal letters and discussions.",
+  b: "Through her teachers at school.",
+  c: "By writing newspaper articles.",
+  d: "By hiring tutors for her.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Mr. Bello consistently uses letters and heartfelt discussions to teach Aliya about life, values, and responsible behavior. These letters form the foundation of the novel’s structure and convey its moral and emotional lessons. He prefers personal communication over formal instruction, making his teachings more intimate and memorable. Hence, option (a) is correct."
+},
+{
+  question: "49. What does the title *Sweet Sixteen* primarily refer to?",
+  a: "A poem written by Aliya.",
+  b: "A metaphor for adolescence and self-discovery.",
+  c: "Aliya’s nickname at school.",
+  d: "A letter written by Grace.",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The title *Sweet Sixteen* is symbolic rather than literal. It represents the delicate and transformative stage of adolescence that Aliya experiences, full of curiosity, confusion, and growth. The title highlights the sweetness and struggles of youth as she learns about identity and responsibility. Therefore, it serves as a metaphor for coming of age."
+},
+{
+  question: "50. What theme is central to the novel?",
+  a: "Youth empowerment and moral development.",
+  b: "Political corruption and governance.",
+  c: "Economic inequality and reform.",
+  d: "Rural development and agriculture.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The novel’s central theme focuses on the moral and emotional growth of young people as they navigate life’s challenges. Through Aliya’s experiences and her father’s letters, readers see the importance of self-discipline, empathy, and critical thinking. The story emphasizes that true empowerment begins with sound moral values. Hence, option (a) is correct."
+},
+{
+  question: "51. What lesson did Mr. Bello want Aliya to learn about social media?",
+  a: "That it can be useful if used responsibly.",
+  b: "That it should be completely avoided.",
+  c: "That it has no influence on people.",
+  d: "That it is only meant for adults.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Mr. Bello acknowledges that social media can be both beneficial and harmful. He advises Aliya to use it wisely, warning her against misinformation, addiction, and moral decay. His lesson is about balance—embracing technology while maintaining personal integrity. Therefore, the correct answer is that social media can be useful if used responsibly."
+},
+{
+  question: "52. What did Aliya learn from her experience with the rumor about her at school?",
+  a: "That she should fight back physically.",
+  b: "That she should value integrity over public opinion.",
+  c: "That teachers cannot be trusted.",
+  d: "That rumors always carry truth.",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "When faced with false rumors at school, Aliya learns to stay true to her character rather than react impulsively. She realizes that integrity and self-respect matter more than others’ opinions. This experience strengthens her moral maturity and self-confidence. Hence, option (b) captures the key lesson."
+},
+{
+  question: "53. Which of the following best describes Aliya’s personality?",
+  a: "Curious, intelligent, and thoughtful.",
+  b: "Rebellious, careless, and lazy.",
+  c: "Shy, fearful, and secretive.",
+  d: "Overconfident, selfish, and insensitive.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Aliya is portrayed as an intelligent and reflective teenager who questions life’s complexities. She is open-minded and eager to learn, often seeking her father’s advice. Her curiosity drives her personal growth throughout the story. Therefore, the best description of her personality is option (a)."
+},
+{
+  question: "54. How did Mr. Bello define love in his letter to Aliya?",
+  a: "Love is about responsibility and respect, not just emotions.",
+  b: "Love is only physical attraction.",
+  c: "Love is an adventure without limits.",
+  d: "Love is purely material gain.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "In his letter, Mr. Bello explains that love goes beyond emotional or physical attraction. He teaches Aliya that genuine love is built on respect, responsibility, and understanding. His view contrasts with society’s shallow perception of love. Hence, option (a) accurately reflects his message."
+},
+{
+  question: "55. Why did Mr. Bello include facts and stories in his letters?",
+  a: "To make the lessons more practical and engaging.",
+  b: "To fill pages without meaning.",
+  c: "To confuse Aliya intentionally.",
+  d: "To boast about his achievements.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Mr. Bello uses stories, real-life examples, and facts to make his moral lessons relatable. This approach keeps Aliya interested and helps her connect abstract values to real situations. His storytelling method ensures that wisdom is both engaging and memorable. Hence, the correct answer is (a)."
+},
+{
+  question: "56. Which moral principle is repeated throughout the novel?",
+  a: "Integrity and responsibility in one’s actions.",
+  b: "The importance of wealth and fame.",
+  c: "The need to compete with others aggressively.",
+  d: "The avoidance of education for spiritual growth.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Throughout *Sweet Sixteen*, both Aliya and her father emphasize honesty, discipline, and moral responsibility. The novel teaches that character defines success more than status or possessions. Every key lesson connects back to integrity as a guiding value. Therefore, option (a) best captures the recurring moral theme."
+},
+{
+  question: "57. How does Aliya’s relationship with her father influence her character?",
+  a: "It helps her to build confidence and moral awareness.",
+  b: "It makes her dependent and insecure.",
+  c: "It discourages her from learning.",
+  d: "It limits her freedom completely.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Aliya’s close bond with her father shapes her emotional and moral development. His constant communication, guidance, and love empower her to think critically and act responsibly. Their relationship demonstrates the value of parental involvement in shaping strong character. Hence, option (a) is correct."
+},
+{
+  question: "58. Which incident highlights the theme of peer pressure in the novel?",
+  a: "Aliya’s reaction to the rumor spread by her classmates.",
+  b: "Mr. Bello’s career decision.",
+  c: "Aliya’s mother’s religious advice.",
+  d: "Grace’s change of school.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The rumor about Aliya at school exposes the negative influence of peer pressure. She is tested by gossip and judgment from her classmates but learns to respond with maturity. This event teaches her to remain steadfast and not conform to social expectations. Therefore, option (a) illustrates this theme."
+},
+{
+  question: "59. What message does the author send about parenting?",
+  a: "Good parenting involves communication, empathy, and guidance.",
+  b: "Parents should leave moral training to schools.",
+  c: "Children should not question parental rules.",
+  d: "Discipline is more important than dialogue.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Through Mr. Bello’s relationship with Aliya, the author shows that good parenting requires patience, understanding, and open communication. The novel highlights the importance of parents being friends and mentors to their children. It argues that moral upbringing starts at home, not just in schools. Hence, option (a) best reflects this lesson."
+},
+{
+  question: "60. The overall tone of the novel *Sweet Sixteen* can best be described as",
+  a: "reflective and instructive.",
+  b: "sarcastic and humorous.",
+  c: "dark and tragic.",
+  d: "angry and confrontational.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The tone of *Sweet Sixteen* is calm, thoughtful, and filled with moral reflection. The author uses Aliya’s story to teach lessons without being judgmental or harsh. The writing encourages introspection and learning, giving it both reflective and instructive qualities. Therefore, option (a) is correct."
+}
+
+
+];
+   
+   
+    
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

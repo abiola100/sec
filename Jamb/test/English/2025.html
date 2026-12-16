@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2025 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2025 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+    const quizData = [
+  {
+    question: "1. A suitable title for the passage is:",
+    a: "democracy",
+    b: "discrimination",
+    c: "equality",
+    d: "freedom",
+    correct: "c",
+    section: "PASSAGE I (Questions 1–6)",
+    passage: "Read the following passage and answer the questions that follow.",
+    sp: "Passage I:",
+    p: "When Thomas Jefferson wrote in the American Declaration of Independence that 'all men are created equal', he was not describing men's endowments but their political and legal rights. He was not saying that men do not differ from one another in the powers and dimensions of their bodies, minds, and characters. He was asserting that despite variations and differences, they all possessed the right to equal political and legal treatment. However, we must ask, of what real value is political and legal equality to a man who has no bread to eat, no clothes to wear, no roof to shelter him, and no chance to earn a livelihood? We understand a democratic nation as one that provides for its citizens' minimum health and protection in deprivation, losses, and fears. In our time, the nations of the democratic world have installed elaborate systems of social security and welfare, ranging from compensation for industrial accidents to subsidized housing, unemployment insurance, old-age pensions, psychiatric care, and national health services. It is encouraging that democratic nations are making serious efforts to provide against the characteristic losses and disasters of human life. The evolving status of the Negro in America is attracting the attention of the champions of equality. Much has been written about the wrongs, injustice, and inequalities faced by the coloured citizens of the USA, and much remains to be said because the history of this struggle for human rights is still unfolding.",
+    explanation: "The passage focuses on equality as the foundation of democracy and social welfare, making 'equality' the most suitable title."
+  },
+  {
+    question: "2. A revered but an encouragement",
+    a: "caters for beggars and outcasts",
+    b: "social welfare schemes",
+    c: "protection from human rights abuses",
+    d: "security against national disasters",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage praises the development of social security and welfare systems, so the correct answer is 'social welfare schemes'."
+  },
+  {
+    question: "3. According to the passage, a democratic nation is one which",
+    a: "arranges welfare packages for every citizen",
+    b: "absorbs the Negro into its political structure",
+    c: "grants equality to citizens",
+    d: "ensures socio-political and legal equality for every citizen",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage emphasizes that a democratic nation provides both political and legal equality as well as social welfare for all citizens."
+  },
+  {
+    question: "4. It could be deduced from the passage that",
+    a: "citizens have equal political and legal treatment in America",
+    b: "the nations of the democratic world have no political and legal hierarchy",
+    c: "democratic nations are expanding the provision of social welfare",
+    d: "equality obliterates differences and variations among races and nations",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage mentions that democratic nations are increasing social security and welfare provisions, showing progress in welfare expansion."
+  },
+  {
+    question: "5. From the passage, it is obvious that",
+    a: "there is a hierarchy of rights",
+    b: "all men possess the right to equal political affiliation",
+    c: "there is deprivation in democracy",
+    d: "the Negro in America are champions of equality",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Jefferson’s idea shows that although all men are politically and legally equal, there are still levels of needs and rights — a hierarchy of rights."
+  },
+  {
+    question: "6. Read the last paragraph of the passage and choose the meaning of 'unfolding' as used in the passage:",
+    a: "collapsing",
+    b: "concluding",
+    c: "developing",
+    d: "terminating",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "In context, 'unfolding' means that the struggle for human rights is still developing or progressing, not ending."
+  },
+  {
+    question: "7. The writer’s main concern in the passage is to emphasize the importance of ______.",
+    a: "democracy",
+    b: "education",
+    c: "social equality",
+    d: "leadership",
+    correct: "c",
+    section: "PASSAGE II (Questions 7–12)",
+    passage: "Read the passage carefully and answer the questions that follow.",
+    sp: "Passage II:",
+    p: "Education has long been recognized as the key to individual and national development. It empowers people with knowledge, skills, and values necessary for self-reliance. However, when education becomes a privilege of the rich, the purpose is defeated. A society that denies education to any segment of its population is preparing for inequality and conflict. Governments must therefore ensure equal access to education for all citizens if national progress is to be sustained.",
+    explanation: "The writer stresses that education must be accessible to everyone to maintain equality and prevent conflict, hence 'social equality' is the focus."
+  },
+  {
+    question: "8. According to the writer, education becomes meaningless when it ______.",
+    a: "is free for all",
+    b: "is only for the rich",
+    c: "is given to children",
+    d: "is supported by government",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage states that when education becomes a privilege of the rich, it loses its true purpose, making option 'b' correct."
+  },
+  {
+    question: "9. The phrase 'key to development' implies that education ______.",
+    a: "is a form of wealth",
+    b: "guarantees employment",
+    c: "is essential for progress",
+    d: "is expensive",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Saying education is the 'key to development' means it is essential or necessary for progress."
+  },
+    {
+    question: "10. The phrase 'taken for granted' as used in the passage means",
+    a: "not appreciated enough",
+    b: "completely understood",
+    c: "carefully considered",
+    d: "used regularly",
+    correct: "a",
+    explanation: "To 'take something for granted' means to fail to appreciate its value or importance because it is always available or familiar."
+  },
+ 
+  {
+    question: "11. The tone of the writer can best be described as ______.",
+    a: "sarcastic",
+    b: "persuasive",
+    c: "indifferent",
+    d: "sympathetic",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The writer uses logical reasoning and appeals to justice to convince the reader about the importance of equal access to education. This makes the tone persuasive."
+  },
+  {
+    question: "12. The expression 'preparing for inequality and conflict' means ______.",
+    a: "training citizens for peace",
+    b: "creating unity among people",
+    c: "inviting social unrest",
+    d: "improving relationships",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase implies that denying education to some groups will lead to division and social disorder, which means inviting social unrest."
+  },
+  {
+    question: "13. The synonym of the word 'profusely' is ______.",
+    a: "slowly",
+    b: "excessively",
+    c: "diffusely",
+    d: "clearly",
+    correct: "b",
+    section: "LEXIS: SYNONYMS (Questions 13–17)",
+    passage: "In each question, choose the option nearest in meaning to the underlined word.",
+    sp: "",
+    p: "",
+    explanation: "'Profusely' means 'in large amounts' or 'abundantly', which is closest in meaning to 'excessively'."
+  },
+  {
+    question: "14. The prosecutor was accused of obstructing justice.",
+    a: "hindering",
+    b: "retarding",
+    c: "impeding",
+    d: "tempting",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Obstructing' means 'preventing or hindering' something from happening, so 'hindering' is the correct synonym."
+  },
+  {
+    question: "15. The government provided a new salary structure as an incentive.",
+    a: "reward",
+    b: "encouragement",
+    c: "advance",
+    d: "concession",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "An 'incentive' is something that motivates or encourages someone to act, hence 'encouragement' is the best synonym."
+  },
+  {
+    question: "16. Musa is a doting father.",
+    a: "loving",
+    b: "strict",
+    c: "nagging",
+    d: "boastful",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Doting' describes someone who shows excessive love or affection, making 'loving' the correct answer."
+  },
+  {
+    question: "17. The teacher scolded the lazy student.",
+    a: "rebuked",
+    b: "praised",
+    c: "ignored",
+    d: "rewarded",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Scolded' means 'rebuked' or 'spoke angrily to someone for doing something wrong'."
+  },
+  {
+    question: "18. The antonym of 'temperate' is ______.",
+    a: "extreme",
+    b: "moderate",
+    c: "balanced",
+    d: "dormant",
+    correct: "a",
+    section: "LEXIS: ANTONYMS (Questions 18–27)",
+    passage: "In each question, choose the option opposite in meaning to the underlined word.",
+    sp: "",
+    p: "",
+    explanation: "'Temperate' means 'moderate or self-restrained', so its opposite is 'extreme'."
+  },
+  {
+    question: "19. My father's advice was invaluable.",
+    a: "useful",
+    b: "worthless",
+    c: "helpful",
+    d: "precious",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Invaluable' means 'extremely valuable or priceless', therefore its opposite is 'worthless'."
+  },
+  {
+    question: "20. Musa hates Hadiza for her bellicose behaviour.",
+    a: "gentle",
+    b: "hostile",
+    c: "meek",
+    d: "talkative",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Bellicose' means 'aggressive or warlike', so its antonym is 'gentle'."
+  },
+
+  {
+    question: "21. There is much indifference in his attitude.",
+    a: "concern",
+    b: "nonchalance",
+    c: "laziness",
+    d: "interest",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'indifference' means a lack of concern, interest, or sympathy toward something or someone. When a person is indifferent, it means that they do not care or show any particular emotion or attention about a situation. The opposite of being indifferent is to show concern or care. Therefore, the correct answer is 'concern' because it expresses the direct opposite of 'indifference'. The other options such as 'nonchalance' and 'laziness' are close in meaning to indifference, not opposites."
+  },
+  {
+    question: "22. My brother married a loquacious woman.",
+    a: "quiet",
+    b: "noisy",
+    c: "beautiful",
+    d: "troublesome",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'loquacious' comes from the Latin word 'loqui', meaning 'to speak'. A loquacious person is someone who talks a lot; that is, very talkative or chatty. To find the antonym (the opposite word), we look for the option that means 'not talkative' or 'silent'. The word 'quiet' fits perfectly as it means 'not speaking much or being calm and silent'. 'Noisy' and 'troublesome' describe disturbance or irritation, while 'beautiful' describes appearance. Hence, the correct answer is 'quiet'."
+  },
+  {
+    question: "23. The country is now in a state of satiation.",
+    a: "hunger",
+    b: "thirst",
+    c: "danger",
+    d: "famine",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The term 'satiation' means being completely satisfied or full, usually after eating or fulfilling a desire. When a person or country is in a state of satiation, it means that they have had enough of something and need no more. The opposite of satiation is 'hunger', which means the need or desire for food. Although 'famine' and 'thirst' are related to hunger, 'hunger' directly expresses the opposite meaning of 'satiation'. Therefore, the correct answer is 'hunger'."
+  },
+  {
+    question: "24. The Minister was dropped for his ignoble act.",
+    a: "honourable",
+    b: "dishonest",
+    c: "foolish",
+    d: "criminal",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'ignoble' means dishonourable, shameful, or lacking in moral principles. It describes behaviour that is not worthy of respect or dignity. Therefore, the antonym of 'ignoble' is 'honourable', which means having or showing a high sense of integrity, respect, and moral uprightness. 'Dishonest', 'foolish', and 'criminal' do not mean the opposite; they all have negative meanings. Hence, 'honourable' is the correct answer."
+  },
+  {
+    question: "25. His cruelty defies logical explanation.",
+    a: "kindness",
+    b: "hatred",
+    c: "stupidity",
+    d: "anger",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'cruelty' refers to the quality of being cruel, which means being deliberately mean, harsh, or causing pain to others without compassion. The opposite of cruelty is 'kindness', which means being gentle, compassionate, and considerate toward others. 'Hatred' and 'anger' are both negative emotions related to cruelty, not opposites of it. 'Stupidity' refers to a lack of intelligence, which is unrelated. Therefore, 'kindness' is the correct antonym of 'cruelty'."
+  },
+  {
+    question: "26. Drinya balances the pad on her head with accustomed ease.",
+    a: "unusual",
+    b: "familiar",
+    c: "pleasing",
+    d: "awkward",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'accustomed' means something that has become usual or familiar due to repetition or constant practice. For example, if someone is accustomed to carrying loads on their head, it means they are used to it and do it with ease. The antonym is 'unusual', which means something that is not common or not habitual. 'Familiar' is similar in meaning to 'accustomed', while 'pleasing' and 'awkward' do not fit logically. Thus, the correct answer is 'unusual'."
+  },
+  {
+    question: "27. The leader’s action was deliberate.",
+    a: "intentional",
+    b: "careless",
+    c: "thoughtless",
+    d: "hasty",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'deliberate' means done intentionally, carefully, or after thoughtful consideration. It shows that an action was planned rather than accidental. Therefore, the opposite would be an action that is done without care or planning. 'Careless' fits that meaning perfectly, as it means done without attention, thought, or caution. 'Intentional' means the same as deliberate, while 'thoughtless' and 'hasty' describe other kinds of behaviour but are not perfect opposites. The correct answer is 'careless'."
+  },
+  {
+    question: "28. Choose the word that has the same consonant sound as the one underlined in Result.",
+    a: "rescued",
+    b: "snow",
+    c: "unasked",
+    d: "wise",
+    correct: "c",
+    section: "ORAL ENGLISH (Questions 28–60)",
+    passage: "In each question, choose the option that best fits the sound pattern or stress described.",
+    sp: "",
+    p: "",
+    explanation: "The word 'Result' ends with the /t/ sound. When we pronounce 'unasked', we also have the /t/ sound at the end, even though the spelling is different. This makes them phonetically similar in final consonant sound. The other options — 'rescued', 'snow', and 'wise' — end with different sounds: /d/, /oʊ/, and /z/ respectively. Therefore, the correct answer is 'unasked' because it shares the same /t/ consonant sound as 'Result'."
+  },
+  {
+    question: "29. Choose the word that has the same consonant sound as the one underlined in Dagger.",
+    a: "advantage",
+    b: "disdain",
+    c: "admonisher",
+    d: "dagger",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "In the word 'dagger', the underlined sound is the /g/ sound (a voiced velar plosive). Among the options, 'dagger' itself contains the same /g/ sound. The other options — 'advantage', 'disdain', and 'admonisher' — do not contain that particular consonant sound in the same position or quality. Therefore, 'dagger' is the only word with the same consonant sound as the one underlined."
+  },
+  {
+    question: "30. Choose the word that has the same vowel sound as the one underlined in Thought.",
+    a: "out",
+    b: "weather",
+    c: "theatre",
+    d: "fate",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The vowel sound in the word 'Thought' is the long vowel /ɔː/, which is the same sound you find in words such as 'caught' and 'bought'. Among the given options, 'theatre' shares a similar vowel sound in the first syllable depending on accent, while the others — 'out' (/aʊ/), 'weather' (/e/), and 'fate' (/eɪ/) — have completely different vowel sounds. Hence, the correct answer is 'theatre'."
+  },
+  {
+    question: "21. There is much indifference in his attitude.",
+    a: "concern",
+    b: "nonchalance",
+    c: "laziness",
+    d: "interest",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Indifference' means a lack of concern or interest. The opposite of that is 'concern'."
+  },
+  {
+    question: "22. My brother married a loquacious woman.",
+    a: "quiet",
+    b: "noisy",
+    c: "beautiful",
+    d: "troublesome",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Loquacious' means very talkative, so the antonym is 'quiet'."
+  },
+  {
+    question: "23. The country is now in a state of satiation.",
+    a: "hunger",
+    b: "thirst",
+    c: "danger",
+    d: "famine",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Satiation' means the state of being fully satisfied, so its opposite is 'hunger'."
+  },
+  {
+    question: "24. The Minister was dropped for his ignoble act.",
+    a: "honourable",
+    b: "dishonest",
+    c: "foolish",
+    d: "criminal",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Ignoble' means dishonourable or shameful, so its opposite is 'honourable'."
+  },
+  {
+    question: "25. His cruelty defies logical explanation.",
+    a: "kindness",
+    b: "hatred",
+    c: "stupidity",
+    d: "anger",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Cruelty' means extreme unkindness or brutality. The antonym is 'kindness'."
+  },
+  {
+    question: "26. Drinya balances the pad on her head with accustomed ease.",
+    a: "unusual",
+    b: "familiar",
+    c: "pleasing",
+    d: "awkward",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Accustomed' means 'usual' or 'familiar'. Therefore, its opposite is 'unusual'."
+  },
+  {
+    question: "27. The leader’s action was deliberate.",
+    a: "intentional",
+    b: "careless",
+    c: "thoughtless",
+    d: "hasty",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Deliberate' means 'intentional or planned', so the opposite is 'careless'."
+  },
+  {
+    question: "28. Choose the word that has the same consonant sound as the one underlined in Result.",
+    a: "rescued",
+    b: "snow",
+    c: "unasked",
+    d: "wise",
+    correct: "c",
+    section: "ORAL ENGLISH (Questions 28–60)",
+    passage: "In each question, choose the option that best fits the sound pattern or stress described.",
+    sp: "",
+    p: "",
+    explanation: "The /t/ sound at the end of 'Result' is the same as in 'unasked'."
+  },
+  {
+    question: "29. Choose the word that has the same consonant sound as the one underlined in Dagger.",
+    a: "advantage",
+    b: "disdain",
+    c: "admonisher",
+    d: "dagger",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'dagger' repeats the same /g/ sound as the underlined one in the question, so 'dagger' itself is correct."
+  },
+  {
+    question: "30. Choose the word that has the same vowel sound as the one underlined in Thought.",
+    a: "out",
+    b: "weather",
+    c: "theatre",
+    d: "fate",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The vowel sound in 'Thought' is /ɔː/, and 'theatre' shares a similar long vowel sound, making it the correct answer."
+  },
+  
+  {
+    question: "31. The word with stress on the first syllable is:",
+    a: "CERemony",
+    b: "ceREmony",
+    c: "cereMONy",
+    d: "ceremoNY",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct stress pattern in 'ceremony' falls on the first syllable, making it 'CERemony'. Words ending with '-mony' or '-ny' often have their stress on the first syllable, such as 'SYMpany' (symphony) and 'PARody'. Therefore, 'CERemony' is correct because the main stress is on the first syllable."
+  },
+  {
+    question: "32. The correctly stressed syllable in 'Sheer' is:",
+    a: "sheer",
+    b: "share",
+    c: "shade",
+    d: "shrade",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'sheer' is a monosyllabic word, which means it has only one syllable. Therefore, the entire word naturally carries the stress. The other options are irrelevant because they are different words with unrelated meanings. Hence, the correct answer is 'sheer'."
+  },
+  {
+    question: "33. The stressed syllable in 'Great' is:",
+    a: "creak",
+    b: "crate",
+    c: "great",
+    d: "grate",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'great' has only one syllable, which automatically takes the stress. Monosyllabic words like 'great', 'good', and 'fast' are always stressed on their only syllable. Therefore, 'great' is the correct answer."
+  },
+  {
+    question: "34. The stressed syllable in 'Own' is:",
+    a: "brown",
+    b: "frown",
+    c: "gown",
+    d: "phone",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'own' is a monosyllabic word, and all single-syllable words have stress on their only syllable. In sound similarity, 'phone' shares the same vowel sound /əʊ/ as 'own'. Hence, 'phone' is correct because it matches the vowel sound pattern and stress."
+  },
+  {
+    question: "35. The appropriate stress pattern for 'Ceremoniously' is:",
+    a: "ceREmoniously",
+    b: "cEREmoniously",
+    c: "ceremoNIOUSly",
+    d: "ceremoniousLY",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'ceremoniously' is derived from 'ceremony'. The stress remains on the second syllable from the root 'CERemony' → 'ceREmonious' → 'cEREmoniously'. Therefore, the correct stress is on the second syllable, making option (b) correct."
+  },
+  {
+    question: "36. The synonym of 'elated' is ______.",
+    a: "happy",
+    b: "sad",
+    c: "angry",
+    d: "worried",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'elated' means extremely happy or joyful. For example, 'She felt elated after hearing the good news.' Therefore, the synonym of 'elated' is 'happy'. The other words (sad, angry, worried) have opposite or unrelated meanings."
+  },
+  {
+    question: "37. The opposite of 'ancient' is ______.",
+    a: "modern",
+    b: "old",
+    c: "aged",
+    d: "past",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'ancient' means very old or belonging to the distant past. Its opposite is 'modern', which means new, recent, or current. Words like 'old' and 'aged' have similar meanings to 'ancient', not opposites. Therefore, 'modern' is correct."
+  },
+  {
+    question: "38. The synonym of 'scarce' is ______.",
+    a: "rare",
+    b: "plentiful",
+    c: "abundant",
+    d: "numerous",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'scarce' means something that is not easily found or available in limited quantity. 'Rare' has a similar meaning, referring to something uncommon or hard to find. The other options ('plentiful', 'abundant', 'numerous') mean there is a lot of something, which are opposites. Hence, 'rare' is correct."
+  },
+  {
+    question: "39. The opposite of 'abandon' is ______.",
+    a: "leave",
+    b: "keep",
+    c: "cherish",
+    d: "maintain",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'abandon' means to leave something or someone behind permanently. Its opposite is 'keep', which means to retain, continue, or hold on to something. Therefore, 'keep' is the correct opposite."
+  },
+  {
+    question: "40. The synonym of 'fragile' is ______.",
+    a: "delicate",
+    b: "strong",
+    c: "solid",
+    d: "hard",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'fragile' means easily broken or damaged. 'Delicate' has the same meaning — something that requires careful handling because it can break easily. The other words ('strong', 'solid', 'hard') describe the opposite. Therefore, 'delicate' is correct."
+  },
+  
+  {
+    question: "41. The opposite of 'arrival' is ______.",
+    a: "entrance",
+    b: "departure",
+    c: "return",
+    d: "journey",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'arrival' means the act of coming to a place or reaching a destination. Its opposite is 'departure', which means the act of leaving or going away from a place. For example, 'The arrival of the train' is the opposite of 'The departure of the train'. 'Entrance' means a way in, not the act of coming, and 'journey' refers to travel itself, not the act of arriving or leaving. Therefore, 'departure' is correct."
+  },
+  {
+    question: "42. The synonym of 'peril' is ______.",
+    a: "safety",
+    b: "danger",
+    c: "comfort",
+    d: "protection",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'peril' means serious or immediate danger. It describes a situation where there is risk or threat of harm. The synonym of 'peril' is therefore 'danger'. 'Safety' and 'protection' mean the state of being free from danger, so they are opposites. 'Comfort' is unrelated to danger. Hence, the correct answer is 'danger'."
+  },
+  {
+    question: "43. The opposite of 'victory' is ______.",
+    a: "defeat",
+    b: "success",
+    c: "loss",
+    d: "failure",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'victory' means winning or success in a struggle, contest, or war. The direct opposite of 'victory' is 'defeat', which means losing. 'Loss' and 'failure' are close in meaning but are general terms, while 'defeat' is the precise opposite of 'victory' in any competition or battle. Hence, 'defeat' is the correct answer."
+  },
+  {
+    question: "44. The synonym of 'conceal' is ______.",
+    a: "hide",
+    b: "expose",
+    c: "display",
+    d: "reveal",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'conceal' means to hide something or keep it from being seen or known. Therefore, its synonym is 'hide'. The words 'expose', 'display', and 'reveal' mean to make something visible or known, which are all opposites of 'conceal'. For example, 'He tried to conceal the letter under his coat' means 'He tried to hide the letter'."
+  },
+  {
+    question: "45. The opposite of 'expand' is ______.",
+    a: "contract",
+    b: "increase",
+    c: "stretch",
+    d: "enlarge",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'expand' means to make something larger or to increase in size, area, or amount. The opposite is 'contract', which means to become smaller or to shrink. For example, 'Metals expand when heated and contract when cooled.' The words 'increase', 'stretch', and 'enlarge' have similar meanings to 'expand', not opposites. Therefore, 'contract' is the correct answer."
+  },
+  {
+    question: "46. Choose the correct stress in 'committee'.",
+    a: "COMmittee",
+    b: "comMITtee",
+    c: "commitTEE",
+    d: "coMMITtee",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'committee' has three syllables: com – mit – tee. The main stress falls on the second syllable, making the correct pronunciation 'comMITtee' (/kəˈmɪti/). The first syllable is weak, and the last syllable is unstressed. Therefore, the correct stress is on the second syllable."
+  },
+  {
+    question: "47. Choose the word with the same sound as 'shoe'.",
+    a: "show",
+    b: "sue",
+    c: "sure",
+    d: "blue",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'shoe' is pronounced /ʃuː/. The word that shares the same vowel sound /uː/ and final consonant pattern is 'sue' (/suː/). Although 'show' and 'sure' start with the same 'sh' sound, their vowel sounds are different. 'Blue' has the same vowel but begins with a different consonant, so 'sue' is the closest match."
+  },
+  {
+    question: "48. The word 'island' has ______ syllables.",
+    a: "one",
+    b: "two",
+    c: "three",
+    d: "four",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'island' is pronounced /ˈaɪ.lənd/. It has two syllables: 'is' (pronounced /aɪ/) and 'land' (/lənd/). The 's' is silent in spelling but does not remove the syllable count. Therefore, 'island' has two syllables. Many learners mistakenly think it has one because it sounds short, but the stress pattern confirms two syllables."
+  },
+  {
+    question: "49. The stress in 'politics' falls on the ______ syllable.",
+    a: "first",
+    b: "second",
+    c: "third",
+    d: "last",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'politics' has three syllables: po – li – tics. The main stress falls on the first syllable: 'POLitics' (/ˈpɒlɪtɪks/). In English, most three-syllable nouns that end with '-ics' (like 'economics', 'physics', and 'mathematics') have their stress on the first syllable. Therefore, 'first' is correct."
+  },
+  {
+    question: "50. Choose the correct sound of 'ch' in 'machine'.",
+    a: "k",
+    b: "sh",
+    c: "ch",
+    d: "tch",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "In the word 'machine', the letters 'ch' are pronounced as /ʃ/, which is the same sound as 'sh' in 'she' or 'shop'. This is because the word 'machine' comes from French, and in such borrowed words, 'ch' is usually pronounced /ʃ/. Therefore, the correct sound of 'ch' in 'machine' is 'sh'."
+  },
+ 
+  {
+    question: "51. The word 'cup' has the same vowel sound as ______.",
+    a: "book",
+    b: "cut",
+    c: "cope",
+    d: "cube",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'cup' is pronounced /kʌp/. The vowel sound /ʌ/ is the same short 'uh' sound heard in 'cut' (/kʌt/). The word 'book' has the /ʊ/ sound, which is shorter and different, while 'cope' has the long /əʊ/ sound, and 'cube' has the /juː/ sound. Therefore, 'cut' is the only correct match for the vowel sound in 'cup'."
+  },
+  {
+    question: "52. The correct stress in 'photography' is on the ______ syllable.",
+    a: "first",
+    b: "second",
+    c: "third",
+    d: "fourth",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'photography' has four syllables: pho – to – gra – phy. The main stress falls on the third syllable, making it /fəˈtɒgrəfi/. This is different from 'PHOtograph' (stress on the first syllable) and 'phoTOgraphic' (stress on the second). The shift in stress depends on the word form. Therefore, the correct stress for 'photography' is on the third syllable."
+  },
+  {
+    question: "53. The word 'famous' has ______ syllables.",
+    a: "one",
+    b: "two",
+    c: "three",
+    d: "four",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'famous' is pronounced /ˈfeɪ.məs/. It has two syllables: 'fay' and 'mous'. The first syllable 'fay' carries the stress. Therefore, 'famous' has two syllables, and the correct answer is 'two'."
+  },
+  {
+    question: "54. The sound /θ/ is represented in ______.",
+    a: "think",
+    b: "this",
+    c: "though",
+    d: "that",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The symbol /θ/ represents a voiceless 'th' sound, as heard in 'think', 'thank', or 'thick'. It is produced without vibration of the vocal cords. The words 'this', 'though', and 'that' contain the voiced version /ð/. Therefore, 'think' correctly represents the /θ/ sound."
+  },
+  {
+    question: "55. Choose the word that rhymes with 'night'.",
+    a: "fight",
+    b: "fit",
+    c: "neat",
+    d: "note",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'night' rhymes with 'fight' because both share the same ending sound pattern /aɪt/. The other options differ in vowel or ending sounds: 'fit' (/ɪt/), 'neat' (/iːt/), and 'note' (/əʊt/). Therefore, 'fight' is the correct rhyming word for 'night'."
+  },
+  {
+    question: "56. The stress in 'education' falls on the ______ syllable.",
+    a: "first",
+    b: "second",
+    c: "third",
+    d: "fourth",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'education' has four syllables: e – du – ca – tion. The stress falls on the third syllable, making it /ˌedʒuˈkeɪʃən/. The word is stressed on 'ca', so the correct answer is 'third'. This pattern is consistent in many words ending with '-cation', such as 'vacation' and 'dedication'."
+  },
+  {
+    question: "57. Choose the option that is correctly stressed with the given word: Sheer.",
+    a: "sheer",
+    b: "share",
+    c: "shade",
+    d: "shrade",
+    correct: "a",
+    section: "ORAL ENGLISH (Questions 54–60)",
+    passage: "In each of questions 57 to 59, choose the option correctly stressed with the given word.",
+    sp: "",
+    p: "",
+    explanation: "The word 'sheer' is a monosyllabic word, so its only syllable carries the stress. Therefore, the word itself is fully stressed. None of the other options ('share', 'shade', 'shrade') have any relevance to stress comparison here. Hence, 'sheer' is correct."
+  },
+  {
+    question: "58. Choose the option that is correctly stressed with the given word: Great.",
+    a: "creak",
+    b: "crate",
+    c: "great",
+    d: "grate",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Like 'sheer', the word 'great' has only one syllable, so the stress naturally falls on that single syllable. It is pronounced /ɡreɪt/. The correct option is 'great' because it matches both the stress and the sound pattern of the given word."
+  },
+  {
+    question: "59. Choose the option that is correctly stressed with the given word: Own.",
+    a: "brown",
+    b: "frown",
+    c: "gown",
+    d: "phone",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'own' is a single-syllable word pronounced /əʊn/. Its stress is on that only syllable. The word 'phone' (/fəʊn/) has the same vowel sound /əʊ/ and a similar sound structure. Therefore, 'phone' is the correct option."
+  },
+  {
+    question: "60. In the word 'Ceremoniously', choose the appropriate stress pattern from the options. The syllables are written in capital letters.",
+    a: "ceREmoniously",
+    b: "cEREmoniously",
+    c: "ceremoNIOUSly",
+    d: "ceremoniousLY",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'ceremoniously' is pronounced /ˌserɪˈməʊniəsli/. It comes from the base word 'ceremony' which has stress on the first syllable 'CERemony'. When suffixes like '-ous' and '-ly' are added, the stress often shifts to the second syllable to maintain rhythm. Therefore, the correct stress pattern is 'cEREmoniously', with emphasis on 're'."
+  }
+
+
+
+
+
+
+
+
+
+
+
+];
+
+    
+   
+    
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2017 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2017 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   
+    
+    const quizData = [
+  {
+    question: "1. At first, we found life in the town very exciting, but soon it became rather _______.",
+    a: "tiring",
+    b: "disturbing",
+    c: "burdensome",
+    d: "boring",
+    correct: "d",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The sentence indicates a change from excitement to a negative feeling. 'Boring' describes something that is not interesting anymore. 'Tiring' relates to fatigue, 'disturbing' relates to worry, and 'burdensome' relates to something heavy or oppressive. 'Boring' fits best."
+  },
+  {
+    question: "2. The teacher asked us to write a composition on the _______ of education in Nigeria.",
+    a: "importance",
+    b: "significance",
+    c: "function",
+    d: "utility",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Importance' shows value or benefit. 'Significance' is similar but more formal, 'function' means role, and 'utility' means usefulness. 'Importance' fits the sentence best."
+  },
+  {
+    question: "3. Choose the word that is closest in meaning to 'elated'.",
+    a: "sad",
+    b: "happy",
+    c: "confused",
+    d: "angry",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Elated' means very happy and excited. 'Happy' is closest in meaning. 'Sad', 'confused', and 'angry' are incorrect."
+  },
+  {
+    question: "4. Choose the word that is opposite in meaning to 'scarce'.",
+    a: "rare",
+    b: "abundant",
+    c: "limited",
+    d: "insufficient",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Scarce' means rare or in short supply. The opposite is 'abundant', which means plentiful. 'Rare', 'limited', and 'insufficient' are similar to scarce, so they are incorrect."
+  },
+  {
+    question: "5. The company's new policy aims to _______ employee productivity.",
+    a: "decrease",
+    b: "maintain",
+    c: "enhance",
+    d: "ignore",
+    correct: "c",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Aims' shows intention to improve. 'Enhance' means to increase or improve, which fits perfectly. 'Decrease' is opposite, 'maintain' means keep same, and 'ignore' does not fit."
+  },
+  {
+    question: "6. The novel's _______ was unexpected and left readers in suspense.",
+    a: "beginning",
+    b: "climax",
+    c: "conclusion",
+    d: "setting",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Climax' is the point of highest tension in a story, which is suspenseful. 'Beginning' is start, 'conclusion' is end, 'setting' is location or time. Therefore, 'climax' fits best."
+  },
+  {
+    question: "7. Choose the most appropriate stress pattern: Constitution.",
+    a: "CON—sti—tu—tion",
+    b: "con—STI—tu—tion",
+    c: "con—sti—TU—tion",
+    d: "con—sti—tu—TION",
+    correct: "c",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct pronunciation stresses the third syllable: con-sti-TU-tion. Other options misplace the stress."
+  },
+  {
+    question: "8. The manager's decision was based on _______ information.",
+    a: "accurate",
+    b: "vague",
+    c: "misleading",
+    d: "irrelevant",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Accurate' means correct and reliable, which is necessary for a manager's decision. 'Vague', 'misleading', and 'irrelevant' are incorrect."
+  },
+  {
+    question: "9. We wished to win the tournament, but we knew our _____ were slim.",
+    a: "skills",
+    b: "opportunities",
+    c: "odds",
+    d: "chances",
+    correct: "c",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Slim odds' is an idiomatic phrase meaning low probability. 'Chances' could fit but 'odds' is more precise. 'Skills' and 'opportunities' are not correct in context."
+  },
+  {
+    question: "10. Before giving his speech, the chairman ____ copies of it to the members of the council.",
+    a: "duplicated",
+    b: "spread",
+    c: "circulated",
+    d: "printed",
+    correct: "c",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Circulated' means to distribute to multiple people. 'Duplicated' is just copying, 'spread' is informal, 'printed' is making copies but not giving out. 'Circulated' fits best."
+  },
+  {
+    question: "11. The athlete's _______ performance earned her a gold medal.",
+    a: "average",
+    b: "exceptional",
+    c: "poor",
+    d: "mediocre",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Winning a gold medal implies an outstanding performance. 'Exceptional' means very good. Other options are average or poor, so incorrect."
+  },
+  {
+    question: "12. The felling of trees contributes to environmental _______.",
+    a: "pollution",
+    b: "damage",
+    c: "degradation",
+    d: "destruction",
+    correct: "c",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Degradation' means gradual deterioration. Cutting trees harms soil, air, and wildlife, so it is environmental degradation. 'Pollution' is adding harmful substances, 'damage' is general harm, 'destruction' is complete ruin. 'Degradation' fits best."
+  },
+  {
+    question: "13. The chairman is _______.",
+    a: "parsimonious",
+    b: "generous",
+    c: "extravagant",
+    d: "wasteful",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Generous' means willing to give or share. 'Parsimonious' is stingy, 'extravagant' spends too much, 'wasteful' spends carelessly. 'Generous' is correct."
+  },
+  {
+    question: "14. The scientist conducted an _______ to test the hypothesis.",
+    a: "experiment",
+    b: "observation",
+    c: "analysis",
+    d: "interview",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Experiment' is a practical procedure to test a hypothesis. 'Observation' is just watching, 'analysis' is examining data, 'interview' is asking questions. 'Experiment' fits best."
+  },
+  {
+    question: "15. The story teaches that success in school requires _______.",
+    a: "cheating",
+    b: "dedication and integrity",
+    c: "favoritism",
+    d: "avoiding work",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Dedication and integrity' means working hard and being honest, which leads to true success. Other options are unethical or lazy."
+  },
+  {
+    question: "16. If she _______ earlier, she would have caught the bus.",
+    a: "leaves",
+    b: "left",
+    c: "had left",
+    d: "has left",
+    correct: "c",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "This is a third conditional about a past event that did not happen. 'Had left' is past perfect tense, which is correct. Others are wrong tenses."
+  },
+  {
+    question: "17. He said he _______ come to the party if he finished work on time.",
+    a: "will",
+    b: "would",
+    c: "shall",
+    d: "must",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "This is reported speech. 'Will' becomes 'would' when reporting, so 'would' is correct. Others do not fit."
+  },
+  {
+    question: "18. The principal _______ the students to complete the assignment before the weekend.",
+    a: "ordered",
+    b: "instructs",
+    c: "demands",
+    d: "forced",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Ordered' is past tense and indicates instruction. 'Instructs' is present tense, 'demands' is too strong, 'forced' implies coercion. 'Ordered' is correct."
+  },
+  {
+    question: "19. It is important that every student _______ punctual to school.",
+    a: "be",
+    b: "is",
+    c: "are",
+    d: "were",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "This is subjunctive mood. After 'It is important that', use base form 'be'. 'Is', 'are', 'were' are incorrect."
+  },
+  {
+    question: "20. She had never seen such a beautiful painting _______.",
+    a: "before",
+    b: "now",
+    c: "yet",
+    d: "still",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Before' indicates at any earlier time. 'Now' is present, 'yet' is unfinished action, 'still' is continuity. 'Before' is correct."
+  },
+  
+  {
+    question: "21. The children _______ playing when the teacher entered the classroom.",
+    a: "were",
+    b: "was",
+    c: "are",
+    d: "is",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The sentence is in past continuous tense because it describes an ongoing action in the past. 'Were' is the correct past tense form for plural subjects. 'Was' is singular, and 'are'/'is' are present tense, so they are incorrect."
+  },
+  {
+    question: "22. He suggested that I _______ the report before submission.",
+    a: "reviews",
+    b: "review",
+    c: "reviewed",
+    d: "reviewing",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "After verbs like 'suggest', the subjunctive mood is used. The base form 'review' is correct. 'Reviews' is present tense, 'reviewed' is past, 'reviewing' is a gerund, so all are incorrect."
+  },
+  {
+    question: "23. Unless the rain _______ soon, the match will be postponed.",
+    a: "stops",
+    b: "stop",
+    c: "stopped",
+    d: "stopping",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "This is a first conditional sentence talking about the future. We use present tense 'stops' in the 'unless' clause. 'Stop' is base form, 'stopped' is past, 'stopping' is incorrect here."
+  },
+  {
+    question: "24. The government promised that it _______ more schools in rural areas.",
+    a: "will build",
+    b: "builds",
+    c: "built",
+    d: "has built",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The sentence refers to a future action promised by the government. 'Will build' is future tense and correct. 'Builds' is present, 'built' is past, 'has built' is present perfect."
+  },
+  {
+    question: "25. By the time he arrived, the guests _______ dinner.",
+    a: "had eaten",
+    b: "ate",
+    c: "eat",
+    d: "have eaten",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "This is past perfect tense because one past action happened before another past action. 'Had eaten' shows that dinner was finished before he arrived. 'Ate' is simple past and less precise, 'eat' is present, 'have eaten' is present perfect."
+  },
+  {
+    question: "26. Choose the correct passive form: They built the bridge last year.",
+    a: "The bridge was built last year.",
+    b: "The bridge is built last year.",
+    c: "The bridge built last year.",
+    d: "The bridge has built last year.",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The original sentence is in past tense. In passive voice, past tense 'was built' is correct. 'Is built' is present, 'built last year' is incomplete, 'has built' is present perfect."
+  },
+  {
+    question: "27. She will not attend the meeting unless she _______ invited.",
+    a: "is",
+    b: "was",
+    c: "will be",
+    d: "were",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Unless' is like 'if not'. The sentence refers to the future, so present tense 'is invited' is correct. 'Was' is past, 'will be' is redundant with 'will not attend', 'were' is subjunctive past, so incorrect."
+  },
+  {
+    question: "28. The teacher asked the students _______ their exercises carefully.",
+    a: "do",
+    b: "to do",
+    c: "doing",
+    d: "does",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "After verbs like 'asked', we use the infinitive form with 'to'. So 'to do' is correct. 'Do' without 'to' is wrong, 'doing' is gerund, 'does' is present tense."
+  },
+  {
+    question: "29. Choose the correct sentence: I am used to wake up early.",
+    a: "I am used to wake up early.",
+    b: "I am used to waking up early.",
+    c: "I used to waking up early.",
+    d: "I am use to waking up early.",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'be used to' is followed by a gerund (-ing form). So 'waking up' is correct. Other options are grammatically incorrect."
+  },
+  {
+    question: "30. The manager insisted that the employees _______ the report immediately.",
+    a: "submit",
+    b: "submits",
+    c: "submitted",
+    d: "submitting",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "After verbs like 'insisted', the subjunctive mood is used. The base form 'submit' is correct. 'Submits', 'submitted', and 'submitting' are all wrong."
+  },
+  {
+    question: "31. The man’s Achilles’ heel is _______.",
+    a: "his weakness",
+    b: "his strength",
+    c: "his courage",
+    d: "his fear",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Achilles’ heel' is an idiom that means a person's weakness. Other options do not match the idiom's meaning."
+  },
+  {
+    question: "32. To 'call it a day' means _______.",
+    a: "to start work",
+    b: "to finish work",
+    c: "to argue",
+    d: "to rest forever",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The idiom 'call it a day' means to stop working or finish for the day. Other options are incorrect meanings."
+  },
+  {
+    question: "33. 'Bite the bullet' means _______.",
+    a: "to avoid pain",
+    b: "to face a difficult situation",
+    c: "to fight someone",
+    d: "to lie",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Bite the bullet' is an idiom meaning to endure something painful or difficult bravely. Other options do not match."
+  },
+  {
+    question: "34. 'Break the ice' means _______.",
+    a: "to end a conflict",
+    b: "to start a conversation",
+    c: "to make a mistake",
+    d: "to panic",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Break the ice' is used when starting a conversation or making people feel comfortable. Other options are not correct."
+  },
+  {
+    question: "35. 'Once in a blue moon' means _______.",
+    a: "very rarely",
+    b: "very often",
+    c: "at night",
+    d: "unpredictably",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The idiom 'once in a blue moon' refers to something that happens very rarely. Other options are incorrect."
+  },
+  {
+    question: "36. Suleiman’s reason for becoming a Muslim is because Islam brings a sense of _______.",
+    a: "boldness and awareness",
+    b: "kindness and truthfulness",
+    c: "purpose and discipline",
+    d: "radicalism and aggression",
+    correct: "c",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The story emphasizes that Islam provides guidance and structure. 'Purpose and discipline' captures this idea. Other options are either partially correct or incorrect."
+  },
+  {
+    question: "37. The principal of Forcados High School was known for _______.",
+    a: "fairness and discipline",
+    b: "laziness and corruption",
+    c: "humour and kindness",
+    d: "strictness and cruelty",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The principal’s character in the story shows justice and order. 'Fairness and discipline' fits. Other options describe negative traits or different characteristics."
+  },
+  {
+    question: "38. The major conflict in the novel arises from _______.",
+    a: "student rivalry",
+    b: "school policies",
+    c: "leadership problems",
+    d: "teacher-student misunderstandings",
+    correct: "c",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The central tension in the story is about challenges with leadership. Other options may appear in the story but are not the main conflict."
+  },
+  {
+    question: "39. The climax occurs when _______.",
+    a: "Suleiman wins an academic contest",
+    b: "Suleiman confronts the principal",
+    c: "The school holds its final assembly",
+    d: "Suleiman decides to leave school",
+    correct: "b",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The climax is the turning point with highest tension. Confronting the principal is the key dramatic moment. Other options are events but not the climax."
+  },
+  {
+    question: "40. The author emphasizes that students should _______.",
+    a: "respect authority",
+    b: "ignore rules",
+    c: "challenge teachers",
+    d: "isolate themselves",
+    correct: "a",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The story conveys that respecting authority is important for success in school. Other options contradict the lesson."
+  },
+
+  {
+    question: "46. The main idea of the passage is that learning _______.",
+    a: "occurs only in classrooms",
+    b: "happens throughout life",
+    c: "requires expensive resources",
+    d: "is limited to books",
+    correct: "b",
+    passage: "",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage clearly states that learning does not only happen in classrooms or books. Life experiences, observation, and interaction provide knowledge, so learning happens throughout life."
+  },
+  {
+    question: "47. According to the passage, one can learn through _______.",
+    a: "travelling",
+    b: "observation",
+    c: "interaction with others",
+    d: "All of the above",
+    correct: "d",
+    passage: "",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage lists travelling, observation, and interaction as ways to learn. Therefore, the correct answer is 'All of the above'."
+  },
+  {
+    question: "48. The word 'continuous' in the passage is closest in meaning to _______.",
+    a: "occasional",
+    b: "never-ending",
+    c: "difficult",
+    d: "slow",
+    correct: "b",
+    passage: "",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "'Continuous' means without stopping or ongoing. 'Never-ending' is closest in meaning. 'Occasional' is the opposite, 'difficult' and 'slow' are unrelated."
+  },
+  {
+    question: "49. The author suggests that to benefit from learning, a person must be _______.",
+    a: "curious and open-minded",
+    b: "lazy and indifferent",
+    c: "bookish only",
+    d: "competitive and strict",
+    correct: "a",
+    passage: "",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage encourages curiosity and openness to learning in all situations. Being lazy, bookish only, or strictly competitive does not align with the message."
+  },
+  {
+    question: "50. Which of the following is implied in the passage?",
+    a: "Learning stops after formal education",
+    b: "Life offers many chances to gain knowledge",
+    c: "Only teachers can provide knowledge",
+    d: "Travel is unnecessary for learning",
+    correct: "b",
+    passage: "",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage implies that life provides learning opportunities outside formal education. Options a, c, and d are contrary to the message."
+  },
+  {
+    question: "51. Learning through experience is described as _______.",
+    a: "unnecessary",
+    b: "valuable",
+    c: "difficult",
+    d: "boring",
+    correct: "b",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage explicitly calls experiences 'valuable lessons'. Options a, c, and d are incorrect."
+  },
+  {
+    question: "52. The phrase 'opportunities to learn are everywhere' implies _______.",
+    a: "learning only happens in school",
+    b: "learning is limited to textbooks",
+    c: "life provides many chances to gain knowledge",
+    d: "learning is hard to find",
+    correct: "c",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The phrase means that learning is not confined to school or books; life itself provides many learning chances. Other options contradict this meaning."
+  },
+  {
+    question: "53. From the passage, one can conclude that _______.",
+    a: "knowledge is only academic",
+    b: "curiosity is essential for learning",
+    c: "travel is unimportant",
+    d: "formal schooling is enough",
+    correct: "b",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage emphasizes that curiosity and openness are necessary to benefit from learning opportunities in life. Other options are incorrect."
+  },
+  {
+    question: "54. The tone of the passage can best be described as _______.",
+    a: "informative and encouraging",
+    b: "humorous and sarcastic",
+    c: "critical and judgmental",
+    d: "confusing and unclear",
+    correct: "a",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage gives information about learning and motivates readers to be curious. Therefore, the tone is informative and encouraging. Other options do not fit."
+  },
+  {
+    question: "55. Which of the following is NOT a method of learning mentioned in the passage?",
+    a: "Travelling",
+    b: "Observation",
+    c: "Interaction",
+    d: "Ignoring experiences",
+    correct: "d",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage mentions travelling, observation, and interaction as learning methods. Ignoring experiences is not a method, so it is correct."
+  },
+  {
+    question: "56. The word 'valuable' in the passage is closest in meaning to _______.",
+    a: "useful",
+    b: "cheap",
+    c: "unnecessary",
+    d: "ordinary",
+    correct: "a",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "'Valuable' means important or useful. Other options do not convey the intended meaning."
+  },
+  {
+    question: "57. One of the key lessons from the passage is that _______.",
+    a: "learning should only occur in school",
+    b: "life offers many learning opportunities",
+    c: "books are the only source of knowledge",
+    d: "learning is limited to youth",
+    correct: "b",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage highlights that learning happens in many situations outside school. Other options contradict this."
+  },
+  {
+    question: "58. The author recommends that people should _______.",
+    a: "remain curious and open-minded",
+    b: "study only academic subjects",
+    c: "avoid new experiences",
+    d: "rely on luck to learn",
+    correct: "a",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage explicitly advises curiosity and openness to benefit from learning. The other options go against this advice."
+  },
+  {
+    question: "59. Which word best describes the type of learning discussed in the passage?",
+    a: "informal",
+    b: "formal",
+    c: "forced",
+    d: "limited",
+    correct: "a",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The learning described happens outside formal classes and books. This makes it informal. Options b, c, and d are not correct."
+  },
+  {
+    question: "60. The overall message of the passage is that _______.",
+    a: "learning is lifelong and everywhere",
+    b: "learning is confined to classrooms",
+    c: "teachers are the only source of knowledge",
+    d: "leisure time is a waste",
+    correct: "a",
+    passage: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    sp: "Passage:",
+    p: "Many people assume that learning takes place only in classrooms or through books. However, learning is a continuous process that happens throughout life. Experiences, observation, and interaction with others provide valuable lessons. A person may acquire knowledge while travelling, working, or even engaging in leisure activities. Therefore, it is important to remain curious and open-minded, because opportunities to learn are everywhere.",
+    explanation: "The passage teaches that learning does not stop and happens in all areas of life. Options b, c, and d contradict this message."
+  }
+
+
+
+
+];
+
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

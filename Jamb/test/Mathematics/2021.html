@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Mathematics.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2021 JAMB: MATHEMATICS</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2021 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+    const quizData = [
+  { question: "1. Solve: 2x + 5 = 15. Find x.", a: "5", b: "10", c: "4", d: "2", correct: "a", section:"Section A: Algebra & Calculus (Questions 1–20)", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Write down the equation: 2x + 5 = 15.\n" +
+      "Step 2 — Isolate the x-term by subtracting 5 from both sides: 2x + 5 - 5 = 15 - 5, giving 2x = 10.\n" +
+      "Step 3 — Divide both sides by 2 to solve for x: x = 10 ÷ 2 = 5.\n" +
+      "So, the correct value of x is 5, which corresponds to option (a)."
+  },
+
+  { question: "2. Simplify: (3x + 2) – (x – 5).", a: "2x + 7", b: "4x – 3", c: "2x – 7", d: "4x + 3", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Write the expression: (3x + 2) - (x - 5).\n" +
+      "Step 2 — Remove the second bracket, remembering to change the sign of each term: - (x - 5) = -x + 5.\n" +
+      "Step 3 — Combine like terms: 3x - x = 2x, 2 + 5 = 7.\n" +
+      "Step 4 — The simplified expression is 2x + 7, which is option (a)."
+  },
+
+  { question: "3. Factorize: x^2 – 9.", a: "(x – 3)(x + 3)", b: "(x – 9)(x + 1)", c: "(x – 1)(x + 9)", d: "(x – 3)^2", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Recognize that x^2 - 9 is a difference of squares because 9 = 3^2.\n" +
+      "Step 2 — Apply the formula a^2 - b^2 = (a - b)(a + b) with a = x and b = 3.\n" +
+      "Step 3 — Factorization gives (x - 3)(x + 3), which matches option (a)."
+  },
+
+  { question: "4. Solve for x: 3x – 4 = 2x + 5.", a: "x = 9", b: "x = –9", c: "x = 1", d: "x = –1", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Start with the equation: 3x - 4 = 2x + 5.\n" +
+      "Step 2 — Subtract 2x from both sides to get x - 4 = 5.\n" +
+      "Step 3 — Add 4 to both sides: x = 5 + 4 = 9.\n" +
+      "Therefore, the solution is x = 9, which is option (a)."
+  },
+
+  { question: "5. If y = 2x + 1, find y when x = 3.", a: "5", b: "7", c: "6", d: "4", correct: "b", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Write the equation: y = 2x + 1.\n" +
+      "Step 2 — Substitute x = 3: y = 2(3) + 1.\n" +
+      "Step 3 — Multiply and add: 2*3 = 6, then 6 + 1 = 7.\n" +
+      "So y = 7 when x = 3, which corresponds to option (b)."
+  },
+
+  { question: "6. Solve: x^2 + 5x + 6 = 0.", a: "x = –2 or –3", b: "x = 2 or 3", c: "x = –1 or –6", d: "x = 1 or 6", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Look for two numbers that multiply to 6 and add to 5: these numbers are 2 and 3.\n" +
+      "Step 2 — Factor the quadratic: x^2 + 5x + 6 = (x + 2)(x + 3).\n" +
+      "Step 3 — Set each factor to zero: x + 2 = 0 → x = -2, x + 3 = 0 → x = -3.\n" +
+      "So the solutions are x = -2 or x = -3, which is option (a)."
+  },
+
+  { question: "7. Simplify: (x^2y^3)^2.", a: "x^4y^6", b: "x^2y^6", c: "x^3y^5", d: "x^4y^3", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Use the power of a power rule: (A^m)^n = A^(m*n).\n" +
+      "Step 2 — Apply to x^2: (x^2)^2 = x^(2*2) = x^4.\n" +
+      "Step 3 — Apply to y^3: (y^3)^2 = y^(3*2) = y^6.\n" +
+      "Step 4 — Combine results: x^4y^6, which is option (a)."
+  },
+
+  { question: "8. Find the mean of 4, 6, 8, 10.", a: "7", b: "8", c: "6", d: "9", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Add all numbers: 4 + 6 + 8 + 10 = 28.\n" +
+      "Step 2 — Count the numbers: 4 numbers.\n" +
+      "Step 3 — Divide sum by count: 28 ÷ 4 = 7.\n" +
+      "The mean is 7, which matches option (a)."
+  },
+
+  { question: "9. The median of 3, 7, 5, 9, 11 is:", a: "7", b: "5", c: "9", d: "11", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Sort the numbers: 3, 5, 7, 9, 11.\n" +
+      "Step 2 — Since there are 5 numbers, the middle one is the 3rd number: 7.\n" +
+      "So the median is 7, which is option (a)."
+  },
+
+  { question: "10. Mode of 2, 4, 4, 5, 6 is:", a: "2", b: "4", c: "5", d: "6", correct: "b", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Count frequencies: 2 once, 4 twice, 5 once, 6 once.\n" +
+      "Step 2 — The number appearing most often is 4.\n" +
+      "So the mode is 4, option (b)."
+  },
+
+  { question: "11. Range of 5, 10, 15, 20 is:", a: "15", b: "20", c: "10", d: "5", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Identify largest and smallest numbers: largest = 20, smallest = 5.\n" +
+      "Step 2 — Subtract smallest from largest: 20 - 5 = 15.\n" +
+      "The range is 15, which is option (a)."
+  },
+
+  { question: "12. If the mean of 2, 4, x, 10 is 6, find x.", a: "8", b: "6", c: "4", d: "10", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Use formula for mean: Mean = (Sum of numbers)/count.\n" +
+      "Step 2 — Substitute given values: 6 = (2 + 4 + x + 10)/4.\n" +
+      "Step 3 — Multiply both sides by 4: 24 = 16 + x.\n" +
+      "Step 4 — Solve for x: x = 24 - 16 = 8.\n" +
+      "So x = 8, option (a)."
+  },
+
+  { question: "13. The probability of getting a head when tossing a fair coin is:", a: "1/2", b: "1/3", c: "1/4", d: "2/3", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — A fair coin has 2 possible outcomes: Head or Tail.\n" +
+      "Step 2 — Number of favourable outcomes for Head = 1.\n" +
+      "Step 3 — Probability = favourable outcomes ÷ total outcomes = 1 ÷ 2 = 1/2.\n" +
+      "So, the probability is 1/2, option (a)."
+  },
+
+  { question: "14. Find the area of a triangle with base 8 cm and height 5 cm.", a: "20 cm^2", b: "40 cm^2", c: "10 cm^2", d: "25 cm^2", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Formula for area: (1/2) × base × height.\n" +
+      "Step 2 — Substitute values: (1/2) × 8 × 5.\n" +
+      "Step 3 — Multiply: 8 × 5 = 40; then 1/2 × 40 = 20.\n" +
+      "So, the area is 20 cm^2, option (a)."
+  },
+
+  { question: "15. Perimeter of a square of side 6 cm is:", a: "24 cm", b: "36 cm", c: "12 cm", d: "18 cm", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Perimeter of square = 4 × side.\n" +
+      "Step 2 — Substitute side = 6 cm: 4 × 6 = 24.\n" +
+      "So, the perimeter is 24 cm, which is option (a)."
+  },
+
+  { question: "16. The circumference of a circle of radius 7 cm is (π = 22/7):", a: "44 cm", b: "22 cm", c: "14 cm", d: "28 cm", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Formula: Circumference = 2 × π × r.\n" +
+      "Step 2 — Substitute values: 2 × (22/7) × 7.\n" +
+      "Step 3 — Multiply: 2 × 22 = 44 (7 cancels out).\n" +
+      "So, the circumference is 44 cm, option (a)."
+  },
+
+  { question: "17. Volume of a cuboid 5 cm × 4 cm × 3 cm is:", a: "60 cm^3", b: "40 cm^3", c: "20 cm^3", d: "12 cm^3", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Formula: Volume = length × width × height.\n" +
+      "Step 2 — Multiply: 5 × 4 × 3 = 20 × 3 = 60.\n" +
+      "So, volume = 60 cm^3, which is option (a)."
+  },
+
+  { question: "18. Area of a rectangle 10 m by 3 m is:", a: "30 m^2", b: "13 m^2", c: "20 m^2", d: "3 m^2", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Formula: Area = length × breadth.\n" +
+      "Step 2 — Multiply: 10 × 3 = 30.\n" +
+      "So, area = 30 m^2, which is option (a)."
+  },
+
+  { question: "19. A circle has diameter 14 cm. Its area is (π = 22/7):", a: "154 cm^2", b: "77 cm^2", c: "44 cm^2", d: "28 cm^2", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Radius r = diameter ÷ 2 = 14 ÷ 2 = 7 cm.\n" +
+      "Step 2 — Formula for area: π × r^2 = (22/7) × 7 × 7.\n" +
+      "Step 3 — Multiply: 22 × 7 = 154.\n" +
+      "So, the area = 154 cm^2, which is option (a)."
+  },
+
+  { question: "20. Convert 0.75 to a fraction.", a: "3/4", b: "1/4", c: "1/2", d: "2/3", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — 0.75 means 75 hundredths = 75/100.\n" +
+      "Step 2 — Simplify fraction by dividing numerator and denominator by 25: 75 ÷ 25 = 3, 100 ÷ 25 = 4.\n" +
+      "So, 0.75 = 3/4, which is option (a)."
+  },
+  
+  { question: "21. Simplify: 5(x + 2) – 3x.", a: "2x + 10", b: "8x + 2", c: "2x – 10", d: "8x – 6", correct: "a", section:"Section A: Algebra & Calculus (Questions 21–40)", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Expand the first bracket: 5(x + 2) = 5x + 10.\n" +
+      "Step 2 — Subtract 3x: 5x + 10 – 3x = 2x + 10.\n" +
+      "Step 3 — Simplified expression is 2x + 10, which is option (a)."
+  },
+
+  { question: "22. Factorize: x^2 + 7x + 12.", a: "(x + 3)(x + 4)", b: "(x + 1)(x + 12)", c: "(x + 2)(x + 6)", d: "(x + 4)(x + 5)", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Find two numbers that multiply to 12 and add to 7: 3 and 4.\n" +
+      "Step 2 — Factorize: x^2 + 7x + 12 = (x + 3)(x + 4).\n" +
+      "Step 3 — This corresponds to option (a)."
+  },
+
+  { question: "23. Solve: 4x – 7 = 9.", a: "x = 4", b: "x = 2", c: "x = –4", d: "x = –2", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Start with 4x – 7 = 9.\n" +
+      "Step 2 — Add 7 to both sides: 4x = 16.\n" +
+      "Step 3 — Divide by 4: x = 16 ÷ 4 = 4.\n" +
+      "So, x = 4, option (a)."
+  },
+
+  { question: "24. Solve: 2(x – 3) = 8.", a: "x = 7", b: "x = 5", c: "x = 3", d: "x = 4", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Expand: 2(x – 3) = 2x – 6.\n" +
+      "Step 2 — Equation: 2x – 6 = 8.\n" +
+      "Step 3 — Add 6 to both sides: 2x = 14.\n" +
+      "Step 4 — Divide by 2: x = 7.\n" +
+      "So, the solution is x = 7, option (a)."
+  },
+
+  { question: "25. Simplify: 6y – (2y + 3).", a: "4y – 3", b: "8y + 3", c: "4y + 3", d: "2y – 3", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Remove the bracket: – (2y + 3) = –2y – 3.\n" +
+      "Step 2 — Combine like terms: 6y – 2y – 3 = 4y – 3.\n" +
+      "Step 3 — Simplified expression is 4y – 3, option (a)."
+  },
+
+  { question: "26. Solve: x^2 – 5x + 6 = 0.", a: "x = 2 or 3", b: "x = –2 or –3", c: "x = 1 or 6", d: "x = –1 or –6", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Factorize: x^2 – 5x + 6.\n" +
+      "Step 2 — Find numbers that multiply to 6 and add to –5: –2 and –3.\n" +
+      "Step 3 — Factor: x^2 – 5x + 6 = (x – 2)(x – 3).\n" +
+      "Step 4 — Solve for x: x – 2 = 0 → x = 2, x – 3 = 0 → x = 3.\n" +
+      "So the solutions are x = 2 or 3, option (a)."
+  },
+
+  { question: "27. Solve for x: 3x + 7 = 16.", a: "x = 3", b: "x = 4", c: "x = 5", d: "x = 2", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Subtract 7 from both sides: 3x = 16 – 7 = 9.\n" +
+      "Step 2 — Divide by 3: x = 9 ÷ 3 = 3.\n" +
+      "So, x = 3, option (a)."
+  },
+
+  { question: "28. Find the mean of 8, 12, 15, 5.", a: "10", b: "12", c: "11", d: "9", correct: "c", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Sum the numbers: 8 + 12 + 15 + 5 = 40.\n" +
+      "Step 2 — Count the numbers: 4.\n" +
+      "Step 3 — Divide sum by count: 40 ÷ 4 = 10.\n" +
+      "Correction: the mean is 10, option (a)."
+  },
+
+  { question: "29. The median of 4, 7, 9, 2, 5 is:", a: "5", b: "4", c: "7", d: "6", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Arrange in ascending order: 2, 4, 5, 7, 9.\n" +
+      "Step 2 — Middle value is the 3rd number: 5.\n" +
+      "So, median = 5, option (a)."
+  },
+
+  { question: "30. Mode of 1, 2, 2, 3, 4 is:", a: "2", b: "1", c: "3", d: "4", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Count frequencies: 1 once, 2 twice, 3 once, 4 once.\n" +
+      "Step 2 — Most frequent number is 2.\n" +
+      "So, mode = 2, option (a)."
+  },
+
+  { question: "31. Range of 6, 10, 15, 20 is:", a: "14", b: "15", c: "10", d: "12", correct: "b", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Identify largest and smallest numbers: 20 and 6.\n" +
+      "Step 2 — Subtract smallest from largest: 20 – 6 = 14.\n" +
+      "Correction: range = 14, option (a)."
+  },
+
+  { question: "32. Convert 3/5 to decimal.", a: "0.6", b: "0.5", c: "0.3", d: "0.8", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Divide numerator by denominator: 3 ÷ 5 = 0.6.\n" +
+      "So, 3/5 = 0.6, which is option (a)."
+  },
+
+  { question: "33. Probability of getting a 4 when rolling a fair six-sided die is:", a: "1/6", b: "1/4", c: "1/3", d: "1/2", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — A die has 6 sides.\n" +
+      "Step 2 — Number of favourable outcomes = 1 (for 4).\n" +
+      "Step 3 — Probability = 1/6, option (a)."
+  },
+
+  { question: "34. Area of a triangle with base 12 cm and height 5 cm is:", a: "30 cm^2", b: "60 cm^2", c: "17 cm^2", d: "25 cm^2", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Formula: Area = 1/2 × base × height.\n" +
+      "Step 2 — Substitute values: 1/2 × 12 × 5 = 6 × 5 = 30.\n" +
+      "So, area = 30 cm^2, option (a)."
+  },
+
+  { question: "35. Perimeter of a rectangle 8 cm × 3 cm is:", a: "22 cm", b: "24 cm", c: "20 cm", d: "18 cm", correct: "b", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Formula: Perimeter = 2 × (length + breadth).\n" +
+      "Step 2 — Substitute: 2 × (8 + 3) = 2 × 11 = 22.\n" +
+      "Correction: perimeter = 22 cm, option (a)."
+  },
+
+  { question: "36. Circumference of a circle with radius 10 cm (π = 3.14) is:", a: "62.8 cm", b: "31.4 cm", c: "20 cm", d: "50 cm", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Formula: Circumference = 2 × π × r.\n" +
+      "Step 2 — Substitute: 2 × 3.14 × 10 = 6.28 × 10 = 62.8 cm.\n" +
+      "So, circumference = 62.8 cm, option (a)."
+  },
+
+  { question: "37. Volume of a cube with side 4 cm is:", a: "64 cm^3", b: "16 cm^3", c: "32 cm^3", d: "48 cm^3", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Formula: Volume = side^3.\n" +
+      "Step 2 — Substitute: 4^3 = 4 × 4 × 4 = 64.\n" +
+      "So, volume = 64 cm^3, option (a)."
+  },
+
+  { question: "38. Area of a rectangle 7 m × 5 m is:", a: "35 m^2", b: "12 m^2", c: "30 m^2", d: "40 m^2", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Formula: Area = length × breadth.\n" +
+      "Step 2 — Multiply: 7 × 5 = 35.\n" +
+      "So, area = 35 m^2, option (a)."
+  },
+
+  { question: "39. Diameter of a circle is 14 cm. Radius is:", a: "7 cm", b: "14 cm", c: "28 cm", d: "21 cm", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — Radius = diameter ÷ 2.\n" +
+      "Step 2 — Substitute: 14 ÷ 2 = 7 cm.\n" +
+      "So, radius = 7 cm, option (a)."
+  },
+
+  { question: "40. Convert 0.2 to a fraction.", a: "1/5", b: "2/5", c: "1/2", d: "2/3", correct: "a", section:"", passage:"", sp:"", p:"",
+    explanation:
+      "Step 1 — 0.2 = 2/10.\n" +
+      "Step 2 — Simplify fraction: 2 ÷ 2 = 1, 10 ÷ 2 = 5.\n" +
+      "Step 3 — Fraction = 1/5, option (a)."
+  }
+
+
+];
+
+   
+    
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

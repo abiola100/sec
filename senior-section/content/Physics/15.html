@@ -1,0 +1,1322 @@
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../../style2.css">
+     <style>
+        h1,h2,h3 { color:#0b5a3a; }
+        pre { background:#f9f9f9; padding:10px; border:1px solid #e6e6e6; border-radius:6px; overflow:auto; }
+        table { border-collapse:collapse; width:100%; margin:10px 0 20px 0; }
+        th,td { border:1px solid #ccc; padding:8px; text-align:left; }
+        .example { border-left:4px solid #0b5a3a; background:#fcfcfc; padding:8px 12px; margin:12px 0; }
+        .note { font-size:0.95rem; color:#333; }
+        li{margin-bottom: 10px;}
+    </style>
+    <title> Projectile - physics for senior secondary school </title>
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199"
+    crossorigin="anonymous"></script>
+</head>
+<body> 
+    <div class="cover-note">
+        <div class="header"></div>
+    <header>
+        <div class="container">    
+        <div>
+           <a href="../../../../index.html"><h2><span class="logo"><span class="s">S</span>ECONDARY</span> </h2></a>   
+          <div class="nav-toggle" id="navtogle">
+               <img id="hambuger" class="navIcon" style="height: 20px;" src="../../../../images/forward.png" alt="hambuger menu">
+               <img class="navIcon hidden" style="height: 20px;" src="../../../../images/close_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.png" alt="hambuger menu">
+           </div>
+           
+       </div>
+              <nav>
+                  <ul class="me">
+                      <li><a href="../../../../index.html">Home</a></li>
+                      <li><a href="../../../../pages/about.html">About</a></li>
+                  <li><a href="../../../../pages/forum.html">Forum</a></li>
+                      <li><a href="../../../../pages/contact.html">Contact</a></li>
+                  </ul>
+              </nav>
+          </div>
+        </div>
+      </header>
+
+    </div>
+     <header class="header-back">
+        <a href="../../All-subject/physics.html">
+        <div class="arrow-back">
+            <div>Go Back</div>
+        </div>
+        </a>
+     </header>  
+     <div class="note-flex">
+        <div class="note1"> 
+
+     
+    
+   
+            <div class="cover-note">
+          <div class="note-container">
+        
+         
+         <div>
+             <hr>
+             <div class="title" style="background-color: purple;color: white;"><b class="mid" style="background-color: tan;color: black;padding: 35px; font-size: 30px;"> 
+                  PROJECTILES </b></div>
+
+            <hr>
+        </div>
+
+
+
+        
+        
+        <p>In physics, motion can occur in different forms depending on the forces acting on an object. One important type of motion studied in Senior Secondary School is projectile motion, which describes the motion of objects that are thrown or launched into the air.</p>
+
+        <p>When an object is projected into the air, it does not move in a straight line. Instead, it follows a curved path due to the combined effects of its initial velocity and the force of gravity acting on it. This type of motion is very common in everyday life and plays a major role in many real-world activities such as sports, engineering, and transportation.</p>
+
+        <p>Projectile motion is a two-dimensional motion, meaning it involves movement in both the horizontal and vertical directions at the same time. The horizontal motion occurs at a constant velocity because no force acts in that direction (assuming air resistance is neglected), while the vertical motion is affected by gravity, which continuously pulls the object downward.</p>
+
+        <p>The study of projectile motion helps us to understand:</p>
+        <ol>
+        <li>How objects move when thrown into the air</li>
+        <li>How to calculate the distance an object will travel</li>
+        <li>How to determine the time an object stays in the air</li>
+        <li>How height and angle of projection affect motion</li>
+        </ol>
+
+        <p>It also helps us to improve performance in sports, design machines, and predict the paths of moving objects accurately.</p>
+
+        <h3> Definition of a Projectile</h3>
+        <p>A projectile is any object that is thrown, launched, or projected into the air and allowed to move under the influence of gravity alone.</p>
+        <p>Projectile motion is the motion of such an object.</p>
+
+        <h3> Examples of Projectiles</h3>
+        <ol>
+        <li>A thrown stone</li>
+        <li>A kicked football</li>
+        <li>A fired bullet</li>
+        <li>A javelin throw</li>
+        <li>An object released from a catapult</li>
+        </ol><hr><br><br>
+
+
+        <div class="title" style="background-color: darkkhaki;color: black;"><b class="mid">Nature of Projectile Motion</b></div>
+        <p>Projectile motion consists of two independent motions:</p>
+        <ol>
+        <li><b>Horizontal motion</b> → constant velocity (no acceleration)</li>
+        <li><b>Vertical motion</b> → uniformly accelerated motion under gravity</li>
+        </ol>
+
+        <p><b>Key ideas:</b></p>
+        <ol>
+        <li>Horizontal and vertical motions are independent</li>
+        <li>Gravity acts only downward</li>
+        <li>The combination of both motions produces a curved path</li>
+        </ol><hr><br><br>
+
+        <div class="title" style="background-color: darkolivegreen;color: white;"><b class="mid"></b>Characteristics of Projectile Motion</div>
+
+        <p>Projectile motion has the following key characteristics:</p>
+
+        <h4>1. Two Independent Motions</h4>
+        <p>A projectile experiences horizontal motion at a constant speed and vertical motion influenced by gravity. These motions are independent of each other.</p>
+
+        <h4>2. Gravity-Driven Vertical Motion</h4>
+        <p>Gravity accelerates the object downward at a constant rate of 9.8 m s⁻². This causes the vertical velocity to increase by 9.8 m s⁻¹ every second.</p>
+
+        <h4>3. Parabolic Trajectory</h4>
+        <p>The path followed by a projectile is generally parabolic, as it curves upward initially (if projected at an angle) and downward due to gravity.</p>
+
+        <h4>4. No Horizontal Force</h4>
+        <p>In ideal conditions (ignoring air resistance), the horizontal velocity remains constant throughout the flight.</p>
+
+        <hr><br><br>
+
+
+
+        <div class="title" style="background-color: darkcyan;color: white;"><b class="mid">Assumptions in Projectile Motion</b></div>
+
+        <p>To make the study and calculations of projectile motion easier, some simplifying assumptions are made. These assumptions allow us to focus on the main forces affecting the projectile without being distracted by minor effects. The assumptions are:</p>
+
+        <ol>
+        <li><b>Air resistance is neglected</b><br>
+        The effect of air pushing against the moving projectile is ignored. This means the projectile moves freely through the air without slowing down because of friction from the air.</li>
+
+        <li><b>Acceleration due to gravity is constant</b><br>
+        The downward pull of gravity is assumed to be the same throughout the motion of the projectile. On Earth, this value is approximately 9.8 m/s².</li>
+
+        <li><b>The Earth’s surface is considered flat over short distances</b><br>
+        For simplicity, we assume the ground is flat and level. Curvature of the Earth is ignored because it does not have a noticeable effect over short distances.</li>
+
+        <li><b>The projectile moves freely after projection</b><br>
+        Once the projectile is launched, no additional forces act on it except gravity. This means the motion is completely determined by the initial speed, angle of projection, and gravity.</li>
+        </ol>
+
+        <p>These assumptions help us to analyze and predict the motion of projectiles accurately using simple mathematical formulas. Without these assumptions, the calculations would become more complicated due to factors like air drag and variations in gravity.</p>
+        
+        <hr><br><br>
+        
+        <div class="title" style="background-color: darkkhaki;color: black;"><b class="mid">Types of Projectile Motion</b></div>
+
+        <p>Projectile motion can be classified into two main types depending on the direction in which the object is launched. Each type has its own characteristics and is studied separately to understand the motion clearly.</p>
+
+        <h4>(a) Horizontal Projection</h4>
+        <p>In horizontal projection, the object is launched parallel to the horizontal surface.</p>
+        <ul>
+        <li>The initial vertical velocity is zero, which means the object does not move up or down at the moment of release; it starts falling only because of gravity.</li>
+        <li>The horizontal motion is uniform, meaning the object moves forward at a constant speed, while the vertical motion is accelerated, meaning it speeds up downward under the influence of gravity.</li>
+        <li>A common example is throwing a ball from the edge of a table or cliff. The ball moves forward while simultaneously falling down, following a curved path.</li>
+        </ul>
+
+        <h4>(b) Oblique Projection</h4>
+        <p>In oblique projection, the object is launched at an angle θ to the horizontal.</p>
+        <ul>
+        <li>This type is the most commonly studied type because it covers a wide range of motions, including sports throws, cannonballs, and rockets.</li>
+        <li>The object has both horizontal and vertical components of velocity at the start. The horizontal motion remains constant, while the vertical motion changes due to gravity.</li>
+        <li>The path of the projectile is parabolic, reaching a maximum height before falling back to the ground.</li>
+        <li>An example of oblique projection is kicking a football at an angle to score a goal or throwing a javelin.</li>
+        </ul>
+
+        <p>By understanding these two types, we can analyze different projectile motions, predict where the object will land, calculate its range, maximum height, and the time it will stay in the air.</p>
+
+        <br><br><hr><br><br>
+
+        <div class="title" style="background-color: sienna;color: white;"><b>Horizontal and Vertical Motion Components</b></div>
+
+        <p>Hence any projectile in flight is doing two things at once:</p>
+        <ul>
+        <li>It is flying horizontally with a constant speed.</li>
+        <li>It is moving up or down with an acceleration g.</li>
+        </ul>
+
+        <p><b>Explanation:</b><br><br>
+        When a projectile moves, it moves in a straight line horizontally while it is also pulled down by gravity. The horizontal motion does not change because there is no horizontal force acting on the projectile. The vertical motion changes because gravity pulls it downwards, making it accelerate. These two motions work together to make the projectile follow a curved path called a trajectory.</p>
+
+        <p>It helps to understand that the horizontal and vertical motions are independent. Knowing this helps us calculate how long the projectile will be in the air, how high it will go, and how far it will travel.</p>
+
+        <h4>Example 1</h4>
+        <p>A tennis ball is projected horizontally from the top of a vertical cliff 50 m high with a velocity of 10 ms⁻¹. Find:</p>
+        <ul>
+        <li>The time taken to reach the ground.</li>
+        <li>The vertical component of the velocity when the ball hits the ground.</li>
+        <li>The distance from the foot of the cliff where the ball hits the ground.</li>
+        </ul>
+
+        <h4>Solution</h4>
+
+        <p><b>Step 1: Draw the situation (diagram)</b></p>
+
+<div class="diagram">
+   <div>
+  <svg viewBox="0 0 460 300" width="100%" style="max-width: 460px; font-family: Arial, sans-serif;">
+    <defs>
+      <marker id="vel-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+      </marker>
+      <marker id="dim-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4b5563" />
+      </marker>
+    </defs>
+
+    <!-- Cliff / Vertical Height Reference (from y=70 to y=240 at x=115) -->
+    <line x1="115" y1="70" x2="115" y2="240" stroke="#111827" stroke-width="2.5" />
+
+    <!-- Ground Line (from x=115 to x=410 at y=240) -->
+    <line x1="115" y1="240" x2="410" y2="240" stroke="#111827" stroke-width="2.5" />
+
+    <!-- Horizontal Launch Velocity Arrow at top (10 m/s) -->
+    <line x1="115" y1="70" x2="185" y2="70" stroke="#2563eb" stroke-width="2.2" marker-end="url(#vel-arrow)" />
+    <text x="195" y="75" font-size="14" font-weight="bold" fill="#2563eb">10 m/s</text>
+
+    <!-- Launch Point O -->
+    <circle cx="115" cy="70" r="4.5" fill="#1d4ed8" />
+    <text x="103" y="65" font-size="14" font-weight="bold" text-anchor="end" fill="#1d4ed8">O</text>
+
+    <!-- Parabolic Trajectory from (115, 70) to Landing Point O at (345, 240) -->
+    <path d="M 115 70 Q 255 82, 345 240" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,4" />
+
+    <!-- Landing Point O -->
+    <circle cx="345" cy="240" r="4.5" fill="#dc2626" />
+    <text x="345" y="230" font-size="14" font-weight="bold" text-anchor="middle" fill="#dc2626">O</text>
+
+    <!-- Height Dimension h = 50 m along left vertical axis -->
+    <line x1="82" y1="76" x2="82" y2="234" stroke="#4b5563" stroke-width="1.4" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)" />
+    <text x="72" y="160" font-size="14" font-weight="bold" text-anchor="end" fill="#111827">h = 50 m</text>
+
+    <!-- Horizontal Range Dimension distance S along ground -->
+    <line x1="121" y1="264" x2="339" y2="264" stroke="#4b5563" stroke-width="1.4" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)" />
+    <text x="230" y="284" font-size="14" font-weight="bold" text-anchor="middle" fill="#111827">distance S</text>
+  </svg>
+</div> 
+</div>
+
+        <p><b>Step 2: Find the time taken to reach the ground</b></p>
+        <p><b>Explanation:</b> The vertical motion is independent of the horizontal motion. The ball is falling 50 m under gravity.</p>
+        <p><b>Formula:</b> h = ut + ½ at²<br><br>
+        Initial vertical velocity u = 0<br><br>
+        Acceleration a = g = 10 ms⁻²<br><br>
+        Height h = 50 m</p>
+        <p><b>Calculation:</b></p>
+        <p>50 = 0 + ½ × 10 × t²<br><br>
+        5 t² = 50<br><br>
+        t² = 10<br><br>
+        t = √10 ≈ 3.16 s</p>
+        <p>So, the ball will take about 3.16 seconds to reach the ground.</p>
+
+        <p><b>Step 3: Find the vertical component of velocity when it hits the ground</b></p>
+        <p><b>Formula:</b> v = u + gt<br><br>
+        u = 0, g = 10, t = 3.16</p>
+        <p>v = 0 + 10 × 3.16 ≈ 31.6 ms⁻¹</p>
+        <p>Alternatively, v² = u² + 2gh<br><br>
+        v² = 0 + 2 × 10 × 50 = 1000 → v = √1000 ≈ 31.6 ms⁻¹</p>
+        <p>The vertical speed just before hitting the ground is about 31.6 ms⁻¹.</p>
+
+        <p><b>Step 4: Find the horizontal distance travelled</b></p>
+        <p>Distance = horizontal speed × time in air<br><br>
+        s = ut + ½ at² (with a = 0 horizontally)</p>
+        <p>s = 10 × 3.16 + 0 = 31.6 m</p>
+        <p>The ball lands about 31.6 m from the base of the cliff.</p>
+
+        <h4>Oblique (Angled) Projection</h4>
+        <p>Now, let us consider a projectile thrown at an angle θ above the horizontal. It moves in a curved path, reaches a maximum height, and then comes down.</p>
+        <p>Initial horizontal speed: Vx = U cos θ<br><br>
+        Initial vertical speed: Vy = U sin θ</p>
+        <p><b>Explanation:</b> The horizontal speed stays the same because there is no horizontal force. The vertical speed changes due to gravity: it slows down as the projectile rises, becomes 0 at maximum height, then increases downward as it falls.</p>
+
+        <p>At any time t:</p>
+        <p>Vy (upwards) = U sin θ − gt<br><br>
+        Vy (downwards) = U sin θ + gt</p>
+
+
+        <div class="diagram">
+        <div>
+        <svg viewBox="0 0 640 360" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Projectile motion trajectory diagram showing launch velocity U, angle theta, maximum height H, velocity components Vx and Vy, and range">
+            <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="currentColor" />
+            </marker>
+            </defs>
+
+            <!-- Ground / Horizontal Axis -->
+            <line x1="30" y1="300" x2="605" y2="300" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)" />
+            <text x="580" y="324" font-family="sans-serif" font-size="14" fill="currentColor">Vx</text>
+
+            <!-- Range marker -->
+            <line x1="80" y1="300" x2="540" y2="300" stroke="currentColor" stroke-width="2" />
+            <text x="485" y="324" font-family="sans-serif" font-size="14" fill="currentColor">range</text>
+
+            <!-- Maximum Height H -->
+            <line x1="310" y1="95" x2="310" y2="300" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5,4" />
+            <text x="318" y="205" font-family="sans-serif" font-size="14" fill="currentColor">H</text>
+
+            <!-- Trajectory Curve -->
+            <path d="M 80 300 Q 310 -110 540 300" fill="none" stroke="currentColor" stroke-width="2.2" />
+
+            <!-- Launch Velocity U and Horizontal Component Ux -->
+            <line x1="80" y1="300" x2="80" y2="215" stroke="currentColor" stroke-width="1.8" marker-end="url(#arrow)" />
+            <text x="56" y="262" font-family="sans-serif" font-size="14" fill="currentColor">U</text>
+
+            <line x1="80" y1="300" x2="145" y2="300" stroke="currentColor" stroke-width="1.8" marker-end="url(#arrow)" />
+            <text x="102" y="324" font-family="sans-serif" font-size="14" fill="currentColor">Ux</text>
+
+            <!-- Angle theta arc -->
+            <path d="M 115 300 A 35 35 0 0 0 105 274" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <text x="122" y="285" font-family="sans-serif" font-size="14" fill="currentColor">θ</text>
+
+            <!-- Ascending point V1 & Vx -->
+            <circle cx="172" cy="182" r="4.5" fill="currentColor" />
+            <line x1="172" y1="182" x2="145" y2="142" stroke="currentColor" stroke-width="1.8" marker-end="url(#arrow)" />
+            <text x="126" y="136" font-family="sans-serif" font-size="14" fill="currentColor">V1</text>
+
+            <line x1="172" y1="182" x2="122" y2="182" stroke="currentColor" stroke-width="1.8" marker-end="url(#arrow)" />
+            <text x="96" y="187" font-family="sans-serif" font-size="14" fill="currentColor">Vx</text>
+
+            <!-- Peak point Vy & Vx -->
+            <circle cx="310" cy="95" r="4.5" fill="currentColor" />
+            <line x1="310" y1="95" x2="310" y2="42" stroke="currentColor" stroke-width="1.8" marker-end="url(#arrow)" />
+            <text x="284" y="48" font-family="sans-serif" font-size="14" fill="currentColor">Vy</text>
+
+            <line x1="310" y1="95" x2="365" y2="95" stroke="currentColor" stroke-width="1.8" marker-end="url(#arrow)" />
+            <text x="336" y="84" font-family="sans-serif" font-size="14" fill="currentColor">Vx</text>
+
+            <!-- Descending point Vx & Vy2 -->
+            <circle cx="448" cy="182" r="4.5" fill="currentColor" />
+            <line x1="448" y1="182" x2="498" y2="182" stroke="currentColor" stroke-width="1.8" marker-end="url(#arrow)" />
+            <text x="505" y="187" font-family="sans-serif" font-size="14" fill="currentColor">Vx</text>
+
+            <line x1="482" y1="182" x2="482" y2="245" stroke="currentColor" stroke-width="1.8" marker-end="url(#arrow)" />
+            <text x="490" y="232" font-family="sans-serif" font-size="14" fill="currentColor">Vy2</text>
+
+            <!-- Landing point -->
+            <circle cx="540" cy="300" r="4.5" fill="currentColor" />
+        </svg>
+        </div>
+            
+            
+        </div>
+
+        <h4>Height of Projectile at Time t</h4>
+        <p><b>Formula:</b> y = U sin θ × t − ½ g t²</p>
+        <p>This shows the vertical distance from the ground at any time t. The first part, U sin θ × t, is the upward movement, and the second part, ½ g t², is the downward pull of gravity.</p>
+
+        <h4>Time of Flight, Maximum Height, and Range</h4>
+        <ul>
+        <li><b>Time of flight (T)</b>: total time the projectile stays in the air</li>
+        <li><b>Maximum height (H)</b>: highest point reached</li>
+        <li><b>Range (R)</b>: horizontal distance travelled</li>
+        </ul>
+
+        <h4>Time of Flight</h4>
+        <p>From y = U sin θ × T − ½ g T², setting y = 0:</p>
+        <p>T = 0 or T = <span class="fraction"><span class="numerator">2 U sin θ</span> <span class="denominator">g</span></span></p>
+
+        <h4>Maximum Height</h4>
+        <p>At maximum height, vertical speed = 0.<br><br>
+        H = <span class="fraction"><span class="numerator">U² sin² θ</span> <span class="denominator">2 g</span></span></p>
+
+        <h4>Range</h4>
+        <p>R = horizontal speed × time of flight = U cos θ × T = <span class="fraction"><span class="numerator">U² sin 2θ</span> <span class="denominator">g</span></span></p>
+        <p>Maximum range occurs when θ = 45°<br><br>
+        Rmax = <span class="fraction"><span class="numerator">U²</span> <span class="denominator">g</span></span></p>
+
+        <h4>Practical Activities to Observe Projectile Motion</h4>
+        <ol>
+        <li>Throw a rubber ball against a wall and observe its curved path.</li>
+        <li>Throw the ball at different angles and see how the height changes.</li>
+        <li>Throw the ball horizontally from a height and measure how far it lands.</li>
+        <li>Discuss why changing speed or height changes the time in air and distance.</li>
+        </ol>
+
+        <h4>Example 2</h4>
+        <p>A projectile is fired with initial velocity 100 ms⁻¹ at 30° above horizontal. Calculate:</p>
+        <ul>
+        <li>Time of flight</li>
+        <li>Maximum height</li>
+        <li>Range</li>
+        </ul>
+
+        <h4>Solution</h4>
+        <p>Time of flight: T = <span class="fraction"><span class="numerator">2 × 100 × sin 30</span> <span class="denominator">10</span></span> = 10 s<br><br>
+        Maximum height: H = <span class="fraction"><span class="numerator">100² × sin² 30</span> <span class="denominator">2 × 10</span></span> = 125 m<br><br>
+        Range: R = <span class="fraction"><span class="numerator">100² × sin 60</span> <span class="denominator">10</span></span> ≈ 866 m</p>
+
+        <h4>Example 3</h4>
+        <p>A bomber is flying horizontally at 3000 m height at 60 km min⁻¹. Find the acute angle θ between the vertical and the line from the bomber to the target.</p>
+        <p>Horizontal velocity = 10³ ms⁻¹<br><br>
+        Height = 3000 m<br><br>
+        Time to fall: h = <span class="fraction"><span class="numerator">1</span> <span class="denominator">2</span></span> g t² ⇒ 3000 = 5 t² ⇒ t = 10√6 s<br><br>
+        Horizontal distance: s = 10³ × 10√6 ≈ 2.449 × 10⁴ m<br><br>
+        Angle: tan θ = <span class="fraction"><span class="numerator">s</span> <span class="denominator">h</span></span> = <span class="fraction"><span class="numerator">2.449 × 10⁴</span> <span class="denominator">3000</span></span> ≈ 8.16 ⇒ θ ≈ 83.02°</p>
+            
+
+        <hr>
+
+
+        <h4>Example 4</h4>
+        <p>A stone is thrown horizontally from the edge of a roof of a building 60 m high with a speed of 10 ms⁻¹. Determine:</p>
+        <ul>
+        <li>How long the stone stays in the air.</li>
+        <li>The vertical velocity just before it hits the ground.</li>
+        <li>How far from the foot of the building the stone lands.</li>
+        </ul>
+
+<h4>Solution</h4>
+
+
+<div class="diagram">
+    <div style="max-width: 440px;">
+  <svg viewBox="0 0 600 340" width="440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fig. 3.4 horizontal projectile launch from height h equals 60m with initial speed 10 m/s and horizontal distance S">
+    <defs>
+      <marker id="arrow34" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="currentColor" />
+      </marker>
+    </defs>
+
+    <!-- Figure Title -->
+    <text x="150" y="32" font-family="sans-serif" font-size="16" font-weight="bold" fill="currentColor"></text>
+
+    <!-- Vertical Height Line h = 60m -->
+    <line x1="150" y1="75" x2="150" y2="280" stroke="currentColor" stroke-width="2" />
+    <text x="72" y="182" font-family="sans-serif" font-size="15" fill="currentColor">h = 60m</text>
+
+    <!-- Ground / Horizontal Distance Line S -->
+    <line x1="150" y1="280" x2="450" y2="280" stroke="currentColor" stroke-width="2" />
+    <text x="255" y="306" font-family="sans-serif" font-size="15" fill="currentColor">distance S</text>
+
+    <!-- Launch Object and Initial Horizontal Velocity -->
+    <circle cx="195" cy="75" r="6" fill="currentColor" />
+    <line x1="205" y1="75" x2="295" y2="75" stroke="currentColor" stroke-width="2" marker-end="url(#arrow34)" />
+    <text x="305" y="80" font-family="sans-serif" font-size="15" fill="currentColor">10 ms⁻¹</text>
+
+    <!-- Parabolic Path to Ground -->
+    <path d="M 195 75 Q 345 95 450 280" fill="none" stroke="currentColor" stroke-width="2.2" />
+
+    <!-- Landing Object -->
+    <circle cx="450" cy="280" r="6" fill="currentColor" />
+  </svg>
+</div>
+</div>
+
+        <h4>Horizontal Projection Calculations</h4>
+
+        <p><b>a. The motion in the vertical direction determines the time.</b></p>
+        <p>Initial vertical velocity = 0<br><br>
+        g = 10 ms⁻²<br><br>
+        h = 60 m</p>
+
+        <p>Using h = ut + ½ at²:</p>
+        <p>60 = 5t²<br><br>
+        t² = 12<br><br>
+        t = √12 ≈ 3.46 s</p>
+
+        <p>The stone remains in the air for about 3.46 seconds.</p>
+
+        <p><b>b. Vertical velocity at impact:</b></p>
+        <p>v = u + gt<br><br>
+        v = 0 + 10 × 3.46 ≈ 34.6 ms⁻¹</p>
+
+        <p><b>c. Horizontal distance travelled:</b></p>
+        <p>s = 10 × 3.46 ≈ 34.6 m</p>
+
+        <hr>
+
+        <h4>Example 5</h4>
+        <p>A ball rolls off a horizontal table 1.25 m high and strikes the ground at a point 2 m away from the base of the table. Find:</p>
+        <ul>
+        <li>The time taken to reach the ground.</li>
+        <li>The horizontal velocity with which the ball left the table.</li>
+        <li>The vertical velocity when it hits the ground.</li>
+        </ul>
+
+        <h4>Solution</h4>
+
+
+        <div class="diagram">
+        <svg viewBox="0 0 320 230" width="320" height="230" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+        <!-- Vertical line (1.25m) -->
+        <line x1="80" y1="40" x2="80" y2="180" stroke="#1f2937" stroke-width="2.5" />
+
+        <!-- Horizontal line (2 m) -->
+        <line x1="80" y1="180" x2="250" y2="180" stroke="#1f2937" stroke-width="2.5" />
+
+        <!-- Top-left circle -->
+        <circle cx="80" cy="40" r="7" fill="#ffffff" stroke="#1f2937" stroke-width="2.5" />
+
+        <!-- Bottom-right circle -->
+        <circle cx="250" cy="180" r="7" fill="#ffffff" stroke="#1f2937" stroke-width="2.5" />
+
+        <!-- Rightward arrow from top-left circle -->
+        <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+            </marker>
+        </defs>
+        <line x1="92" y1="40" x2="145" y2="40" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)" />
+
+        <!-- Vertical dimension label -->
+        <text x="22" y="115" fill="#1f2937" font-weight="600">1.25m</text>
+
+        <!-- Horizontal dimension label -->
+        <text x="152" y="205" fill="#1f2937" font-weight="600">2 m</text>
+        </svg>  
+        </div>
+
+        <p><b>a. Time of fall depends only on vertical motion.</b></p>
+        <p>u = 0<br><br>
+        g = 10 ms⁻²<br><br>
+        h = 1.25 m</p>
+
+        <p>Using h = ut + ½ at²:</p>
+        <p>1.25 = 5t²<br><br><br>
+        t² = 0.25<br><br>
+        t = 0.5 s</p>
+
+        <p><b>b. Horizontal velocity:</b></p>
+        <p>2 = u × 0.5<br><br>
+        u = 4 ms⁻¹</p>
+
+        <p><b>c. Vertical velocity at impact:</b></p>
+        <p>v = u + gt<br><br>
+        v = 0 + 10 × 0.5 = 5 ms⁻¹</p>
+
+        <hr>
+
+        <h4>Example 6</h4>
+        <p>A football is kicked from the ground at an angle of 45° to the horizontal with a speed of 20 ms⁻¹. Calculate:</p>
+        <ul>
+        <li>The total time the ball remains in the air.</li>
+        <li>The highest point reached by the ball.</li>
+        <li>The horizontal distance travelled before it lands.</li>
+        </ul>
+
+        <h4>Solution</h4>
+        <p>U = 20 ms⁻¹<br><br>
+        θ = 45°<br><br>
+        g = 10 ms⁻²</p>
+
+        <p><b>a. Time of flight:</b></p>
+        <p>T = <span class="fraction"><span class="numerator">2U sin θ</span> <span class="denominator">g</span></span></p>
+
+        <p>sin 45° ≈ 0.707</p>
+
+        <p>T = <span class="fraction"><span class="numerator">2 × 20 × 0.707</span> <span class="denominator">10</span></span><br><br>
+        T ≈ <span class="fraction"><span class="numerator">28.28</span> <span class="denominator">10</span></span><br><br>
+        T ≈ 2.83 s</p>
+
+        <p><b>b. Maximum height:</b></p>
+        <p>H = <span class="fraction"><span class="numerator">U² sin² θ</span> <span class="denominator">2g</span></span></p>
+
+        <p>sin² 45° = 0.5</p>
+
+        <p>H = <span class="fraction"><span class="numerator">20² × 0.5</span> <span class="denominator">20</span></span><br><br>
+        H = <span class="fraction"><span class="numerator">400 × 0.5</span> <span class="denominator">20</span></span><br><br>
+        H = <span class="fraction"><span class="numerator">200</span> <span class="denominator">20</span></span><br><br>
+        H = 10 m</p>
+
+        <p><b>c. Range:</b></p>
+        <p>R = <span class="fraction"><span class="numerator">U² sin 2θ</span> <span class="denominator">g</span></span></p>
+
+        <p>sin 90° = 1</p>
+
+        <p>R = <span class="fraction"><span class="numerator">20²</span> <span class="denominator">10</span></span><br><br>
+        R = <span class="fraction"><span class="numerator">400</span> <span class="denominator">10</span></span><br><br>
+        R = 40 m</p>
+       
+       
+        <br>
+        <hr>
+        <br>
+
+
+        <div class="title" style="background-color: darkolivegreen;color: white;"><b>Applications of Projectile Motion</b></div>
+        <ol>
+        <li>Sports such as football and basketball</li>
+        <li>Military applications such as bullets and missiles</li>
+        <li>Engineering designs</li>
+        <li>Irrigation systems like sprinklers</li>
+        </ol>
+
+        <hr>
+        <h3> Key Points to Remember</h3>
+        <ol>
+        <li>Projectile motion is two-dimensional</li>
+        <li>Horizontal motion has constant velocity</li>
+        <li>Vertical motion has constant acceleration</li>
+        <li>Trajectory is parabolic</li>
+        <li>Range depends on both horizontal and vertical motion</li>
+        </ol>
+
+        <hr>
+        <h3> Common Examination Mistakes</h3>
+        <ol>
+        <li>Confusing horizontal and vertical components</li>
+        <li>Forgetting that horizontal velocity is constant</li>
+        <li>Using incorrect trigonometric values</li>
+        <li>Mixing up formulas for height, range, and time</li>
+        </ol><hr><br><br>
+
+        <div class="title" style="background-color: sienna;color: white;"><b class="mid">PRACTICE QUESTIONS</b></div>
+
+
+        <div class="section">
+        
+        <div>
+            <p><strong>1.</strong> (a) Define projectile motion.</p>
+            <p>(b) List three assumptions made in the study of projectile motion to simplify calculations.</p>
+        </div>
+
+        <div >
+            <p><strong>2.</strong> A stone is thrown horizontally from the top of a building.</p>
+            <p>(a) Describe the nature of its horizontal velocity and its vertical acceleration during its flight.</p>
+            <p>(b) Sketch the path (trajectory) of the stone from the point of release until it hits the level ground.</p>
+        </div>
+
+        <div >
+            <p><strong>3.</strong> (a) Explain what is meant by the Time of Flight of a projectile.</p>
+            <p>(b) State the effect on the horizontal range of a projectile if the angle of projection is increased from 45° to 60° while the initial velocity remains constant.</p>
+        </div>
+
+        <div>
+            <p><strong>4.</strong> Distinguish between Horizontal Projection and Oblique Projection with the aid of one practical example for each.</p>
+        </div>
+        </div>
+
+     
+
+        <div >
+
+        <div >
+            <p><strong>5.</strong> A particle is projected from the ground with an initial velocity of 60 m s⁻¹ at an angle of 30° to the horizontal. Calculate:</p>
+            <ul>
+            <li>The time taken to reach the maximum height.</li>
+            <li>The maximum height attained.</li>
+            </ul>
+            <p>(Take g = 10 m s⁻²)</p>
+        </div>
+
+        <div >
+            <p><strong>6.</strong> An athlete throws a javelin with a velocity of 20 m s⁻¹ at an angle of 45° to the horizontal.</p>
+            <ul>
+            <li>Determine the Total Time of Flight.</li>
+            <li>Calculate the Horizontal Range covered by the javelin.</li>
+            </ul>
+            <p>(Take g = 10 m s⁻²)</p>
+        </div>
+
+        <div >
+            <p><strong>7.</strong> A ball is kicked horizontally off a cliff that is 80 m high with a velocity of 15 m s⁻¹.</p>
+            <ul>
+            <li>How long does it take for the ball to reach the foot of the cliff?</li>
+            <li>Find the horizontal distance from the base of the cliff to where the ball lands.</li>
+            </ul>
+        </div>
+
+        <div >
+            <p><strong>8.</strong> (a) Show that for a projectile launched at an angle θ with velocity U, the horizontal range R is given by:</p>
+            <p> <span class="fraction"> <span class="numerator">U² sin 2θ</span> <span class="denominator">g</span></span></p>
+            <p>(b) Calculate the maximum possible range of a projectile fired with an initial velocity of 100 m s⁻¹.</p>
+        </div>
+        </div><hr><br><br>
+
+
+
+        <b> <div class="solution-click" style="padding: 10px; text-align: center; background-color: seagreen;color: white; border-radius: 10px; cursor: pointer;"><b class="mid">SEE THE SOLUTION 👈click here</b></div> </b>
+
+        <div class="solution">
+
+
+
+
+
+            <div>
+            <div>
+                <h3>Question 1</h3>
+                <div>
+                <h4>(a) Definition of Projectile Motion</h4>
+                <p>
+                    Projectile motion is the motion of an object (a projectile) that is thrown, launched, or projected into the air and allowed to move freely under the influence of gravity alone. It is a two-dimensional motion consisting of simultaneous movement in both horizontal and vertical directions.
+                </p>
+                </div>
+
+                <div>
+                <h4>(b) Three Assumptions in Projectile Motion</h4>
+                <ul>
+                    <li><strong>Air resistance is neglected:</strong> We assume there is no air drag or friction slowing the object down.</li>
+                    <li><strong>Constant acceleration due to gravity:</strong> The value of g (approx. 9.8 m s⁻² or 10 m s⁻²) is assumed to be uniform throughout the flight.</li>
+                    <li><strong>Flat Earth surface:</strong> For short distances, the curvature of the Earth is ignored, and the ground is treated as a level horizontal plane.</li>
+                </ul>
+                </div>
+            </div>
+
+            <hr>
+
+            <div>
+                <h3>Question 2</h3>
+                <div>
+                <h4>(a) Nature of Velocity and Acceleration</h4>
+                <ul>
+                    <li><strong>Horizontal Velocity:</strong> It remains constant throughout the flight. This is because we assume no horizontal forces (like air resistance) act on the stone after it is released.</li>
+                    <li><strong>Vertical Acceleration:</strong> It is uniform (constant) and acts vertically downward. Its value is equal to the acceleration due to gravity (g).</li>
+                </ul>
+                </div>
+
+                <div>
+                <h4>(b) Sketch of the Trajectory</h4>
+                <p>
+                    When a stone is thrown horizontally from a height, it follows a semi-parabolic path. It moves forward at a steady rate while speeding up as it falls downward.
+                </p>
+                <p><strong>Key features of the sketch:</strong></p>
+                <ul>
+                    <li><strong>Starting Point:</strong> The top of the building.</li>
+                    <li><strong>Initial Direction:</strong> Horizontal (parallel to the ground).</li>
+                    <li><strong>Path:</strong> A curve that starts flat and becomes steeper as the stone approaches the ground.</li>
+                    <li><strong>Landing Point:</strong> Some horizontal distance (range) away from the base of the building.</li>
+                </ul>
+                </div>
+            </div>
+            </div>
+
+            <hr>
+
+
+            <div>
+                <div>
+                    <h3>Solution to Question 3</h3>
+                    <div>
+                    <h4>(a) Explanation of Time of Flight (T)</h4>
+                    <p>
+                        The Time of Flight of a projectile is the total time the object spends in the air, from the moment it is launched or projected until it returns to the same horizontal level or hits the ground. It depends on the initial vertical velocity and the acceleration due to gravity (g).
+                    </p>
+                    </div>
+
+                    <div>
+                    <h4>(b) Effect on Horizontal Range</h4>
+                    <p>The horizontal range will <strong>decrease</strong>.</p>
+                    <p>
+                        <strong>Reasoning:</strong> The maximum horizontal range is achieved when the angle of projection is exactly 45°.
+                    </p>
+                    <p>
+                        At any angle greater than 45° (such as 60°), the projectile stays in the air longer (higher vertical component) but has a smaller horizontal velocity component, resulting in a shorter total horizontal distance. Similarly, at 60°, the range is mathematically equal to the range at 30° (90° - 60°), both of which are less than the range at 45°.
+                    </p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div>
+                    <h3>Solution to Question 4</h3>
+                    <h4>Distinguishing between Horizontal and Oblique Projection</h4>
+                    
+                    <div style="overflow-x: auto;">
+                    <table border="1">
+                        <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Horizontal Projection</th>
+                            <th>Oblique (Angled) Projection</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td><strong>Initial Direction</strong></td>
+                            <td>Launched parallel to the horizontal surface (angle θ = 0°).</td>
+                            <td>Launched at an angle θ to the horizontal surface.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Initial Vertical Velocity</strong></td>
+                            <td>The initial vertical velocity (U<sub>y</sub>) is zero.</td>
+                            <td>It has both an initial horizontal and vertical velocity.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Path Shape</strong></td>
+                            <td>Follows a semi-parabolic path (downward curve).</td>
+                            <td>Follows a full parabolic path (up then down).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Practical Example</strong></td>
+                            <td>A ball rolling off the edge of a flat laboratory table.</td>
+                            <td>A footballer kicking a ball over a wall to score a goal.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+                </div>
+
+                  <div>
+                    <hr>
+            <div>
+                <h3>Solution to Question 5</h3>
+                <p><strong>Given:</strong></p>
+                <ul>
+                <li>Initial velocity (U) = 60 m s⁻¹</li>
+                <li>Angle (θ) = 30°</li>
+                <li>g = 10 m s⁻²</li>
+                </ul>
+
+                <div>
+                <h4>(a) Time taken to reach maximum height (t)</h4>
+                <p>At maximum height, the vertical velocity becomes zero. The formula is:</p>
+                <p>
+                    t = <span class="fraction"><span class="numerator">U sin θ</span><span class="denominator">g</span></span>
+                </p>
+                <p><strong>Calculation:</strong></p>
+                <p>
+                    t = <span class="fraction"><span class="numerator">60 × sin 30°</span><span class="denominator">10</span></span>
+                </p>
+                <p>
+                    t = <span class="fraction"><span class="numerator">60 × 0.5</span><span class="denominator">10</span></span>
+                </p>
+                <p>
+                    t = <span class="fraction"><span class="numerator">30</span><span class="denominator">10</span></span> = <strong>3 s</strong>
+                </p>
+                </div>
+
+                <div>
+                <h4>(b) Maximum height attained (H)</h4>
+                <p>The formula for maximum height is:</p>
+                <p>
+                    H = <span class="fraction"><span class="numerator">U² sin² θ</span><span class="denominator">2g</span></span>
+                </p>
+                <p><strong>Calculation:</strong></p>
+                <p>
+                    H = <span class="fraction"><span class="numerator">60² × (sin 30°)²</span><span class="denominator">2 × 10</span></span>
+                </p>
+                <p>
+                    H = <span class="fraction"><span class="numerator">3600 × (0.5)²</span><span class="denominator">20</span></span>
+                </p>
+                <p>
+                    H = <span class="fraction"><span class="numerator">3600 × 0.25</span><span class="denominator">20</span></span>
+                </p>
+                <p>
+                    H = <span class="fraction"><span class="numerator">900</span><span class="denominator">20</span></span> = <strong>45 m</strong>
+                </p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div>
+                <h3>Solution to Question 6</h3>
+                <p><strong>Given:</strong></p>
+                <ul>
+                <li>Initial velocity (U) = 20 m s⁻¹</li>
+                <li>Angle (θ) = 45°</li>
+                <li>g = 10 m s⁻²</li>
+                </ul>
+
+                <div>
+                <h4>(a) Total Time of Flight (T)</h4>
+                <p>The total time spent in the air is twice the time taken to reach the maximum height.</p>
+                <p>
+                    T = <span class="fraction"><span class="numerator">2U sin θ</span><span class="denominator">g</span></span>
+                </p>
+                <p><strong>Calculation:</strong></p>
+                <p>
+                    T = <span class="fraction"><span class="numerator">2 × 20 × sin 45°</span><span class="denominator">10</span></span>
+                </p>
+                <p>
+                    T = <span class="fraction"><span class="numerator">40 × 0.7071</span><span class="denominator">10</span></span>
+                </p>
+                <p>
+                    T = <span class="fraction"><span class="numerator">28.284</span><span class="denominator">10</span></span> = <strong>2.83 s</strong> (to 2 decimal places)
+                </p>
+                </div>
+
+                <div>
+                <h4>(b) Horizontal Range (R)</h4>
+                <p>The horizontal distance covered is calculated using:</p>
+                <p>
+                    R = <span class="fraction"><span class="numerator">U² sin 2θ</span><span class="denominator">g</span></span>
+                </p>
+                <p><strong>Calculation:</strong></p>
+                <p>
+                    R = <span class="fraction"><span class="numerator">20² × sin(2 × 45°)</span><span class="denominator">10</span></span>
+                </p>
+                <p>
+                    R = <span class="fraction"><span class="numerator">400 × sin 90°</span><span class="denominator">10</span></span>
+                </p>
+                <p>Since sin 90° = 1:</p>
+                <p>
+                    R = <span class="fraction"><span class="numerator">400 × 1</span><span class="denominator">10</span></span> = <strong>40 m</strong>
+                </p>
+                </div>
+            </div>
+            </div>
+
+
+
+            <hr>
+
+            <div>
+            <div>
+                <h3>Solution to Question 7</h3>
+                <p>This is a horizontal projection problem where the initial vertical velocity is zero.</p>
+                <p><strong>Given:</strong></p>
+                <ul>
+                <li>Height (h) = 80 m</li>
+                <li>Initial horizontal velocity (U<sub>x</sub>) = 15 m s⁻¹</li>
+                <li>g = 10 m s⁻²</li>
+                </ul>
+
+                <div>
+                <h4>(a) Time to reach the foot of the cliff (t)</h4>
+                <p>Using the vertical motion formula: h = U<sub>y</sub>t + <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span>gt²</p>
+                <p>Since it is projected horizontally, U<sub>y</sub> = 0.</p>
+                <p>80 = 0 + <span class="fraction"><span class="numerator">1</span><span class="denominator">2</span></span>(10)t²</p>
+                <p>80 = 5t²</p>
+                <p>t² = 16</p>
+                <p>t = √16 = <strong>4 s</strong></p>
+                </div>
+
+                <div>
+                <h4>(b) Horizontal distance from the base (R)</h4>
+                <p>The horizontal distance is simply the horizontal speed multiplied by the time in the air.</p>
+                <p>R = U<sub>x</sub> × t</p>
+                <p>R = 15 × 4 = <strong>60 m</strong></p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div>
+                <h3>Solution to Question 8</h3>
+                
+                <div>
+                <h4>(a) Derivation of the Range (R)</h4>
+                <p>The horizontal range is the horizontal velocity multiplied by the total time of flight (T):</p>
+                <p>R = (U cos θ) × T</p>
+                <p>From the vertical motion, we know the total time of flight is:</p>
+                <p>
+                    T = <span class="fraction"><span class="numerator">2 U sin θ</span><span class="denominator">g</span></span>
+                </p>
+                <p>Substitute T into the range equation:</p>
+                <p>
+                    R = (U cos θ) × (<span class="fraction"><span class="numerator">2 U sin θ</span><span class="denominator">g</span></span>)
+                </p>
+                <p>
+                    R = <span class="fraction"><span class="numerator">U² (2 sin θ cos θ)</span><span class="denominator">g</span></span>
+                </p>
+                <p>Using the trigonometric identity 2 sin θ cos θ = sin 2θ:</p>
+                <p>
+                    R = <span class="fraction"><span class="numerator">U² sin 2θ</span><span class="denominator">g</span></span>
+                </p>
+                </div>
+
+                <div>
+                <h4>(b) Maximum possible range</h4>
+                <p>Maximum range occurs when sin 2θ = 1 (which happens at an angle of 45°).</p>
+                <p>The formula for maximum range is:</p>
+                <p>
+                    R<sub>max</sub> = <span class="fraction"><span class="numerator">U²</span><span class="denominator">g</span></span>
+                </p>
+                <p><strong>Calculation:</strong></p>
+                <p>Given U = 100 m s⁻¹ and g = 10 m s⁻²:</p>
+                <p>
+                    R<sub>max</sub> = <span class="fraction"><span class="numerator">100²</span><span class="denominator">10</span></span>
+                </p>
+                <p>
+                    R<sub>max</sub> = <span class="fraction"><span class="numerator">10000</span><span class="denominator">10</span></span> = <strong>1000 m</strong>
+                </p>
+                </div>
+            </div>
+            </div>
+
+
+
+        </div>
+            
+
+                
+       
+        
+
+                
+         
+
+
+
+
+               
+                
+
+
+            <br><br><br>
+       </div>
+           
+    </div>
+        
+          
+</div>
+ <div class="note2">
+                
+            
+                <div class="form-container">
+                   
+                    <div style="background-color: white;">
+            <hr>
+                <h3 class="mid"><b >CHECK OTHER RELATED  TOPICS HERE</b></h3>
+            <hr>
+                </div>
+                <ol class="explanation">
+                    <a href="./49.html" class="iam">
+                        <br>
+                        <li > INTRODUCTION TO PHYSICS </li>
+                    </a>
+                    <br>
+                    
+                    
+                    <a href="./1.html" class="iam">
+
+                        <li > UNITS AND MEASUREMENTS </li>
+                    </a>
+                    <br>
+                    </a>
+                    <br>
+                    
+                    
+                    <a href="./2.html" class="iam">
+                        <li > MOTION  </li>
+                    </a>
+                    <br>
+                    
+                    
+                    <a href="./3.html" class="iam">
+
+                        <li >WORK, ENERGY AND POWER</li>
+                    </a>
+                    <br>
+                    
+                    
+                    <a href="./4.html" class="iam">
+                        <li >HEAT ENERGY </li>
+                    </a>
+                    <br>
+                    
+                    
+                    <a href="./5.html" class="iam">
+
+                        <li > ELECTRIC CHARGES </li>
+                    </a>
+                    <br>
+                    
+                    
+                    <a href="./6.html" class="iam">
+                        <li > DESCRIPTION AND PROPERTY OF FIELDS  </li>
+                    </a>
+                    <br>
+                    
+                    
+                    <a href="./7.html" class="iam">
+
+                        <li > ELECTRIC FIELD </li>
+                    </a>
+
+                    <br>
+                    <a href="./8.html" class="iam">
+
+                        <li > PARTICLE NATURE OF MATTER </li>
+                    </a>
+                    <br>
+                    <a href="./9.html" class="iam">
+
+                        <li > ELASTIC PROPERTIES OF SOLIDS </li>
+                    </a>
+                    <br>
+                    <a href="./10.html" class="iam">
+
+                        <li > CRYSTAL STRUCTURE </li>
+                    </a>
+                    <br>
+                    <a href="./11.html" class="iam">
+
+                        <li > FLUIDS AT REST AND IN MOTION </li>
+                    </a>
+                    <br>
+                    <a href="./12.html" class="iam">
+
+                        <li > HARVESTING OF SOLAR ENERGY – SOLAR COLLECTOR</li>
+                    </a>
+                    <br>
+                    <a href="./13.html" class="iam">
+
+                        <li > SCALARS AND VECTORS </li>
+                    </a>
+                    <br>
+                    <a href="./14.html" class="iam">
+
+                        <li > MOTION</li>
+                    </a>
+                    <br>
+                    <a href="./15.html" class="iam">
+
+                        <li > PROJECTILES </li>
+                    </a>
+                    <br>
+                    <a href="./16.html" class="iam">
+
+                        <li > EQUILIBRIUM OF FORCES </li>
+                    </a>
+                    <br>
+                    <a href="./17.html" class="iam">
+
+                        <li > SIMPLE HARMONIC MOTION (SHM) </li>
+                    </a>
+                    <br>
+                    <a href="./18.html" class="iam">
+
+                        <li > LINEAR MOMENTUM </li>
+                    </a>
+                    <br>
+                    <a href="./19.html" class="iam">
+
+                        <li > MECHANICAL ENERGY </li>
+                    </a>
+                    <br>
+                    <a href="./20.html" class="iam">
+
+                        <li > HEAT ENERGY: TEMPERATURE AND ITS MEASUREMENTS </li>
+                    </a>
+                    <br>
+                    <a href="./21.html" class="iam">
+
+                        <li > MEASUREMENT OF HEAT ENERGY </li>
+                    </a>
+                    <br>
+                    <a href="./22.html" class="iam">
+
+                        <li > THE GAS LAWS </li>
+                    </a>
+                    <br>
+                    <a href="./23.html" class="iam">
+
+                        <li >WAVES </li>
+                    </a>
+                    <br>
+                    <a href="./24.html" class="iam">
+
+                        <li > REFLECTION OF LIGHT WAVES</li>
+                    </a>
+                    <br>
+                    <a href="./25.html" class="iam">
+
+                        <li > REFRACTION OF LIGHT WAVES </li>
+                    </a>
+                    <br>
+                    <a href="./26.html" class="iam">
+
+                        <li >APPLICATION OF LIGHT WAVES </li>
+                    </a>
+                    <br>
+                    <a href="./27.html" class="iam">
+
+                        <li > SOUND WAVES </li>
+                    </a>
+                    <br>
+                    <a href="./28.html" class="iam">
+
+                        <li >  PRESSURE IN FLUIDS </li>
+                    </a>
+                    <br>
+                    <a href="./29.html" class="iam">
+
+                        <li > ELECTROMAGNETIC WAVES </li>
+                    </a>
+                    <br>
+                    <a href="./30.html" class="iam">
+
+                        <li > GRAVITATIONAL FIELD </li>
+                    </a>
+                    <br>
+                    <a href="./31.html" class="iam">
+
+                        <li > ELECTRIC FIELD I </li>
+                    </a>
+                    <br>
+                    <a href="./32.html" class="iam">
+
+                        <li > ELECTRIC FIELD II: CURRENT ELECTRICITY</li>
+                    </a>
+                    <br>
+                    <a href="./33.html" class="iam">
+
+                        <li > ELECTRIC FIELD III: CONDUCTION THROUGH LIQUIDS AND GASES </li>
+                    </a>
+                    <br>
+                    <a href="./34.html" class="iam">
+
+                        <li >MAGNETIC FIELD </li>
+                    </a>
+                    <br>
+                    <a href="./35.html" class="iam">
+
+                        <li > ELECTROMAGNETIC FIELD</li>
+                    </a>
+                    <br>
+                    <a href="./36.html" class="iam">
+
+                        <li > SIMPLE A.C. CIRCUITS </li>
+                    </a>
+                    <br>
+                    <a href="./37.html" class="iam">
+
+                        <li > MODELS OF THE ATOM </li>
+                    </a>
+                    <br>
+                    <a href="./38.html" class="iam">
+
+                        <li >NUCLEUS, RADIOACTIVITY, NUCLEAR REACTIONS</li>
+                    </a>
+                    <br>
+                    <a href="./39.html" class="iam">
+
+                        <li > ENERGY QUANTIZATION </li>
+                    </a>
+                    <br>
+                    <a href="./31.html" class="iam">
+
+                        <li > WAVE-PARTICLE PARADOX </li>
+                    </a>
+                    <br>
+                    <a href="./40.html" class="iam">
+
+                        <li > ELECTRIC FIELD II: CURRENT ELECTRICITY</li>
+                    </a>
+                    <br>
+                    <a href="./41.html" class="iam">
+
+                        <li > BASIC ELECTRONICS </li>
+                    </a>
+                    <br>
+                    <a href="./42.html" class="iam">
+
+                        <li >ROCKETS AND SATELLITES </li>
+                    </a>
+                    <br>
+                    <a href="./43.html" class="iam">
+
+                        <li > NIGERIAN SATELLITES</li>
+                    </a>
+                    <br>
+                    <a href="./44.html" class="iam">
+
+                        <li > ENERGY AND SOCIETY </li>
+                    </a>
+                
+                    
+                            
+                </ol>
+                </div>
+
+            
+            
+            </div>
+
+
+        </div>
+                
+           
+
+    
+ <div class="lower-side">
+        
+       
+        <br><br>
+    <footer >copyright &copy; <b id="me"></b> Abisoft Technology</footer>
+    
+    <br>
+   
+    
+    </div>
+   
+    
+    <br>
+   
+    </div>
+    
+    
+
+    <script src="../../../../script2.js"></script>
+    <script src="../../seniorscript.js"></script>
+  
+    <script > 
+            var date = new Date();
+        var year = date.getFullYear()
+        let me = document.getElementById('me').innerHTML =year;
+
+        // Frame reload
+
+       
+       
+       
+
+     </script>
+      
+    
+    
+</body>
+</html>

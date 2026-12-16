@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Biology.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2018  JAMB: BIOLOGY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2018 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   
+ 
+ 
+    const quizData = [
+  { 
+    question: "1. The structure responsible for water absorption and mineral salts in plants is the?", 
+    a: "Root hair", 
+    b: "Xylem", 
+    c: "Endodermis", 
+    d: "Phloem", 
+    correct: "a", 
+    explanation: "Root hairs are small parts of the root that take in water and mineral salts from the soil. They increase the surface area of the root, making it easier for the plant to absorb water and nutrients." 
+  },
+  { 
+    question: "2. Which of the following organisms is an example of a primary consumer?", 
+    a: "Grass", 
+    b: "Hawk", 
+    c: "Rabbit", 
+    d: "Fungus", 
+    correct: "c", 
+    explanation: "A rabbit eats plants, so it is a herbivore. Herbivores are called primary consumers because they feed directly on producers like grass." 
+  },
+  { 
+    question: "3. In a DNA molecule, the nitrogenous base that pairs with Adenine is?", 
+    a: "Guanine", 
+    b: "Cytosine", 
+    c: "Thymine", 
+    d: "Uracil", 
+    correct: "c", 
+    explanation: "In DNA, Adenine always joins with Thymine. Guanine joins with Cytosine. Uracil is found only in RNA, not in DNA." 
+  },
+  { 
+    question: "4. The part of the human brain responsible for balancing and posture is the?", 
+    a: "Cerebrum", 
+    b: "Cerebellum", 
+    c: "Medulla oblongata", 
+    d: "Hypothalamus", 
+    correct: "b", 
+    explanation: "The cerebellum controls movement, balance, and posture. It helps a person to stand and move properly without falling." 
+  },
+  { 
+    question: "5. The process by which a red blood cell shrinks when placed in a hypertonic solution is called?", 
+    a: "Plasmolysis", 
+    b: "Haemolysis", 
+    c: "Crenation", 
+    d: "Turgidity", 
+    correct: "c", 
+    explanation: "When a red blood cell is put in a strong solution, water leaves the cell and the cell shrinks. This process is called crenation." 
+  },
+  { 
+    question: "6. Which of the following is the correct order of ecological organization from simplest to most complex?", 
+    a: "Community → Ecosystem → Population → Biome", 
+    b: "Population → Community → Ecosystem → Biome", 
+    c: "Ecosystem → Population → Biome → Community", 
+    d: "Population → Ecosystem → Community → Biome", 
+    correct: "b", 
+    explanation: "A population is one type of organism. Many populations form a community. A community with its environment makes an ecosystem. Many ecosystems form a biome." 
+  },
+  { 
+    question: "7. The male reproductive part of a flower is the?", 
+    a: "Carpel", 
+    b: "Stamen", 
+    c: "Petal", 
+    d: "Sepal", 
+    correct: "b", 
+    explanation: "The stamen is the male part of a flower. It has the anther that makes pollen and the filament that holds it." 
+  },
+  { 
+    question: "8. A cross between two parents that are heterozygous for a trait (Aa x Aa) will most likely yield a phenotypic ratio of?", 
+    a: "1:2:1", 
+    b: "3:1", 
+    c: "9:3:3:1", 
+    d: "1:1", 
+    correct: "b", 
+    explanation: "When both parents have Aa, most offspring will show the dominant feature. The ratio is three with the dominant feature to one with the recessive feature." 
+  },
+  { 
+    question: "9. The vitamin which is produced by the action of sunlight on the skin is?", 
+    a: "Vitamin A", 
+    b: "Vitamin B", 
+    c: "Vitamin C", 
+    d: "Vitamin D", 
+    correct: "d", 
+    explanation: "When sunlight touches the skin, the body makes Vitamin D. This vitamin helps in making strong bones by helping the body use calcium." 
+  },
+  { 
+    question: "10. The symbiotic association between a fungus and an alga is known as?", 
+    a: "Mycorrhiza", 
+    b: "Lichen", 
+    c: "Parasitism", 
+    d: "Commensalism", 
+    correct: "b", 
+    explanation: "A lichen is made up of a fungus and an alga living together. The fungus holds water and gives support, while the alga makes food using sunlight." 
+  },
+  { 
+    question: "11. The part of the kidney where ultrafiltration takes place is the?", 
+    a: "Loop of Henle", 
+    b: "Glomerulus", 
+    c: "Bowman's capsule", 
+    d: "Distal convoluted tubule", 
+    correct: "b", 
+    explanation: "The glomerulus is a small group of blood vessels in the kidney. It filters blood by forcing water and small substances into the Bowman's capsule." 
+  },
+  { 
+    question: "12. Which of the following is a characteristic of wind-dispersed seeds?", 
+    a: "Fleshy and edible", 
+    b: "Hooked and sticky", 
+    c: "Winged and light", 
+    d: "Heavy and rounded", 
+    correct: "c", 
+    explanation: "Seeds spread by wind are very light and may have wings or hair. This helps them to move easily through the air." 
+  },
+  { 
+    question: "13. The process by which plants lose water vapor to the atmosphere is known as?", 
+    a: "Evaporation", 
+    b: "Transpiration", 
+    c: "Guttation", 
+    d: "Respiration", 
+    correct: "b", 
+    explanation: "Transpiration is when plants lose water as vapor through small holes in their leaves called stomata." 
+  },
+  { 
+    question: "14. In a food web, an organism that feeds on both plants and animals is called a/an?", 
+    a: "Herbivore", 
+    b: "Carnivore", 
+    c: "Omnivore", 
+    d: "Detritivore", 
+    correct: "c", 
+    explanation: "An omnivore eats both plants and animals. Humans and bears are examples of omnivores." 
+  },
+  { 
+    question: "15. Which of the following blood vessels carries oxygenated blood away from the heart?", 
+    a: "Pulmonary artery", 
+    b: "Pulmonary vein", 
+    c: "Aorta", 
+    d: "Vena cava", 
+    correct: "c", 
+    explanation: "The aorta carries oxygen-rich blood from the heart to all parts of the body." 
+  },
+  { 
+    question: "16. The type of reproduction that involves only one parent and produces genetically identical offspring is called?", 
+    a: "Sexual reproduction", 
+    b: "Binary fission", 
+    c: "Asexual reproduction", 
+    d: "Meiosis", 
+    correct: "c", 
+    explanation: "Asexual reproduction needs only one parent. The new offspring are exact copies of the parent." 
+  },
+  { 
+    question: "17. The eye defect caused by the uneven curvature of the cornea or lens is?", 
+    a: "Myopia", 
+    b: "Hypermetropia", 
+    c: "Astigmatism", 
+    d: "Presbyopia", 
+    correct: "c", 
+    explanation: "Astigmatism happens when the cornea or lens is not smooth. It makes vision blurry or uneven because light does not focus correctly on the retina." 
+  },
+  { 
+    question: "18. Which of the following is a function of the lymphatic system?", 
+    a: "Production of insulin", 
+    b: "Transport of oxygen", 
+    c: "Defense against diseases", 
+    d: "Digestion of fats", 
+    correct: "c", 
+    explanation: "The lymphatic system helps the body fight diseases. It moves white blood cells and removes germs and waste from the body." 
+  },
+  { 
+    question: "19. The hormone responsible for the development of male secondary sexual characteristics is?", 
+    a: "Estrogen", 
+    b: "Progesterone", 
+    c: "Testosterone", 
+    d: "Insulin", 
+    correct: "c", 
+    explanation: "Testosterone is the male sex hormone. It helps boys develop deeper voices, facial hair, and strong muscles during puberty." 
+  },
+  { 
+    question: "20. In an ecosystem, the role of decomposers is to?", 
+    a: "Produce food for consumers", 
+    b: "Break down dead organisms", 
+    c: "Provide oxygen for animals", 
+    d: "Control the population of herbivores", 
+    correct: "b", 
+    explanation: "Decomposers like bacteria and fungi break down dead plants and animals. This returns nutrients to the soil for plants to use again." 
+  }
+];
+
+  
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

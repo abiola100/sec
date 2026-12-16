@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2020 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2020 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+
+   const quizData = [
+  { 
+    question: "1. According to the passage, the primary cultural role of urban markets is to", 
+    a: "promote mass-produced goods", 
+    b: "act as centres of social interaction and cultural preservation", 
+    c: "discourage traditional crafts", 
+    d: "provide only economic benefits", 
+    correct: "b", 
+    section: "Passage I — Comprehension (Questions 1–5)", 
+    passage: "Read the passage and answer Questions 1 to 5.", 
+    sp: "Passage:", 
+    p: "Urban markets are more than centres of trade; they are hubs of social interaction where people exchange news, build networks, and maintain cultural practices. Vendors adapt constantly to shifting consumer tastes and economic pressures, yet they also preserve traditional crafts and methods that define a community’s identity. While modernization brings efficiency and wider choice, it also threatens small-scale producers who cannot compete with mass-produced goods. Policy interventions that combine infrastructure support with training and access to credit can help markets remain vibrant and equitable.", 
+    explanation: "The correct answer is option B because the passage clearly describes urban markets as more than economic spaces — they are places where people interact socially and preserve cultural traditions. The passage emphasizes that vendors keep traditional crafts alive while engaging in trade. Options A and D are incorrect because the author does not limit markets to economic purposes. Option C is also wrong since vendors preserve, not discourage, traditional crafts."
+  },
+
+  { 
+    question: "2. The writer implies that modernization may lead to", 
+    a: "increased protection for small producers", 
+    b: "the disappearance of traditional crafts", 
+    c: "fewer consumer choices", 
+    d: "reduced efficiency in trade", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The correct answer is option B because the passage mentions that modernization threatens small-scale producers who cannot compete with mass-produced goods. This suggests that traditional crafts could disappear as modern methods dominate. Option A is incorrect since modernization offers no protection. Options C and D are also wrong because modernization brings more efficiency and variety, not less."
+  },
+
+  { 
+    question: "3. Which of the following policy measures is recommended in the passage?", 
+    a: "Complete deregulation of markets", 
+    b: "Import restrictions on mass-produced goods", 
+    c: "Combining infrastructure support with training and access to credit", 
+    d: "Relocating markets to suburbs", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Option C is correct because the passage explicitly recommends that policy interventions should combine infrastructure support with training and access to credit. These measures help to sustain vibrant and equitable markets. Option A is incorrect as deregulation is not mentioned. Option B is too narrow, and option D is irrelevant to the author’s discussion."
+  },
+
+  { 
+    question: "4. The phrase 'vendors adapt constantly' suggests that vendors", 
+    a: "resist change at all costs", 
+    b: "adjust their practices in response to economic and social shifts", 
+    c: "only sell traditional items", 
+    d: "are unaffected by consumer tastes", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The correct answer is option B because the phrase indicates that vendors frequently modify their behaviour and trade methods to suit new economic conditions and consumer preferences. The passage emphasizes their flexibility in adapting to change. Option A is wrong because it suggests resistance, which contradicts the word 'adapt'. Options C and D are also incorrect because vendors are shown as responsive to trends, not static."
+  },
+
+  { 
+    question: "5. The best title for the passage is", 
+    a: "The Decline of Urban Markets", 
+    b: "Modernization Versus Tradition in Urban Markets", 
+    c: "How to Mass Produce Efficiently", 
+    d: "The Problems of Rural Trade", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The correct answer is option B because the passage explores the tension between modernization and traditional practices in urban markets. It highlights how vendors balance efficiency and cultural preservation. Option A is misleading because the passage does not focus solely on decline. Options C and D are unrelated to the main idea of cultural and economic coexistence in markets."
+  },
+
+  { 
+    question: "6. The passage suggests that conservation tillage primarily helps to", 
+    a: "increase greenhouse gas emissions", 
+    b: "reduce environmental harm while supporting productivity", 
+    c: "replace integrated pest management completely", 
+    d: "make short-term gains easier to achieve", 
+    correct: "b", 
+    section: "Passage II — Comprehension (Questions 6–10)", 
+    passage: "Read the passage and answer Questions 6 to 10.", 
+    sp: "Passage:", 
+    p: "Climate-smart agriculture aims to increase productivity while reducing greenhouse gas emissions and improving resilience to climate shocks. Techniques such as improved crop varieties, conservation tillage, and integrated pest management can raise yields and reduce environmental harm. Adoption barriers include limited access to finance, inadequate extension services, and policy environments that favour short-term gains. Scaling climate-smart practices requires coordination among farmers, researchers, policymakers, and private actors.", 
+    explanation: "Option B is correct because conservation tillage is mentioned as one of the techniques that raise yields while reducing environmental harm. The phrase clearly links the method to sustainability and productivity. Option A is wrong since it reduces emissions, not increases them. Option C is incorrect because conservation tillage complements rather than replaces other techniques. Option D misrepresents the long-term focus of climate-smart agriculture."
+  },
+
+  { 
+    question: "7. Which of the following is identified as a barrier to adoption?", 
+    a: "Excessive extension services", 
+    b: "Overabundance of finance", 
+    c: "Policy environments favouring short-term gains", 
+    d: "Too much coordination among stakeholders", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The correct answer is option C because the passage clearly lists policy environments that favour short-term gains as a barrier to adopting climate-smart agriculture. This means that a focus on immediate profit discourages long-term sustainable practices. Options A and B are incorrect because the problem is inadequate, not excessive, support. Option D is wrong because coordination is encouraged, not discouraged."
+  },
+
+  { 
+    question: "8. The writer’s tone is best described as", 
+    a: "alarmist and panicky", 
+    b: "analytical and solution-oriented", 
+    c: "indifferent and dismissive", 
+    d: "humorous and light-hearted", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Option B is correct because the passage uses a logical and informative style, describing both challenges and solutions in climate-smart agriculture. The tone is serious, thoughtful, and focused on problem-solving. Option A is incorrect because there is no panic or exaggeration. Options C and D do not fit the careful and analytical nature of the writing."
+  },
+
+  { 
+    question: "9. A necessary condition for scaling climate-smart practices, according to the passage, is", 
+    a: "farmers acting alone without support", 
+    b: "coordination among various stakeholders", 
+    c: "banning private actors from participation", 
+    d: "ignoring research findings", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The correct answer is option B because the passage emphasizes that scaling these practices requires collaboration among farmers, researchers, policymakers, and private actors. This shows that teamwork and coordination are essential. Option A is wrong since individual efforts alone are insufficient. Options C and D contradict the cooperative and evidence-based approach the passage advocates."
+  },
+
+  { 
+    question: "10. The term 'resilience' in the passage most nearly means", 
+    a: "susceptibility to damage", 
+    b: "capacity to recover from shocks", 
+    c: "tendency to cause harm", 
+    d: "immediate profitability", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Option B is correct because 'resilience' refers to the ability to recover quickly from difficulties or shocks. In the context of climate-smart agriculture, it means the system’s strength to withstand climate challenges and still function effectively. Options A and C give opposite meanings, while option D is unrelated to the term’s sense of endurance and stability."
+  },
+  
+  {
+    question: "11. According to the passage, the major cause of the spread of cholera in urban slums is",
+    a: "overpopulation and poor sanitation",
+    b: "availability of clean water",
+    c: "government health campaigns",
+    d: "efficient waste disposal",
+    correct: "a",
+    section: "Passage III — Comprehension (Questions 11–15)",
+    passage: "Read the passage and answer Questions 11 to 15.",
+    sp: "Passage:",
+    p: "Cholera outbreaks remain a recurring challenge in many developing cities where sanitation is inadequate. Overcrowded urban slums lack proper waste disposal and safe drinking water. Contaminated water sources spread the bacteria rapidly, particularly during rainy seasons. Efforts to contain the disease require both infrastructural improvements and public health education on hygiene practices.",
+    explanation: "The correct answer is option A because the passage attributes cholera outbreaks to poor sanitation and overpopulation in slum areas. It highlights the lack of clean water and waste management as key factors in spreading the disease. Option B is incorrect because clean water prevents cholera, not causes it. Options C and D are wrong because government campaigns and efficient waste disposal help control the spread, not worsen it."
+  },
+
+  {
+    question: "12. The phrase 'contain the disease' as used in the passage means to",
+    a: "increase the spread of the disease",
+    b: "limit or control the spread of the disease",
+    c: "ignore the disease completely",
+    d: "blame the victims for the disease",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Option B is correct because 'contain' in this context means to prevent further spread or control the outbreak. The passage describes containment efforts such as sanitation improvements and public education. Option A gives the opposite meaning, while options C and D are irrelevant to the passage’s intent of reducing infection rates."
+  },
+
+  {
+    question: "13. The writer’s attitude toward public health education is",
+    a: "supportive and encouraging",
+    b: "indifferent and dismissive",
+    c: "critical and pessimistic",
+    d: "sarcastic and humorous",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Option A is correct because the passage presents public health education as an important solution to cholera outbreaks. The author speaks positively about teaching hygiene and sanitation practices. The tone is constructive and solution-oriented, not dismissive, pessimistic, or sarcastic as in options B, C, and D."
+  },
+
+  {
+    question: "14. Which of the following best describes the writer’s purpose in the passage?",
+    a: "To entertain readers with stories about urban life",
+    b: "To explain the causes and control of cholera in cities",
+    c: "To criticize government health policies harshly",
+    d: "To promote bottled water companies",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct answer is option B because the passage aims to explain how cholera spreads in poor urban areas and suggests ways to control it. The focus is on causes and preventive measures. Option A is incorrect because the tone is informative, not entertaining. Options C and D are irrelevant to the main objective of health education and awareness."
+  },
+
+  {
+    question: "15. The passage implies that lasting control of cholera depends on",
+    a: "short-term relief supplies",
+    b: "effective infrastructure and hygiene awareness",
+    c: "seasonal weather changes",
+    d: "closing all urban markets",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Option B is correct because the passage concludes that both infrastructural improvements and health education are needed for lasting control. This dual approach ensures sustainable disease prevention. Option A is wrong since short-term relief is not enough. Options C and D do not relate directly to controlling cholera transmission."
+  },
+
+  {
+    question: "16. Choose the option that best completes the sentence: 'The committee ___ its report last week.'",
+    a: "submits",
+    b: "submitted",
+    c: "submitting",
+    d: "submit",
+    correct: "b",
+    section: "Section B — Lexis and Structure (Questions 16–30)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Option B is correct because the past tense 'submitted' agrees with the time expression 'last week'. The event clearly occurred in the past. Option A is present tense, option C is a participle, and option D is the base form, none of which fit the sentence grammatically."
+  },
+
+  {
+    question: "17. 'If he had known earlier, he ___ have attended the meeting.'",
+    a: "will",
+    b: "would",
+    c: "would have",
+    d: "should",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Option C is correct because the sentence expresses a third conditional situation — an unreal past condition and its possible result. 'Would have' fits this structure perfectly. Option B is incomplete, while options A and D do not show the necessary past unreal form."
+  },
+
+  {
+    question: "18. Choose the correct preposition: 'She is interested ___ learning new languages.'",
+    a: "on",
+    b: "to",
+    c: "in",
+    d: "at",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct answer is option C because the standard prepositional phrase is 'interested in'. English collocation dictates that 'interested' must be followed by 'in'. Options A, B, and D are incorrect because they do not form idiomatic English expressions."
+  },
+
+  {
+    question: "19. Choose the option that best completes the sentence: 'Neither the teacher nor the students ___ aware of the new schedule.'",
+    a: "is",
+    b: "are",
+    c: "were",
+    d: "been",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Option B is correct because when 'neither...nor' connects subjects of different numbers, the verb agrees with the nearer subject. In this case, 'students' is plural, so the verb 'are' is required. Option A is singular and therefore incorrect. Options C and D do not fit the tense or structure of the sentence."
+  },
+
+  {
+    question: "20. Choose the correctly punctuated sentence.",
+    a: "After the rain stopped, the children went outside to play.",
+    b: "After the rain stopped the children went outside to play",
+    c: "After the rain stopped; the children went outside to play.",
+    d: "After the rain stopped the children, went outside to play.",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Option A is correct because a comma is correctly placed after the introductory clause 'After the rain stopped'. This follows standard punctuation rules for complex sentences. Option B lacks the comma, option C uses a semicolon incorrectly, and option D misplaces the comma, breaking the sentence unnecessarily."
+  },
+  {
+  question: "21. The manager is very strict, ______ everyone in the office respects him.",
+  a: "but",
+  b: "and",
+  c: "so",
+  d: "for",
+  correct: "c",
+  section: "Section B — Lexis and Structure (Questions 16–35)",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option C is correct because 'so' indicates a result or consequence. The sentence means that everyone respects the manager as a result of his strictness. Option A 'but' suggests contrast, which does not fit the meaning. Options B and D do not logically connect the cause and effect relationship."
+},
+{
+  question: "22. One of the students ______ given a prize for punctuality.",
+  a: "were",
+  b: "has",
+  c: "is",
+  d: "was",
+  correct: "d",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct answer is option D because the singular subject 'one' agrees with the singular verb 'was'. The phrase 'of the students' is a prepositional phrase and does not affect the verb agreement. Options A, B, and C are incorrect because they do not match the past tense or singular form required."
+},
+{
+  question: "23. He promised to complete the project ______ two weeks.",
+  a: "on",
+  b: "within",
+  c: "by",
+  d: "for",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because 'within' indicates that the project will be completed before the end of the two-week period. Option C 'by' would refer to a specific deadline, but 'within' is more accurate for describing a time limit. Options A and D are grammatically inappropriate in this context."
+},
+{
+  question: "24. The students were advised to refrain ______ examination malpractice.",
+  a: "from",
+  b: "of",
+  c: "about",
+  d: "with",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because the expression 'refrain from' is a fixed collocation in English. It means to avoid doing something. Options B, C, and D are incorrect because they do not form a proper prepositional phrase with 'refrain'."
+},
+{
+  question: "25. The committee will look ______ the matter before making a decision.",
+  a: "through",
+  b: "into",
+  c: "over",
+  d: "after",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct answer is option B because 'look into' means to investigate or examine carefully. Option A 'look through' means to skim or glance at something, which does not fit the context. Option C 'look over' means to review briefly, and option D 'look after' means to take care of — both inappropriate here."
+},
+{
+  question: "26. His argument was not based on facts but on mere ______.",
+  a: "assumption",
+  b: "presumption",
+  c: "illusion",
+  d: "delusion",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because 'assumption' refers to something taken for granted without proof. The sentence contrasts fact with speculation. 'Presumption' suggests boldness, 'illusion' means false perception, and 'delusion' implies mental error — all of which do not fit the logical context."
+},
+{
+  question: "27. The lawyer spoke in such a ______ manner that everyone listened attentively.",
+  a: "commanding",
+  b: "commanded",
+  c: "command",
+  d: "commandable",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because 'commanding' is an adjective describing someone who attracts respect and attention. It fits naturally with the context of speech. Options B and C are not adjectives, and option D is not a standard English word."
+},
+{
+  question: "28. The workers demanded that their salaries ______ increased immediately.",
+  a: "is",
+  b: "were",
+  c: "be",
+  d: "being",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option C is correct because the verb 'be' is used in the subjunctive mood to express a demand, request, or suggestion. The structure 'demand that + subject + verb (base form)' is correct. Options A, B, and D do not follow the grammatical rule of the subjunctive mood."
+},
+{
+  question: "29. The teacher asked whether any of the students ______ completed the assignment.",
+  a: "has",
+  b: "had",
+  c: "have",
+  d: "was",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct answer is option B because the past perfect tense 'had completed' is needed in reported speech after a past verb like 'asked'. Option A 'has' and option C 'have' are present perfect forms, which are incorrect here. Option D 'was' does not agree with the plural subject 'students'."
+},
+{
+  question: "30. The suspect denied ______ seen near the scene of the crime.",
+  a: "to be",
+  b: "have been",
+  c: "being",
+  d: "to have been",
+  correct: "d",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option D is correct because 'denied to have been' correctly expresses something that did not happen in the past in reported speech form. Option C 'being' would require 'having been' for grammatical accuracy. Options A and B are incorrect because they do not fit the infinitive structure after 'denied'."
+},
+{
+  question: "31. The term “ubiquitous” most nearly means",
+  a: "rare",
+  b: "everywhere",
+  c: "useful",
+  d: "obscure",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because 'ubiquitous' means something that is present or existing everywhere. It is often used to describe things that are widespread or common. Option A 'rare' is the opposite in meaning, while options C and D are unrelated to the definition."
+},
+{
+  question: "32. Choose the word nearest in meaning to “juxtapose”.",
+  a: "separate",
+  b: "place side by side",
+  c: "ignore",
+  d: "randomise",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct answer is option B because 'juxtapose' means to place two or more things side by side, often for comparison or contrast. Option A 'separate' expresses the opposite idea. Options C and D do not relate to positioning or comparison."
+},
+{
+  question: "33. Which is the correct plural form of “criterion”?",
+  a: "criterions",
+  b: "criteria",
+  c: "criterium",
+  d: "criteriae",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because 'criterion' is a Greek-derived noun that takes 'criteria' as its plural form. Option A 'criterions' is incorrect in standard English usage. Options C and D are nonstandard or misspelled forms."
+},
+{
+  question: "34. Choose the word opposite in meaning to “prolific”.",
+  a: "productive",
+  b: "barren",
+  c: "abundant",
+  d: "fruitful",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because 'barren' means unproductive or unable to produce, which is the direct opposite of 'prolific'. 'Prolific' means highly productive or fertile. Options A, C, and D all share similar meanings to 'prolific', not opposites."
+},
+{
+  question: "35. Select the correct sentence.",
+  a: "The data indicates a significant trend.",
+  b: "The data indicate a significant trend.",
+  c: "The data indicates that it are significant.",
+  d: "The data indicating significant trend.",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because 'data' is the plural of 'datum' and therefore takes a plural verb 'indicate'. Option A is incorrect because it uses a singular verb 'indicates'. Option C contains both grammatical and agreement errors, while option D is incomplete and ungrammatical."
+},
+{
+  question: "36. Which word has the same vowel sound as the underlined part in 'fate'?",
+  a: "fat",
+  b: "fate",
+  c: "fit",
+  d: "foot",
+  correct: "b",
+  section: "Oral English — Questions 36–45",
+  passage: "Choose the correct option for each of the following questions.",
+  sp: "Instruction:",
+  p: "This section tests your understanding of English pronunciation, stress patterns, and rhymes.",
+  explanation: "Option B is correct because the word 'fate' has the long vowel sound /eɪ/, as in 'late' or 'gate'. Option A 'fat' has the short vowel /æ/, which is different. Options C and D have the short /ɪ/ and /ʊ/ sounds respectively, so they do not match the vowel in 'fate'."
+},
+{
+  question: "37. In which word is the stress on the second syllable?",
+  a: "photograph",
+  b: "photographer",
+  c: "photography",
+  d: "photo",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because the stress in 'photographer' falls on the second syllable: pho-TOG-ra-pher. In 'photograph', the stress is on the first syllable, while in 'photography' it is on the second syllable from the end. Stress patterns often shift when word forms change in English."
+},
+{
+  question: "38. Which word rhymes with 'bough' as in the meaning 'a branch'?",
+  a: "cow",
+  b: "though",
+  c: "cough",
+  d: "rough",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because 'bough' and 'cow' both have the /aʊ/ diphthong sound. The words 'though', 'cough', and 'rough' have completely different vowel sounds and do not rhyme. Rhyming depends on matching the stressed vowel and following sounds, which only 'cow' does here."
+},
+{
+  question: "39. The consonant sound at the beginning of 'gem' is the same as in",
+  a: "giant",
+  b: "game",
+  c: "gym",
+  d: "giraffe",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option C is correct because both 'gem' and 'gym' begin with the soft /ʤ/ sound, as in 'jam'. The word 'giant' also begins with a similar sound but has a different syllabic stress pattern. 'Game' begins with the hard /g/ sound, while 'giraffe' starts with a soft /ʤ/ but with a different following sound, making 'gym' the closest match."
+},
+{
+  question: "40. Which word contains the same vowel sound as the underlined part in 'book'?",
+  a: "boot",
+  b: "look",
+  c: "lake",
+  d: "luke",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because 'look' and 'book' share the same short /ʊ/ vowel sound. 'Boot' and 'luke' contain the long /uː/ sound, while 'lake' contains the diphthong /eɪ/. Therefore, 'look' is the only option with the exact same vowel sound as 'book'."
+},
+{
+  question: "41. In the word 'record' as a noun, the stress is on the",
+  a: "first syllable",
+  b: "second syllable",
+  c: "third syllable",
+  d: "last syllable",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because when 'record' is used as a noun, the stress falls on the first syllable (RE-cord). When it is used as a verb, the stress shifts to the second syllable (re-CORD). This shift is a common feature in English noun-verb pairs."
+},
+{
+  question: "42. Which of the following words has stress on the third syllable?",
+  a: "hospitality",
+  b: "hospital",
+  c: "hostile",
+  d: "hospitable",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because 'hospitality' has its primary stress on the third syllable: hos-pi-TAL-i-ty. 'Hospital' and 'hospitable' have the stress on the first syllable, while 'hostile' has only two syllables with stress on the first. Thus, 'hospitality' is the only word with third-syllable stress."
+},
+{
+  question: "43. Which pair rhymes perfectly?",
+  a: "hat / heat",
+  b: "come / gum",
+  c: "mean / seen",
+  d: "though / tough",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option C is correct because 'mean' and 'seen' share the same long vowel sound /iːn/, making them perfect rhymes. The other pairs have different vowel sounds or endings, which means they do not rhyme. Rhyming requires identical sounds from the stressed vowel to the end of the word."
+},
+{
+  question: "44. The initial sound in 'phone' is the same as in",
+  a: "phase",
+  b: "photo",
+  c: "pity",
+  d: "few",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because both 'phone' and 'photo' begin with the /f/ sound, even though they are spelled with 'ph'. Option A 'phase' begins with /f/ too but is followed by a voiced /z/ ending, which slightly changes the sound pattern. Options C and D begin with /p/ and /fj/ sounds respectively, so they do not match exactly."
+},
+{
+  question: "45. Which of the following words has the same vowel sound as the underlined part in 'cot'?",
+  a: "caught",
+  b: "cat",
+  c: "coat",
+  d: "cut",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because both 'cot' and 'cat' have the short /ɒ/ vowel sound in standard British pronunciation, though in some accents 'cot' may vary slightly. 'Caught' and 'coat' contain the diphthong /ɔː/ and /əʊ/ respectively, while 'cut' has the /ʌ/ sound. Therefore, 'cat' most closely matches 'cot' in vowel sound."
+},
+{
+  question: "46. Who is the protagonist of the novel *Sweet Sixteen*?",
+  a: "Aliya",
+  b: "Mr. Bello",
+  c: "Mrs. Bello",
+  d: "Grace",
+  correct: "a",
+  section: "Section D — Sweet Sixteen (Novel) (Questions 46–60)",
+  passage: "Answer the following questions based on the novel *Sweet Sixteen* by Bolaji Abdullahi.",
+  sp: "Context:",
+  p: "The novel *Sweet Sixteen* follows Aliya, a thoughtful and curious teenager who navigates the challenges of adolescence, guided by her father’s wisdom and letters filled with moral lessons. Through family conversations, school experiences, and reflective letters, the story explores identity, responsibility, love, and the importance of values in an increasingly complex world.",
+  explanation: "Option A is correct because Aliya Bello is the central character and narrator of the novel. The entire story revolves around her experiences as she turns sixteen and learns important lessons from her father. Mr. Bello and Mrs. Bello are supporting characters, while Grace is her friend at school."
+},
+{
+  question: "47. What was the symbolic significance of Aliya’s sixteenth birthday in the novel?",
+  a: "It marked her first day in school.",
+  b: "It symbolized her transition into maturity and self-awareness.",
+  c: "It represented the end of her friendship with Grace.",
+  d: "It marked her father’s retirement.",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because Aliya’s sixteenth birthday represents her journey from childhood into maturity. Her father’s letter reminds her that being sixteen is not just about age but about responsibility and self-understanding. It is a turning point that shapes her view of life and relationships."
+},
+{
+  question: "48. What was Mr. Bello’s main way of communicating moral lessons to Aliya?",
+  a: "Through personal letters and discussions.",
+  b: "Through her teachers at school.",
+  c: "By writing newspaper articles.",
+  d: "By hiring tutors for her.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because Mr. Bello often wrote personal letters to Aliya to teach her life lessons. These letters served as moral guides and sources of reflection. The conversations between father and daughter also deepened her understanding of real-world issues like love, honesty, and social media use."
+},
+{
+  question: "49. What does the title *Sweet Sixteen* primarily refer to?",
+  a: "A poem written by Aliya.",
+  b: "A metaphor for adolescence and self-discovery.",
+  c: "Aliya’s nickname at school.",
+  d: "A letter written by Grace.",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because *Sweet Sixteen* symbolizes the phase of teenage growth, curiosity, and learning. The novel uses the title to show that sixteen is a stage of sweetness, innocence, and self-realization. It is not about physical beauty but about the emotional and moral maturity that comes with age."
+},
+{
+  question: "50. What theme is central to the novel?",
+  a: "Youth empowerment and moral development.",
+  b: "Political corruption and governance.",
+  c: "Economic inequality and reform.",
+  d: "Rural development and agriculture.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because the main theme of the novel focuses on moral education and the guidance of young people. Mr. Bello’s teachings help Aliya to become responsible, confident, and morally upright. Other options do not align with the main focus of the book."
+},
+{
+  question: "51. What lesson did Mr. Bello want Aliya to learn about social media?",
+  a: "That it can be useful if used responsibly.",
+  b: "That it should be completely avoided.",
+  c: "That it has no influence on people.",
+  d: "That it is only meant for adults.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because Mr. Bello advised Aliya to use social media wisely and not allow it to control her. He warned her that social media can mislead or distract if misused but can be helpful for learning when used responsibly. His advice highlights the need for balance and discipline."
+},
+{
+  question: "52. What did Aliya learn from her experience with the rumor about her at school?",
+  a: "That she should fight back physically.",
+  b: "That she should value integrity over public opinion.",
+  c: "That teachers cannot be trusted.",
+  d: "That rumors always carry truth.",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option B is correct because Aliya realized that maintaining her integrity was more important than what others thought about her. She did not let the false rumor destroy her self-worth. This experience strengthened her confidence and taught her emotional maturity."
+},
+{
+  question: "53. Which of the following best describes Aliya’s personality?",
+  a: "Curious, intelligent, and thoughtful.",
+  b: "Rebellious, careless, and lazy.",
+  c: "Shy, fearful, and secretive.",
+  d: "Overconfident, selfish, and insensitive.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because Aliya is portrayed as an intelligent and reflective girl who loves to question and understand the world around her. She is respectful to her parents and shows empathy toward others. Her thoughtfulness is evident in her responses to her father’s letters."
+},
+{
+  question: "54. How did Mr. Bello define love in his letter to Aliya?",
+  a: "Love is about responsibility and respect, not just emotions.",
+  b: "Love is only physical attraction.",
+  c: "Love is an adventure without limits.",
+  d: "Love is purely material gain.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because Mr. Bello explained that love involves care, discipline, and responsibility. He warned Aliya against confusing infatuation with true love. His definition shows that genuine love is respectful and built on trust, not mere emotion or physical attraction."
+},
+{
+  question: "55. Why did Mr. Bello include facts and stories in his letters?",
+  a: "To make the lessons more practical and engaging.",
+  b: "To fill pages without meaning.",
+  c: "To confuse Aliya intentionally.",
+  d: "To boast about his achievements.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because Mr. Bello used real-life examples and stories to make his advice more interesting and easy to understand. He believed that storytelling helps young people to remember moral lessons better. His approach made the letters educational and relatable."
+},
+{
+  question: "56. Which moral principle is repeated throughout the novel?",
+  a: "Integrity and responsibility in one’s actions.",
+  b: "The importance of wealth and fame.",
+  c: "The need to compete with others aggressively.",
+  d: "The avoidance of education for spiritual growth.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because the author consistently promotes honesty, responsibility, and moral strength. Mr. Bello’s letters teach Aliya that one’s reputation and values define true success. The other options contradict the message of the book."
+},
+{
+  question: "57. How does Aliya’s relationship with her father influence her character?",
+  a: "It helps her to build confidence and moral awareness.",
+  b: "It makes her dependent and insecure.",
+  c: "It discourages her from learning.",
+  d: "It limits her freedom completely.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because Mr. Bello’s guidance helps Aliya to grow emotionally and mentally. Through their conversations and letters, she learns to think critically and act wisely. Their strong bond reflects positive parenting and mentorship."
+},
+{
+  question: "58. Which incident highlights the theme of peer pressure in the novel?",
+  a: "Aliya’s reaction to the rumor spread by her classmates.",
+  b: "Mr. Bello’s career decision.",
+  c: "Aliya’s mother’s religious advice.",
+  d: "Grace’s change of school.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because the rumor episode shows how teenagers face peer pressure and social judgment. Aliya’s calm and mature reaction demonstrates the importance of self-control and integrity. The other options do not address peer influence directly."
+},
+{
+  question: "59. What message does the author send about parenting?",
+  a: "Good parenting involves communication, empathy, and guidance.",
+  b: "Parents should leave moral training to schools.",
+  c: "Children should not question parental rules.",
+  d: "Discipline is more important than dialogue.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because the author portrays Mr. Bello as a model parent who uses dialogue and empathy to raise his child. He listens to Aliya, advises her gently, and respects her opinions. This shows that effective parenting blends care with moral instruction."
+},
+{
+  question: "60. The overall tone of the novel *Sweet Sixteen* can best be described as",
+  a: "reflective and instructive.",
+  b: "sarcastic and humorous.",
+  c: "dark and tragic.",
+  d: "angry and confrontational.",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "Option A is correct because the novel uses a calm and reflective tone to teach moral lessons. The author writes in a thoughtful way that encourages learning and introspection. The story is not angry or tragic but focuses on growth, love, and understanding."
+}
+
+
+
+
+
+
+];
+
+   
+    
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

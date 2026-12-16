@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2021 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2021 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+    const quizData = [ 
+  {
+    question: "1. Gossip appeals to people because",
+    a: "It is entertaining but could be deadly",
+    b: "Human beings take delight in passing and acquiring information",
+    c: "It provides avenues for idle talk",
+    d: "It is not destructive in the type of information passed",
+    correct: "b",
+    explanation: "Gossip appeals to people because human beings naturally enjoy sharing and receiving information about others, even if it is trivial or unimportant.",
+    section: "Section A: Comprehension (Passage 1, Questions 1–5)",
+    passage: "Read the passage and answer the questions that follow PASSAGE I",
+    sp: "PASSAGE I",
+    p: "Gossip! Yes gossip is universal. In some language, it may have an outright negative connotation but in English, it basically means 'idle talk', that about trivial things or matter. When moderated and kind, 'casual talk' may serve to exchange useful information as a means of updating one's knowledge. The whole neighborhood may grow gossip with who got married, pregnant, died, or it may just be a humorous chit-chat devoid of malicious intent. However, idle talk more often than not, degenerates beyond the bounds of propriety and good taste. Facts get embellish, exaggerated or deliberately distorted. Humiliation is made the source of humor. Privacy is violated, confidence betrayed and reputations injured or ruined. Condemnation takes the place of commendation, murmuring and fault finding are extolled. The end result is like the mud thrown on a clean piece of white cloth. It does not stick but it leaves a dirty and sometimes permanent stain behind."
+  },
+  {
+    question: "2. 'Grow gossip' as used in the passage, means the area",
+    a: "cultivates and controls gossip",
+    b: "is a rumour mill",
+    c: "is runned by gossip",
+    d: "engages in fruitful talk",
+    correct: "b",
+    explanation: "The phrase 'grow gossip' means that gossip spreads easily in that area, like a crop that grows well in a suitable environment. Hence, the area is a 'rumour mill'.",
+    section: "",
+    passage: "",
+    sp: "",
+    p: ""
+  },
+  {
+    question: "3. When gossip 'degenerates beyond the bounds of propriety and good taste' it becomes",
+    a: "Harmful",
+    b: "Ruthless",
+    c: "Imitating",
+    d: "Astonishing",
+    correct: "a",
+    explanation: "When gossip crosses moral boundaries, it causes harm by distorting facts, humiliating others, and damaging reputations.",
+    section: "",
+    passage: "",
+    sp: "",
+    p: ""
+  },
+  {
+    question: "4. In the passage, 'such efforts notwithstanding' refers to",
+    a: "Attempts at curbing gossip",
+    b: "The establishment of ducking stool",
+    c: "Rumor-control centers",
+    d: "Law enacted against gossip",
+    correct: "a",
+    explanation: "The expression 'such efforts notwithstanding' refers to attempts made to stop or limit gossip, even though such efforts are often unsuccessful.",
+    section: "",
+    passage: "",
+    sp: "",
+    p: ""
+  },
+  {
+    question: "5. Which of the title best sum up this passage?",
+    a: "Gossip: A thing of the past",
+    b: "Gossip: A societal evil",
+    c: "Gossip and be damned",
+    d: "Gossip: The good and the bad",
+    correct: "d",
+    explanation: "The passage discusses both the positive and negative sides of gossip, making 'Gossip: The good and the bad' the most fitting title.",
+    section: "",
+    passage: "",
+    sp: "",
+    p: ""
+  },
+  {
+    question: "6. Two thirds of children in",
+    a: "industrialized",
+    b: "socialized",
+    c: "technological",
+    d: "modernized",
+    correct: "a",
+    explanation: "The passage discusses children in developed societies where parents work long hours. Such societies are described as 'industrialized'.",
+    section: "Section B: Comprehension (Passage 2, Questions 6–16)",
+    passage: "The passage has gaps numbered 6 to 16. Choose the most appropriate option for each gap.",
+    sp: "PASSAGE II",
+    p: "Two thirds of children in ...... societies no longer have family life. They are virtually abandoned to child-minders from a very tender age."
+  },
+  {
+    question: "7. The ...... from their mothers brings suffering and makes it impossible for them to achieve a healthy social life.",
+    a: "disregard",
+    b: "indifference",
+    c: "alienation",
+    d: "inattention",
+    correct: "c",
+    explanation: "The word 'alienation' means separation or isolation. The separation from their mothers causes emotional suffering and social difficulty.",
+    section: "",
+    passage: "",
+    sp: "",
+    p: ""
+  },
+  {
+    question: "8. The ...... in the number of suicides, the rates of drug addiction",
+    a: "development",
+    b: "increase",
+    c: "appreciation",
+    d: "inflation",
+    correct: "b",
+    explanation: "An 'increase' in suicides and drug addiction fits the context, as these problems are said to be rising due to early separation from parents.",
+    section: "",
+    passage: "",
+    sp: "",
+    p: ""
+  },
+  {
+    question: "9. The rates of ...... among young people may be due to these premature separations",
+    a: "delinquency",
+    b: "irresponsibility",
+    c: "Satanism",
+    d: "truancy",
+    correct: "a",
+    explanation: "‘Delinquency’ means criminal or antisocial behavior. The passage suggests that early separation may lead to such behavior in youth.",
+    section: "",
+    passage: "",
+    sp: "",
+    p: ""
+  },
+  {
+    question: "10. Before sufficient time has ...... for attachment to develop",
+    a: "materialized",
+    b: "occurred",
+    c: "surfaced",
+    d: "elapsed",
+    correct: "d",
+    explanation: "‘Elapsed’ means 'passed'. The phrase means before enough time has passed for emotional attachment to develop.",
+    section: "",
+    passage: "",
+    sp: "",
+    p: ""
+  },
+  {
+  question: "11. Many children of this age are ...... breast-feeding",
+  a: "tantalized with",
+  b: "denied of",
+  c: "left with",
+  d: "spared off",
+  correct: "b",
+  explanation: "The phrase 'denied of breast-feeding' means that these children are not allowed to breastfeed, which aligns with the passage’s description of neglected children.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "12. A bond ...... that which the baby had with the placenta inside the uterus",
+  a: "close to",
+  b: "the same as",
+  c: "unrelated to",
+  d: "irrelevant to",
+  correct: "a",
+  explanation: "The correct phrase is 'a bond close to that which the baby had with the placenta', showing similarity between emotional attachment and the physical connection before birth.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "13. Rhythmic rocking to and fro is a ...... of the movement that the child experienced before it was born",
+  a: "elongation",
+  b: "demonstration",
+  c: "continuation",
+  d: "stretching",
+  correct: "c",
+  explanation: "‘Continuation’ fits best because the rocking motion continues the rhythm the baby felt inside the womb before birth.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "14. As for the baby's ...... its mother's body",
+  a: "squeezing against",
+  b: "separation from",
+  c: "likeness for",
+  d: "pressure against",
+  correct: "d",
+  explanation: "‘Pressure against’ the mother’s body reminds the baby of the comforting pressure it experienced in the womb.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "15. It reminds the child of the ...... pressure of the uterus",
+  a: "reassuring",
+  b: "uncomfortable",
+  c: "amusing",
+  d: "unpleasant",
+  correct: "a",
+  explanation: "The 'reassuring pressure' is comforting and familiar to the child, recalling the safety of the womb.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "16. It enables the child to ...... the rhythms of its mother's breathing and heartbeat",
+  a: "unearth",
+  b: "rediscover",
+  c: "learn",
+  d: "explore",
+  correct: "b",
+  explanation: "‘Rediscover’ means to find again. The baby is reminded of and re-experiences the rhythms of its mother’s body, which it knew before birth.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "17. Which word best describe Aliya's stature from the way she describe herself from the story?",
+  a: "lanky",
+  b: "fat",
+  c: "lean",
+  d: "plump",
+  correct: "d",
+  explanation: "Aliya describes herself as a bit round or chubby, which is best represented by the word ‘plump’.",
+  section: "Section C: Sweet Sixteen (Questions 17–26)",
+  passage: "Based on the story Sweet Sixteen by Bolaji Abdullahi",
+  sp: "",
+  p: ""
+},
+{
+  question: "18. At the end of the story, the narrator is......",
+  a: "careful",
+  b: "jealous",
+  c: "appreciative",
+  d: "fearful",
+  correct: "c",
+  explanation: "Aliya becomes appreciative of her father’s love, guidance, and lessons by the end of the novel.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "19. Aliya hates being called a child because being called a child suggests that one is",
+  a: "stupid",
+  b: "naïve",
+  c: "foolish",
+  d: "inexperienced",
+  correct: "d",
+  explanation: "Aliya feels that being called a child implies that one lacks experience and maturity, not necessarily intelligence.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "20. 'Sometimes, hunger is what you need to drive you ahead in life.' Hunger in this context means",
+  a: "anger",
+  b: "fasting",
+  c: "determination",
+  d: "desire",
+  correct: "c",
+  explanation: "Here, 'hunger' means the drive or determination to succeed, not physical hunger.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "21. According to the story, who wrote the book titled 'Letter to My Daughter'?",
+  a: "Mr. Bello",
+  b: "Rumi",
+  c: "Maya Angelou",
+  d: "Buchi Emecheta",
+  correct: "c",
+  explanation: "The book 'Letter to My Daughter' was written by Maya Angelou, an American author and poet, not any of the other listed characters.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "22. 'You see, Aliya... when someone feels he has done you a favour, he would normally feel you owe him something.' What informed the statement above?",
+  a: "Bisi's wristwatch",
+  b: "Tokunbo's wristwatch",
+  c: "Akiri's teddy bear",
+  d: "Bobo's teddy bear",
+  correct: "b",
+  explanation: "This statement was made in reference to Tokunbo’s wristwatch, where doing a favour created a feeling of obligation.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "23. By playing on the word 'mensuration', Akiri displayed",
+  a: "foolishness",
+  b: "exuberance",
+  c: "stupidity",
+  d: "cleverness",
+  correct: "d",
+  explanation: "Akiri cleverly used the word 'mensuration' (a mathematical term) to make a joke about menstruation, showing her wit and playfulness.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "24. The principal is of...... Ethnicity",
+  a: "Tiv",
+  b: "Igbo",
+  c: "Urhobo",
+  d: "Hausa",
+  correct: "d",
+  explanation: "The principal in the novel *Sweet Sixteen* is of Hausa ethnicity, as stated in the text.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "25. Which game did Aliya's father say would make her think strategically?",
+  a: "Judo",
+  b: "Scrabble",
+  c: "Chess",
+  d: "Draught",
+  correct: "c",
+  explanation: "Aliya’s father mentioned that playing chess helps in developing strategic thinking and mental discipline.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "26. Aliya's challenging subject as a senior student?",
+  a: "Chemistry",
+  b: "Geometry",
+  c: "Physics",
+  d: "Mathematics",
+  correct: "d",
+  explanation: "In the story, Aliya finds Mathematics difficult compared to her other subjects as a senior student.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "27. When I was in the secondary school, my parents were active members of the ......",
+  a: "Parents - Teachers Association",
+  b: "Parents - Teachers' Association",
+  c: "Parent- Teacher Association",
+  d: "Parents - Teacher's Association",
+  correct: "c",
+  explanation: "The correct form is 'Parent-Teacher Association' because it represents a collective body of both parents and teachers, not possessive forms.",
+  section: "Section D: Grammar & Vocabulary (Questions 27–36)",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "28. The pen which you have just picked up is ......",
+  a: "Charles",
+  b: "Charles'",
+  c: "Charles S",
+  d: "Charles's",
+  correct: "d",
+  explanation: "The correct possessive form of a singular noun ending with 's' is 'Charles’s', following standard grammatical rules.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "29. It is clear to me that you won't visit Okoro this holiday, will you ......",
+  a: "Yes, I won't",
+  b: "Yes, I will visit",
+  c: "No, I won't",
+  d: "No, I will not visit",
+  correct: "c",
+  explanation: "The correct tag answer to a negative question is 'No, I won't', since the statement already carries a negative form ('won’t').",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "30. Sa'adatu as well as the maids ......",
+  a: "like Plantain chips",
+  b: "are liking Plantain chips",
+  c: "is liking Plantain chips",
+  d: "likes Plantain chips",
+  correct: "d",
+  explanation: "The subject 'Sa'adatu as well as the maids' takes a singular verb because the phrase 'as well as' does not make the subject plural.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "31. Kemi asked who was responsible for the trouble, ......",
+  a: "didn't she",
+  b: "isn't she",
+  c: "wasn't she",
+  d: "doesn't she",
+  correct: "c",
+  explanation: "Since the sentence is in the past tense ('asked'), the correct question tag is 'wasn't she'.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "32. My uncle, together with his wife and children, ...... coming here tomorrow.",
+  a: "are",
+  b: "were",
+  c: "is",
+  d: "have been",
+  correct: "c",
+  explanation: "The main subject is 'My uncle', which is singular. Therefore, the correct verb is 'is coming here tomorrow'.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "33. It is high time we ......",
+  a: "had gone",
+  b: "go",
+  c: "went",
+  d: "gone",
+  correct: "c",
+  explanation: "After the expression 'It is high time', the verb is always in the past tense form, hence 'went' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "34. The man has been here since morning, ......",
+  a: "hasn't he",
+  b: "isn't he",
+  c: "wasn't he",
+  d: "didn't he",
+  correct: "a",
+  explanation: "The auxiliary verb 'has' in the main clause determines the tag, so the correct tag question is 'hasn't he?'.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "35. If I ...... the money, I would have bought the phone.",
+  a: "had",
+  b: "have",
+  c: "has",
+  d: "am having",
+  correct: "a",
+  explanation: "In a conditional sentence referring to an unreal past, we use 'If I had...', making 'had' the correct option.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "36. Hardly had we reached the bus stop ...... it started to rain.",
+  a: "when",
+  b: "than",
+  c: "then",
+  d: "until",
+  correct: "a",
+  explanation: "The correct pairing in English grammar is 'Hardly... when', not 'Hardly... than'.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "37. If she had known earlier, she ...... come.",
+  a: "will",
+  b: "would",
+  c: "will have",
+  d: "would have",
+  correct: "d",
+  explanation: "This is a past conditional sentence, so the correct form is 'would have come'.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "38. No sooner had the meeting started ...... there was a loud knock on the door.",
+  a: "when",
+  b: "than",
+  c: "then",
+  d: "until",
+  correct: "b",
+  explanation: "The correct structure is 'No sooner... than', making 'than' the appropriate option.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "39. You had better ...... your homework before dinner.",
+  a: "do",
+  b: "did",
+  c: "done",
+  d: "doing",
+  correct: "a",
+  explanation: "After 'had better', the base form of the verb is used, so the correct choice is 'do your homework'.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "40. Neither the teacher nor the students ...... ready for the test.",
+  a: "was",
+  b: "were",
+  c: "is",
+  d: "has been",
+  correct: "b",
+  explanation: "When 'neither... nor' connects subjects of different numbers, the verb agrees with the nearer subject, which is plural ('students'), so 'were' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "41. In a sentence, there must always be a concord between a subject and its verb",
+  a: "breach",
+  b: "departure",
+  c: "disagreement",
+  d: "dispute",
+  correct: "c",
+  explanation: "‘Concord’ means agreement. A sentence must have agreement between the subject and verb, so 'disagreement' is the correct opposite meaning.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "42. As soon as the headmaster appeared, the chanting resumed",
+  a: "immediately",
+  b: "much later",
+  c: "soon after",
+  d: "almost as",
+  correct: "a",
+  explanation: "The phrase 'as soon as' means immediately when something happens; hence, 'immediately' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "43. In the course of the debate, the speakers were advised to summarize their points",
+  a: "argue",
+  b: "develop",
+  c: "round off",
+  d: "round up",
+  correct: "c",
+  explanation: "'Round off' means to bring to a conclusion or summarize, which is exactly what the speakers were advised to do.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "44. The elderly often fulminate against the apparent incidence of the young generation",
+  a: "protest bitterly about",
+  b: "complain seriously about",
+  c: "promote vigorously",
+  d: "comment warmly",
+  correct: "a",
+  explanation: "'Fulminate' means to protest or complain strongly, so 'protest bitterly about' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "45. We should discourage further investments in existing factories",
+  a: "productive",
+  b: "prosperous",
+  c: "prospective",
+  d: "precious",
+  correct: "c",
+  explanation: "'Prospective' means likely or expected in the future, which fits the context of planning future investments.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "46. Nigeria is gradually experiencing economic recession",
+  a: "birth",
+  b: "discovery",
+  c: "recovery",
+  d: "destruction",
+  correct: "c",
+  explanation: "In economic terms, the opposite of 'recession' is 'recovery', which refers to improvement in economic conditions.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "47. We could not put up with his terrible disposition",
+  a: "exterminate",
+  b: "tolerate",
+  c: "control",
+  d: "deal with",
+  correct: "b",
+  explanation: "'Put up with' means to tolerate or endure something unpleasant; therefore 'tolerate' is correct.",
+  section: "Section F: Opposites & Nearest Meaning (Questions 47–55)",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "48. She was taken aback by his altitude",
+  a: "delayed",
+  b: "dragged back",
+  c: "surprised",
+  d: "overwhelmed",
+  correct: "c",
+  explanation: "'Taken aback' is an idiom meaning surprised or shocked, so 'surprised' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "49. Many would argue that the achievement is commensurate with the effort",
+  a: "unexpected in the light of",
+  b: "funny compared with",
+  c: "proportional to",
+  d: "the wrong excuse for",
+  correct: "c",
+  explanation: "'Commensurate with' means corresponding in size or degree; therefore, 'proportional to' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "50. They show no finesse in dealing with strangers",
+  a: "boldness",
+  b: "kindness",
+  c: "tact",
+  d: "love",
+  correct: "c",
+  explanation: "'Finesse' means skillful handling of a situation, especially tact. Therefore, the opposite is 'lack of tact', making 'tact' correct for meaning.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "51. As a matter of fact, we have been trying to step up production",
+  a: "maximize",
+  b: "decrease",
+  c: "suspend",
+  d: "increase",
+  correct: "d",
+  explanation: "'Step up' means to increase or improve something. Hence, 'increase' is the correct choice.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "52. Ojo used to play tennis everyday",
+  a: "is familiar with playing",
+  b: "has to play",
+  c: "was in the habit of playing",
+  d: "was made to play",
+  correct: "c",
+  explanation: "'Used to' indicates a habitual action in the past, so 'was in the habit of playing' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "53. In his own story, he confirmed that they had been on his tail for quite sometime",
+  a: "closely following and watching him",
+  b: "searching for him",
+  c: "giving him a tail",
+  d: "tagging him a tale bearer",
+  correct: "a",
+  explanation: "'On his tail' is an idiom meaning to closely follow or monitor someone; hence 'closely following and watching him' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "54. I am surprised to learn that Badmus is an agnostic",
+  a: "someone that believes in God",
+  b: "someone who antagonizes God",
+  c: "someone who is nonchalant about the existence of God",
+  d: "someone who does not believe in the existence of God",
+  correct: "d",
+  explanation: "An agnostic is someone who does not believe in or is uncertain about the existence of God; hence 'does not believe in the existence of God' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "55. Although the manager is busy right now, he will be with you presently",
+  a: "immediately",
+  b: "soon",
+  c: "without delay",
+  d: "right away",
+  correct: "b",
+  explanation: "'Presently' in this context means 'soon' rather than 'immediately'; hence, 'soon' is correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "56. jurisprudence",
+  a: "JUrisprudence",
+  b: "juRISprudence",
+  c: "jurisPRUdence",
+  d: "jurisprUDENCE",
+  correct: "c",
+  explanation: "The stress in 'jurisprudence' falls on the third syllable 'PRU', making 'jurisPRUdence' correct.",
+  section: "Section G: Stress Patterns (Questions 56–58)",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "57. suburbanite",
+  a: "SUBurbanite",
+  b: "subURbanite",
+  c: "suburBAnite",
+  d: "suburbanITE",
+  correct: "d",
+  explanation: "The stress in 'suburbanite' falls on the last syllable 'ITE', making 'suburbanITE' correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "58. departmentalize",
+  a: "departMENtalize",
+  b: "dePARTmentalize",
+  c: "Departmentalize",
+  d: "departmentALIZE",
+  correct: "b",
+  explanation: "The stress in 'departmentalize' falls on the second syllable 'PART', making 'dePARTmentalize' correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "59. Refuse (noun) - select option with same stress pattern",
+  a: "reform",
+  b: "intact",
+  c: "obscure",
+  d: "phantom",
+  correct: "d",
+  explanation: "The noun 'refuse' has stress on the first syllable. 'Phantom' also has stress on the first syllable, making it correct.",
+  section: "Section H: Stress & Sound Patterns (Questions 59–60)",
+  passage: "",
+  sp: "",
+  p: ""
+},
+{
+  question: "60. downtrodden - select option with same stress pattern",
+  a: "downgrading",
+  b: "prescribing",
+  c: "functional",
+  d: "internal",
+  correct: "d",
+  explanation: "The word 'downtrodden' has stress on the second syllable. 'Internal' also has stress on the second syllable, making it correct.",
+  section: "",
+  passage: "",
+  sp: "",
+  p: ""
+}
+
+];
+
+
+   
+   
+    
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

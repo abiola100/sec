@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2015  JAMB: CHEMISTRY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2015 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+    const quizData = [
+  { 
+    question: "1. The process of coating iron with zinc to prevent rusting is known as:", 
+    a: "Alloying", 
+    b: "Galvanization", 
+    c: "Electroplating", 
+    d: "Anodization", 
+    correct: "b", 
+    explanation: "Galvanization is the process of coating iron or steel with a thin layer of zinc to prevent rusting. The zinc layer acts as a protective barrier against moisture and oxygen, which are necessary for rust formation. Even if the zinc coating is scratched, zinc continues to protect the iron because it is more reactive and undergoes oxidation in place of the iron, thus providing sacrificial protection." 
+  },
+
+  { 
+    question: "2. The separation of petrol from crude oil is achieved by:", 
+    a: "Fractional distillation", 
+    b: "Crystallization", 
+    c: "Chromatography", 
+    d: "Filtration", 
+    correct: "a", 
+    explanation: "Fractional distillation is used to separate the different components of crude oil based on their boiling points. Crude oil is heated in a distillation column, and as it vaporizes, various hydrocarbons condense at different heights in the column where the temperature corresponds to their boiling points. Petrol, kerosene, diesel, and other fractions are collected separately in this way." 
+  },
+
+  { 
+    question: "3. Which of the following gases is collected over water?", 
+    a: "Hydrogen chloride", 
+    b: "Ammonia", 
+    c: "Carbon dioxide", 
+    d: "Chlorine", 
+    correct: "c", 
+    explanation: "Carbon dioxide is only slightly soluble in water, which allows it to be collected over water during experiments. Gases that are highly soluble in water, like ammonia or hydrogen chloride, cannot be collected this way because they would dissolve. Therefore, carbon dioxide is ideal for collection over water in the laboratory." 
+  },
+
+  { 
+    question: "4. The oxidation number of sulphur in H₂SO₄ is:", 
+    a: "+2", 
+    b: "+4", 
+    c: "+6", 
+    d: "-2", 
+    correct: "c", 
+    explanation: "To find the oxidation number of sulphur in H₂SO₄, let the oxidation number of sulphur be x. Hydrogen has an oxidation number of +1 and oxygen has -2. Therefore, 2(+1) + x + 4(-2) = 0. This simplifies to 2 + x - 8 = 0, giving x = +6. Hence, the oxidation number of sulphur in sulphuric acid is +6." 
+  },
+
+  { 
+    question: "5. Which of the following elements is a transition element?", 
+    a: "Calcium", 
+    b: "Zinc", 
+    c: "Iron", 
+    d: "Sodium", 
+    correct: "c", 
+    explanation: "Iron is a transition element because it is found in the d-block of the periodic table and has an incomplete d-subshell in its atoms or ions. Transition metals like iron show variable oxidation states, form colored compounds, and often act as catalysts. Calcium and sodium are s-block elements, while zinc has a completely filled d-orbital and does not show variable oxidation states." 
+  },
+
+  { 
+    question: "6. A mixture of calcium carbide and water produces:", 
+    a: "Methane", 
+    b: "Ethene", 
+    c: "Ethyne", 
+    d: "Ethanol", 
+    correct: "c", 
+    explanation: "When calcium carbide reacts with water, it produces ethyne gas (also called acetylene) and calcium hydroxide. The reaction is represented as: CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂. Ethyne is a hydrocarbon that burns with a luminous and sooty flame and is used in oxy-acetylene torches for welding." 
+  },
+
+  { 
+    question: "7. The electron configuration of potassium is:", 
+    a: "1s²2s²2p⁶3s²3p⁶4s¹", 
+    b: "1s²2s²2p⁶3s²3p⁶", 
+    c: "1s²2s²2p⁶3s²3p⁵4s¹", 
+    d: "1s²2s²2p⁶3s²3p⁴4s²", 
+    correct: "a", 
+    explanation: "Potassium has an atomic number of 19, which means it has 19 electrons. These electrons are arranged in increasing energy levels as 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹. The single electron in the outermost 4s orbital makes potassium highly reactive and a typical member of Group I (alkali metals)." 
+  },
+
+  { 
+    question: "8. A catalyst increases the rate of reaction by:", 
+    a: "Increasing the temperature", 
+    b: "Increasing the activation energy", 
+    c: "Providing an alternative pathway with lower activation energy", 
+    d: "Increasing reactant concentration", 
+    correct: "c", 
+    explanation: "A catalyst speeds up a chemical reaction by offering an alternative pathway that requires less activation energy for the reaction to occur. It does not change the overall energy of reactants or products and is not consumed in the reaction. Lower activation energy means that more reactant molecules can successfully collide and react, thereby increasing the reaction rate." 
+  },
+
+  { 
+    question: "9. The pH of 0.01 M HCl solution is approximately:", 
+    a: "1", 
+    b: "2", 
+    c: "3", 
+    d: "4", 
+    correct: "b", 
+    explanation: "The pH of a solution is calculated as the negative logarithm of the hydrogen ion concentration, pH = -log[H⁺]. For 0.01 M HCl, which ionizes completely in water, [H⁺] = 0.01 = 10⁻². Therefore, pH = -log(10⁻²) = 2. This shows the solution is strongly acidic." 
+  },
+
+  { 
+    question: "10. The salt that is least soluble in water is:", 
+    a: "NaCl", 
+    b: "KNO₃", 
+    c: "CaCO₃", 
+    d: "Na₂SO₄", 
+    correct: "c", 
+    explanation: "Calcium carbonate (CaCO₃) is an ionic compound that is almost insoluble in water because its lattice energy is very high compared to the hydration energy released when it dissolves. As a result, water molecules cannot easily separate its ions, making it the least soluble among the listed salts." 
+  },
+
+  { 
+    question: "11. The chemical compound used as an antacid is:", 
+    a: "Sodium chloride", 
+    b: "Magnesium trisilicate", 
+    c: "Ammonium chloride", 
+    d: "Calcium chloride", 
+    correct: "b", 
+    explanation: "Magnesium trisilicate is used as an antacid because it neutralizes excess hydrochloric acid in the stomach. This helps to relieve heartburn, indigestion, and acid reflux. The compound reacts slowly with stomach acid, forming magnesium chloride and silicon dioxide, which reduces irritation of the stomach lining." 
+  },
+
+  { 
+    question: "12. The oxidation state of chlorine in NaClO₃ is:", 
+    a: "+1", 
+    b: "+3", 
+    c: "+5", 
+    d: "+7", 
+    correct: "c", 
+    explanation: "To determine the oxidation state of chlorine in sodium chlorate (NaClO₃), assign oxidation numbers: Na = +1, O = -2, and let Cl = x. Thus, +1 + x + 3(-2) = 0 → +1 + x - 6 = 0 → x = +5. Therefore, the oxidation state of chlorine is +5." 
+  },
+
+  { 
+    question: "13. Which of the following is a strong electrolyte?", 
+    a: "Acetic acid", 
+    b: "Ammonia solution", 
+    c: "Sodium chloride solution", 
+    d: "Sugar solution", 
+    correct: "c", 
+    explanation: "Sodium chloride (NaCl) is a strong electrolyte because it completely dissociates into Na⁺ and Cl⁻ ions when dissolved in water. Strong electrolytes conduct electricity well because they provide a high concentration of mobile ions in the solution." 
+  },
+
+  { 
+    question: "14. The main impurity in cast iron is:", 
+    a: "Carbon", 
+    b: "Phosphorus", 
+    c: "Silicon", 
+    d: "Sulphur", 
+    correct: "a", 
+    explanation: "Cast iron is an alloy of iron that contains 2 to 4 percent carbon, along with small amounts of silicon, sulfur, and phosphorus. The high carbon content makes cast iron hard but also brittle. The presence of carbon as the major impurity affects its mechanical properties." 
+  },
+
+  { 
+    question: "15. The property of metals that makes them suitable for use in electrical wiring is:", 
+    a: "Malleability", 
+    b: "Ductility", 
+    c: "Electrical conductivity", 
+    d: "Thermal conductivity", 
+    correct: "c", 
+    explanation: "Metals are good conductors of electricity because they have free electrons that can move easily through the metal lattice when a potential difference is applied. This allows electric current to flow efficiently, making metals such as copper and aluminum suitable for electrical wiring." 
+  },
+
+  { 
+    question: "16. A gas which turns moist red litmus paper blue is:", 
+    a: "Hydrogen chloride", 
+    b: "Ammonia", 
+    c: "Sulphur dioxide", 
+    d: "Nitrogen monoxide", 
+    correct: "b", 
+    explanation: "Ammonia gas is a basic gas that dissolves in the moisture present on the litmus paper to form ammonium hydroxide, a weak base. This base turns moist red litmus paper blue, indicating its alkaline nature." 
+  },
+
+  { 
+    question: "17. Which of the following oxides is amphoteric?", 
+    a: "Na₂O", 
+    b: "Al₂O₃", 
+    c: "CO₂", 
+    d: "SO₃", 
+    correct: "b", 
+    explanation: "Aluminum oxide (Al₂O₃) is amphoteric, meaning it can react with both acids and bases to form salts and water. When it reacts with hydrochloric acid, it forms aluminum chloride and water, and when it reacts with sodium hydroxide, it forms sodium aluminate and water." 
+  },
+
+  { 
+    question: "18. The number of atoms in one mole of oxygen gas is:", 
+    a: "6.02 × 10²³", 
+    b: "1.20 × 10²⁴", 
+    c: "3.01 × 10²³", 
+    d: "1.00 × 10²³", 
+    correct: "b", 
+    explanation: "One mole of any substance contains 6.02 × 10²³ particles (Avogadro’s number). Since oxygen gas (O₂) has two atoms per molecule, one mole of O₂ molecules contains 2 × 6.02 × 10²³ = 1.204 × 10²⁴ oxygen atoms." 
+  },
+
+  { 
+    question: "19. The main constituent of natural gas is:", 
+    a: "Methane", 
+    b: "Ethane", 
+    c: "Propane", 
+    d: "Butane", 
+    correct: "a", 
+    explanation: "Natural gas is a mixture of hydrocarbons, and methane (CH₄) is its main component, making up about 85–90% of its composition. The remaining portion includes small amounts of ethane, propane, and butane. Methane is a clean fuel that burns efficiently to produce carbon dioxide and water." 
+  },
+
+  { 
+    question: "20. The metallic property increases down a group in the periodic table because:", 
+    a: "Atomic radius decreases", 
+    b: "Ionization energy decreases", 
+    c: "Nuclear charge increases", 
+    d: "Number of neutrons increases", 
+    correct: "b", 
+    explanation: "As you move down a group in the periodic table, the atoms increase in size because new electron shells are added. The outermost electrons are farther from the nucleus and are more easily lost, resulting in a decrease in ionization energy. Therefore, elements lower in the group show stronger metallic properties, as metals tend to lose electrons easily." 
+  },
+  { 
+    question: "21. The constituent of baking powder responsible for its effervescence is:", 
+    a: "Sodium carbonate", 
+    b: "Tartaric acid", 
+    c: "Sodium hydrogen carbonate", 
+    d: "Calcium carbonate", 
+    correct: "c", 
+    explanation: "Baking powder contains sodium hydrogen carbonate (NaHCO₃), also called baking soda. When it is heated or mixed with an acid like tartaric acid, it decomposes to release carbon dioxide gas. This gas gets trapped in dough or batter, causing it to rise and become soft and porous. The reaction is: NaHCO₃ + H⁺ → Na⁺ + CO₂ + H₂O." 
+  },
+
+  { 
+    question: "22. Which of the following compounds is used as a drying agent?", 
+    a: "Calcium chloride", 
+    b: "Ammonium chloride", 
+    c: "Sodium nitrate", 
+    d: "Copper sulphate", 
+    correct: "a", 
+    explanation: "Calcium chloride (CaCl₂) is a deliquescent compound that readily absorbs moisture from the atmosphere. It is used in laboratories as a drying agent to remove water vapor from gases or liquids because it does not react chemically with most substances while absorbing moisture." 
+  },
+
+  { 
+    question: "23. The bleaching action of chlorine is due to:", 
+    a: "Oxidation", 
+    b: "Reduction", 
+    c: "Hydrolysis", 
+    d: "Dehydration", 
+    correct: "a", 
+    explanation: "Chlorine bleaches by oxidation. When chlorine dissolves in water, it forms hypochlorous acid (HClO), which releases oxygen: Cl₂ + H₂O → HCl + HClO. The nascent oxygen produced oxidizes colored substances into colorless compounds. This is why chlorine is used to bleach paper, cloth, and textiles." 
+  },
+
+  { 
+    question: "24. The laboratory preparation of oxygen involves the decomposition of:", 
+    a: "Ammonium dichromate", 
+    b: "Lead(II) nitrate", 
+    c: "Potassium trioxochlorate(V)", 
+    d: "Hydrogen peroxide", 
+    correct: "d", 
+    explanation: "In the laboratory, oxygen is often prepared by decomposing hydrogen peroxide (H₂O₂) using manganese(IV) oxide (MnO₂) as a catalyst. The reaction is: 2H₂O₂ → 2H₂O + O₂. This reaction produces oxygen gas efficiently at a moderate rate and temperature, which makes it ideal for small-scale laboratory use." 
+  },
+
+  { 
+    question: "25. Which of the following metals will displace hydrogen from dilute acids?", 
+    a: "Copper", 
+    b: "Silver", 
+    c: "Zinc", 
+    d: "Mercury", 
+    correct: "c", 
+    explanation: "Zinc is more reactive than hydrogen in the reactivity series. When zinc reacts with dilute acids like hydrochloric acid or sulphuric acid, it displaces hydrogen gas: Zn + 2HCl → ZnCl₂ + H₂. Metals below hydrogen in the reactivity series (like copper, silver, and mercury) cannot displace hydrogen from acids." 
+  },
+
+  { 
+    question: "26. The gas produced when dilute hydrochloric acid reacts with zinc is:", 
+    a: "Oxygen", 
+    b: "Hydrogen", 
+    c: "Carbon dioxide", 
+    d: "Nitrogen", 
+    correct: "b", 
+    explanation: "When zinc reacts with dilute hydrochloric acid, it produces hydrogen gas according to the reaction: Zn + 2HCl → ZnCl₂ + H₂. The reaction is an example of a single displacement reaction in which zinc replaces hydrogen from the acid." 
+  },
+
+  { 
+    question: "27. The main product of the fermentation of sugar is:", 
+    a: "Methanol", 
+    b: "Ethanol", 
+    c: "Propane", 
+    d: "Acetone", 
+    correct: "b", 
+    explanation: "During fermentation, yeast enzymes convert sugar (glucose or sucrose) into ethanol and carbon dioxide under anaerobic conditions. The reaction is: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. This process is used in the production of alcoholic beverages and biofuels." 
+  },
+
+  { 
+    question: "28. Which of the following substances is not an element?", 
+    a: "Sulphur", 
+    b: "Phosphorus", 
+    c: "Air", 
+    d: "Carbon", 
+    correct: "c", 
+    explanation: "Air is not an element because it is a mixture of gases, mainly nitrogen and oxygen, along with small amounts of carbon dioxide, argon, and water vapor. An element is a pure substance made of only one type of atom, while air contains many different gases." 
+  },
+
+  { 
+    question: "29. Which of the following is not a chemical change?", 
+    a: "Rusting of iron", 
+    b: "Burning of wood", 
+    c: "Melting of ice", 
+    d: "Souring of milk", 
+    correct: "c", 
+    explanation: "Melting of ice is a physical change because it only involves a change of state from solid to liquid without any alteration in chemical composition. The process is reversible and no new substance is formed. The other examples involve formation of new substances and are chemical changes." 
+  },
+
+  { 
+    question: "30. The chemical formula of washing soda is:", 
+    a: "Na₂CO₃·10H₂O", 
+    b: "NaHCO₃", 
+    c: "CaCO₃", 
+    d: "K₂CO₃", 
+    correct: "a", 
+    explanation: "Washing soda is sodium carbonate decahydrate, with the formula Na₂CO₃·10H₂O. It is a crystalline compound used in laundry for removing stains, softening hard water, and as a cleansing agent. The water of crystallization gives it a solid crystalline appearance." 
+  },
+
+  { 
+    question: "31. Which of the following statements about acids is true?", 
+    a: "They turn blue litmus paper red", 
+    b: "They turn red litmus paper blue", 
+    c: "They feel slippery to touch", 
+    d: "They have a pH greater than 7", 
+    correct: "a", 
+    explanation: "Acids are substances that produce hydrogen ions (H⁺) when dissolved in water. They have a pH less than 7 and turn blue litmus paper red. Bases, on the other hand, turn red litmus paper blue and feel slippery to the touch." 
+  },
+
+  { 
+    question: "32. The process by which a liquid changes into a gas at all temperatures is called:", 
+    a: "Boiling", 
+    b: "Condensation", 
+    c: "Evaporation", 
+    d: "Sublimation", 
+    correct: "c", 
+    explanation: "Evaporation is the gradual process by which molecules at the surface of a liquid gain enough energy to escape into the gaseous state at any temperature below the boiling point. It is different from boiling, which occurs at a fixed temperature throughout the liquid." 
+  },
+
+  { 
+    question: "33. The type of bond that involves the sharing of electron pairs is:", 
+    a: "Ionic bond", 
+    b: "Covalent bond", 
+    c: "Metallic bond", 
+    d: "Hydrogen bond", 
+    correct: "b", 
+    explanation: "A covalent bond is formed when two atoms share one or more pairs of electrons to achieve stable electron configurations. This type of bonding usually occurs between non-metal atoms. For example, in a molecule of water (H₂O), each hydrogen atom shares one electron with oxygen." 
+  },
+
+  { 
+    question: "34. Which of the following is used to detect the presence of water in a substance?", 
+    a: "Blue cobalt chloride paper", 
+    b: "Red litmus paper", 
+    c: "pH paper", 
+    d: "Filter paper", 
+    correct: "a", 
+    explanation: "Anhydrous cobalt chloride paper is blue in color, but when it comes into contact with water, it turns pink. This color change is used to test for the presence of water or moisture in a sample." 
+  },
+
+  { 
+    question: "35. The gas responsible for global warming is:", 
+    a: "Oxygen", 
+    b: "Carbon dioxide", 
+    c: "Nitrogen", 
+    d: "Hydrogen", 
+    correct: "b", 
+    explanation: "Carbon dioxide is a greenhouse gas that traps heat in the Earth's atmosphere. Increased levels of CO₂ from the burning of fossil fuels, deforestation, and industrial processes lead to global warming and climate change by preventing heat from escaping into space." 
+  },
+
+  { 
+    question: "36. Which of the following is an endothermic process?", 
+    a: "Combustion of fuel", 
+    b: "Photosynthesis", 
+    c: "Freezing of water", 
+    d: "Condensation of steam", 
+    correct: "b", 
+    explanation: "Photosynthesis is an endothermic process because it requires energy from sunlight to convert carbon dioxide and water into glucose and oxygen. The energy is absorbed and stored in the chemical bonds of the glucose molecule." 
+  },
+
+  { 
+    question: "37. The gas obtained when calcium carbonate is heated strongly is:", 
+    a: "Carbon monoxide", 
+    b: "Carbon dioxide", 
+    c: "Oxygen", 
+    d: "Nitrogen", 
+    correct: "b", 
+    explanation: "When calcium carbonate (CaCO₃) is heated, it decomposes to form calcium oxide (CaO) and carbon dioxide gas (CO₂). The reaction is: CaCO₃ → CaO + CO₂. This is an example of a thermal decomposition reaction." 
+  },
+
+  { 
+    question: "38. Which of the following is a noble gas?", 
+    a: "Nitrogen", 
+    b: "Oxygen", 
+    c: "Argon", 
+    d: "Hydrogen", 
+    correct: "c", 
+    explanation: "Argon is one of the noble gases in Group 18 of the periodic table. These gases have complete outer electron shells, making them chemically inert and nonreactive. Other noble gases include helium, neon, krypton, xenon, and radon." 
+  },
+
+  { 
+    question: "39. The pH of pure water at 25°C is:", 
+    a: "1", 
+    b: "7", 
+    c: "14", 
+    d: "0", 
+    correct: "b", 
+    explanation: "Pure water is neutral because it contains equal concentrations of hydrogen ions (H⁺) and hydroxide ions (OH⁻), each equal to 1 × 10⁻⁷ mol/dm³. Therefore, pH = -log[H⁺] = -log(10⁻⁷) = 7. A pH of 7 represents neutrality." 
+  },
+
+  { 
+    question: "40. Which of the following processes is used to obtain pure water from seawater?", 
+    a: "Decantation", 
+    b: "Distillation", 
+    c: "Filtration", 
+    d: "Sedimentation", 
+    correct: "b", 
+    explanation: "Distillation is the process used to obtain pure water from seawater. The seawater is boiled to produce water vapor, which is then condensed back into liquid form, leaving behind salts and other impurities. This process separates substances based on their boiling points." 
+  }
+
+
+];
+
+ 
+  
+    
+    
+  
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

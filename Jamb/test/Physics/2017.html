@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2017 JAMB: PHYSICS</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2017 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   const quizData = [
+    { 
+        question: "1. A simple pendulum of length 0.5m has a period of oscillation approximately equal to? (g = 10ms⁻²)", 
+        a: "0.4s", 
+        b: "1.4s", 
+        c: "2.2s", 
+        d: "4.0s", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The period T of a simple pendulum is given by T = 2π√(l/g). Substituting l = 0.5m and g = 10 m/s², T = 2 × 3.14 × √(0.5/10) ≈ 1.4 seconds. This shows how long it takes for one complete swing."
+    },
+    { 
+        question: "2. Which of the following is a vector quantity?", 
+        a: "Distance", 
+        b: "Speed", 
+        c: "Work", 
+        d: "Momentum", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Momentum is a vector quantity because it has both magnitude and direction. Scalars like distance, speed, and work only have magnitude without any direction."
+    },
+    { 
+        question: "3. The S.I. unit for specific heat capacity is?", 
+        a: "Jkg⁻¹K⁻¹", 
+        b: "Jkg⁻¹", 
+        c: "JkgK", 
+        d: "JK⁻¹", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Specific heat capacity is the amount of heat required to raise 1 kilogram of a substance by 1 Kelvin. Therefore, its unit is joules per kilogram per kelvin (J/kg·K)."
+    },
+    { 
+        question: "4. A ray of light passes from air to water. Which of the following quantities remains unchanged?", 
+        a: "Wavelength", 
+        b: "Frequency", 
+        c: "Speed", 
+        d: "Direction", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "When light passes from one medium to another, its speed and wavelength change, but its frequency remains the same. Frequency depends on the source, not the medium."
+    },
+    { 
+        question: "5. The principle of conservation of energy states that?", 
+        a: "Energy can be created but not destroyed", 
+        b: "Energy can neither be created nor destroyed", 
+        c: "Energy is always increasing in the universe", 
+        d: "Energy is always decreasing in the universe", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Energy cannot be created or destroyed; it can only change from one form to another. For example, potential energy can convert to kinetic energy but the total energy remains constant."
+    },
+    { 
+        question: "6. A force of 10N stretches a spring by 0.2m. The spring constant is?", 
+        a: "0.02 N/m", 
+        b: "2.0 N/m", 
+        c: "20 N/m", 
+        d: "50 N/m", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Hooke's law states F = kx, where k is the spring constant. Rearranging, k = F/x = 10 / 0.2 = 50 N/m. This tells us how stiff the spring is."
+    },
+    { 
+        question: "7. Which of the following electromagnetic waves has the shortest wavelength?", 
+        a: "Radio waves", 
+        b: "Infrared", 
+        c: "Visible light", 
+        d: "Gamma rays", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Gamma rays have the shortest wavelength and the highest energy in the electromagnetic spectrum. Radio waves have the longest wavelength, followed by infrared and visible light."
+    },
+    { 
+        question: "8. The phenomenon whereby a liquid rises in a narrow tube is called?", 
+        a: "Surface tension", 
+        b: "Osmosis", 
+        c: "Capillarity", 
+        d: "Viscosity", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Capillarity occurs when adhesive forces between the liquid and the walls of a narrow tube pull the liquid upwards, while cohesive forces within the liquid also support this rise."
+    },
+    { 
+        question: "9. The instrument used to measure relative humidity is called?", 
+        a: "Hydrometer", 
+        b: "Hygrometer", 
+        c: "Barometer", 
+        d: "Thermometer", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A hygrometer is designed to measure the moisture content or relative humidity in the air. Hydrometer measures liquid density, barometer measures atmospheric pressure, thermometer measures temperature."
+    },
+    { 
+        question: "10. A transformer has 1000 turns in the primary coil and 200 turns in the secondary coil. If the input voltage is 240V, the output voltage is?", 
+        a: "48V", 
+        b: "120V", 
+        c: "1200V", 
+        d: "480V", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Using the transformer formula Vₛ/Vₚ = Nₛ/Nₚ, we get Vₛ = (Nₛ/Nₚ) × Vₚ = (200/1000) × 240 = 48V. This shows how the voltage reduces in a step-down transformer."
+    },
+    { 
+        question: "11. The S.I. unit of power is?", 
+        a: "Joule", 
+        b: "Watt", 
+        c: "Newton", 
+        d: "Pascal", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Power measures how quickly work is done. One watt is equal to one joule of work done per second, making watt the SI unit of power."
+    },
+    { 
+        question: "12. A body of mass 2kg is moving with a velocity of 10m/s. What is its kinetic energy?", 
+        a: "20J", 
+        b: "100J", 
+        c: "200J", 
+        d: "400J", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Kinetic energy K.E. = ½mv² = 0.5 × 2 × 10² = 100J. This shows the energy the body has due to its motion."
+    },
+    { 
+        question: "13. Which of the following materials is a good conductor of electricity?", 
+        a: "Glass", 
+        b: "Rubber", 
+        c: "Copper", 
+        d: "Plastic", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Copper is a metal with free electrons, making it an excellent conductor. Glass, rubber, and plastic do not allow free flow of electrons and are insulators."
+    },
+    { 
+        question: "14. The phenomenon where light waves change direction when passing through a small opening is called?", 
+        a: "Reflection", 
+        b: "Refraction", 
+        c: "Diffraction", 
+        d: "Interference", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Diffraction occurs when waves bend around obstacles or pass through small openings. Light spreads out as it passes through a narrow slit, which is why diffraction happens."
+    },
+    { 
+        question: "15. A car accelerates uniformly from rest to a velocity of 20m/s in 5 seconds. What is its acceleration?", 
+        a: "1 m/s²", 
+        b: "2 m/s²", 
+        c: "4 m/s²", 
+        d: "5 m/s²", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Acceleration a = (v - u)/t = (20 - 0)/5 = 4 m/s². This is the rate at which the car's velocity increases every second."
+    },
+    { 
+        question: "16. Which of the following is NOT a fundamental SI unit?", 
+        a: "Kilogram", 
+        b: "Second", 
+        c: "Newton", 
+        d: "Meter", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Newton is a derived unit for force (kg·m/s²). Fundamental units include kilogram (mass), meter (length), second (time), ampere, kelvin, mole, and candela."
+    },
+    { 
+        question: "17. The pressure at a point in a fluid depends on the following EXCEPT?", 
+        a: "Depth of the point", 
+        b: "Density of the fluid", 
+        c: "Acceleration due to gravity", 
+        d: "Surface area of the container", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Pressure at a point in a fluid is given by P = hρg. It depends on depth, density, and gravity. The container's surface area does not affect the pressure at that point."
+    },
+    { 
+        question: "18. The temperature at which the volume of a gas theoretically becomes zero is?", 
+        a: "0°C", 
+        b: "-100°C", 
+        c: "-273°C", 
+        d: "-373°C", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Absolute zero is -273°C or 0 Kelvin. According to Charles' law, gas volume is proportional to temperature. At absolute zero, volume theoretically becomes zero."
+    },
+    { 
+        question: "19. A wave with a frequency of 50 Hz has a period of?", 
+        a: "0.02s", 
+        b: "0.05s", 
+        c: "0.2s", 
+        d: "2.0s", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Period T = 1/f = 1/50 = 0.02 seconds. This is the time for one complete wave cycle."
+    },
+    { 
+        question: "20. Which of the following devices converts mechanical energy to electrical energy?", 
+        a: "Electric motor", 
+        b: "Generator", 
+        c: "Transformer", 
+        d: "Rectifier", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A generator converts mechanical energy into electrical energy using electromagnetic induction. Motors convert electrical to mechanical energy."
+    },
+    { 
+        question: "21. The principle of floatation states that a floating body displaces its own?", 
+        a: "Volume of the fluid in which it floats", 
+        b: "Mass of the fluid in which it floats", 
+        c: "Weight of the fluid in which it floats", 
+        d: "Density of the fluid in which it floats", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "According to Archimedes' principle, a floating object pushes away a weight of fluid equal to its own weight, which allows it to float."
+    },
+    { 
+        question: "22. Which of the following factors does NOT affect the resistance of a wire?", 
+        a: "Length", 
+        b: "Cross-sectional area", 
+        c: "Temperature", 
+        d: "Voltage applied", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Resistance depends on wire length, thickness, material, and temperature. The applied voltage affects current but not the inherent resistance."
+    },
+    { 
+        question: "23. A man stands 2m in front of a plane mirror. What is the distance between the man and his image?", 
+        a: "1m", 
+        b: "2m", 
+        c: "3m", 
+        d: "4m", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "In a plane mirror, the image is the same distance behind the mirror as the object is in front. Distance = 2m + 2m = 4m."
+    },
+    { 
+        question: "24. The boiling point of water is higher than expected because of?", 
+        a: "Surface tension", 
+        b: "Hydrogen bonding", 
+        c: "Viscosity", 
+        d: "Capillarity", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Water molecules form hydrogen bonds, which require extra energy to break. This raises the boiling point above what is expected for molecules of similar size."
+    },
+    { 
+        question: "25. Which of the following electromagnetic waves is used in satellite communication?", 
+        a: "Radio waves", 
+        b: "Microwaves", 
+        c: "Infrared", 
+        d: "Ultraviolet", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Microwaves can pass through the atmosphere and carry information over long distances, making them ideal for satellite communication."
+    },
+    { 
+        question: "26. The S.I. unit of capacitance is?", 
+        a: "Ohm", 
+        b: "Farad", 
+        c: "Henry", 
+        d: "Coulomb", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Capacitance is measured in farads, which represents the ability of a component to store electric charge per unit voltage applied."
+    },
+    { 
+        question: "27. A body of mass 5kg experiences a force of 10N. What is its acceleration?", 
+        a: "0.5 m/s²", 
+        b: "2.0 m/s²", 
+        c: "5.0 m/s²", 
+        d: "50.0 m/s²", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Using Newton's second law: F = ma, so a = F/m = 10/5 = 2 m/s². This is the rate at which velocity changes."
+    },
+    { 
+        question: "28. The phenomenon where a sound wave appears to change frequency when the source moves relative to an observer is called?", 
+        a: "Resonance", 
+        b: "Doppler effect", 
+        c: "Interference", 
+        d: "Reflection", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The Doppler effect occurs when a moving source or observer causes the observed frequency of a sound to increase (approaching) or decrease (receding)."
+    },
+    { 
+        question: "29. Which of the following is a semiconductor material?", 
+        a: "Copper", 
+        b: "Silicon", 
+        c: "Aluminum", 
+        d: "Silver", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Silicon is a semiconductor with conductivity between a conductor and an insulator. It is widely used in electronics."
+    },
+    { 
+        question: "30. The amount of heat required to raise the temperature of a unit mass of a substance by 1K is called?", 
+        a: "Latent heat", 
+        b: "Specific heat capacity", 
+        c: "Thermal capacity", 
+        d: "Heat capacity", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Specific heat capacity measures how much heat is needed to raise 1 kg of a substance by 1 Kelvin, reflecting how the substance stores heat."
+    },
+    { 
+        question: "31. The instrument used to measure atmospheric pressure is called?", 
+        a: "Hydrometer", 
+        b: "Hygrometer", 
+        c: "Barometer", 
+        d: "Manometer", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A barometer measures atmospheric pressure. Hydrometers measure liquid density, hygrometers measure humidity, and manometers measure pressure differences."
+    },
+    { 
+        question: "32. Which of the following types of mirror can form a real image?", 
+        a: "Plane mirror", 
+        b: "Convex mirror", 
+        c: "Concave mirror", 
+        d: "Both convex and concave mirrors", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Concave mirrors can converge light to form real images when the object is beyond the focal point. Convex and plane mirrors only form virtual images."
+    },
+    { 
+        question: "33. The force between two charged particles is inversely proportional to the square of the distance between them. This describes?", 
+        a: "Ohm's law", 
+        b: "Coulomb's law", 
+        c: "Faraday's law", 
+        d: "Newton's law", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Coulomb's law states that the electrostatic force between two point charges is proportional to the product of their charges and inversely proportional to the square of the distance between them."
+    },
+    { 
+        question: "34. A wave with a wavelength of 2m has a speed of 340m/s. What is its frequency?", 
+        a: "170 Hz", 
+        b: "340 Hz", 
+        c: "680 Hz", 
+        d: "1700 Hz", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Frequency f = speed / wavelength = 340 / 2 = 170 Hz. This tells us how many cycles occur per second."
+    },
+    { 
+        question: "35. Which of the following is NOT a type of radioactive emission?", 
+        a: "Alpha particles", 
+        b: "Beta particles", 
+        c: "Gamma rays", 
+        d: "X-rays", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "X-rays are produced artificially, not by radioactive decay. Alpha, beta, and gamma rays are emitted naturally during radioactive decay."
+    },
+    { 
+        question: "36. The process by which a liquid changes to vapor at all temperatures is called?", 
+        a: "Boiling", 
+        b: "Evaporation", 
+        c: "Condensation", 
+        d: "Sublimation", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Evaporation occurs at the surface of a liquid at any temperature. Boiling occurs throughout the liquid at a specific temperature."
+    },
+    { 
+        question: "37. In a nuclear reactor, the function of the control rods is to?", 
+        a: "Absorb neutrons", 
+        b: "Produce neutrons", 
+        c: "Cool the reactor", 
+        d: "Generate electricity", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Control rods absorb excess neutrons to regulate the chain reaction in a nuclear reactor, preventing it from accelerating uncontrollably."
+    },
+    { 
+        question: "38. The S.I. unit of magnetic flux is?", 
+        a: "Tesla", 
+        b: "Weber", 
+        c: "Henry", 
+        d: "Gauss", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The weber (Wb) is the SI unit of magnetic flux. Tesla measures magnetic flux density, which is flux per unit area."
+    },
+    { 
+        question: "39. Which of the following circuits has the highest total resistance when three 3Ω resistors are connected?", 
+        a: "Series connection", 
+        b: "Parallel connection", 
+        c: "Mixed connection", 
+        d: "All have same resistance", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "In series, resistances add: 3 + 3 + 3 = 9Ω. In parallel, total resistance is lower (1Ω). Therefore, series connection gives the highest resistance."
+    },
+    { 
+        question: "40. A body moving with uniform acceleration has?", 
+        a: "Constant velocity", 
+        b: "Constant speed", 
+        c: "Changing velocity at constant rate", 
+        d: "Changing speed at variable rate", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Uniform acceleration means velocity changes by equal amounts in equal intervals of time. Therefore, the velocity changes at a constant rate."
+    }
+];
+
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

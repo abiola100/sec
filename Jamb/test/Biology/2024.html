@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Biology.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2024  JAMB: BIOLOGY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2024 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+    const quizData = [
+  { question: "1. Which organ removes the largest quantity of water from the blood?", a: "Lung", b: "Skin", c: "Kidney", d: "Intestine", correct: "c", explanation: "The kidney filters blood to remove excess water, urea, and other wastes, forming urine." },
+
+  { question: "2. The organisms that adopt swarming as an adaptation to overcome overcrowding are:", a: "Agama lizard", b: "Tilapia", c: "Rats", d: "Termites", correct: "d", explanation: "Termites swarm to form new colonies, reducing overcrowding in the original colony." },
+
+  { question: "3. Bryophyte is an intermediate group between higher algae and:", a: "Thallophyte", b: "Pteridophyte", c: "Spermatophyte", d: "Tracheophyte", correct: "b", explanation: "Bryophytes share characteristics with algae and pteridophytes, acting as a transitional group." },
+
+  { question: "4. One main feature of trees in the savanna habitat is the possession of:", a: "Large, leathery leaves", b: "Straight slender stems with branches near the top", c: "Thin, smooth bark", d: "Thick, corky bark", correct: "d", explanation: "Thick, corky bark protects trees from bush fires and reduces water loss in dry environments." },
+
+  { question: "5. Which of the following structures enables the exchange of gases in insects?", a: "Skin", b: "Tracheae", c: "Malpighian tubules", d: "Flame cell", correct: "b", explanation: "Tracheae deliver oxygen directly to tissues and remove carbon dioxide, facilitating respiration." },
+
+  { question: "6. In a food chain, the primary consumers are usually:", a: "Carnivores", b: "Herbivores", c: "Decomposers", d: "Omnivores", correct: "b", explanation: "Herbivores feed directly on producers (plants) and are the primary consumers." },
+
+  { question: "7. Which of the following is a feature of wind-pollinated flowers?", a: "Large colourful petals", b: "Sticky pollen grains", c: "Reduced or absent petals", d: "Presence of nectar", correct: "c", explanation: "Wind-pollinated flowers have small or absent petals to allow efficient pollen dispersal by wind." },
+
+  { question: "8. The main function of the mitochondrion is:", a: "Photosynthesis", b: "Respiration and energy release", c: "Protein synthesis", d: "Excretion", correct: "b", explanation: "Mitochondria break down food molecules to release energy through respiration." },
+
+  { question: "9. Which of the following is an example of a reflex action?", a: "Walking", b: "Writing", c: "Blinking at bright light", d: "Eating", correct: "c", explanation: "Blinking at bright light is an automatic response that protects the eyes without conscious thought." },
+
+  { question: "10. In which part of the human body does the digestion of starch begin?", a: "Small intestine", b: "Mouth", c: "Stomach", d: "Oesophagus", correct: "b", explanation: "Salivary amylase in the mouth begins the breakdown of starch into maltose." },
+
+  { question: "11. Which of the following structures controls the movement of materials in and out of the cell?", a: "Cytoplasm", b: "Nucleus", c: "Cell membrane", d: "Cell wall", correct: "c", explanation: "The cell membrane regulates the passage of substances into and out of the cell." },
+
+  { question: "12. The structural and functional unit of the kidney is the:", a: "Nephron", b: "Glomerulus", c: "Tubule", d: "Bowman’s capsule", correct: "a", explanation: "The nephron filters blood, removes wastes, and produces urine." },
+
+  { question: "13. Which of the following cell organelles is responsible for photosynthesis?", a: "Mitochondrion", b: "Ribosome", c: "Chloroplast", d: "Golgi apparatus", correct: "c", explanation: "Chloroplasts convert light energy into chemical energy in the form of glucose during photosynthesis." },
+
+  { question: "14. The function of the cilia in Paramecium is to:", a: "Absorb food", b: "Help in movement and feeding", c: "Reproduce", d: "Protect the cell", correct: "b", explanation: "Cilia help Paramecium to move and direct food particles into the oral groove." },
+
+  { question: "15. The process by which living organisms maintain a stable internal environment is known as:", a: "Osmosis", b: "Homeostasis", c: "Diffusion", d: "Transpiration", correct: "b", explanation: "Homeostasis keeps internal conditions stable despite changes in the environment." },
+
+  { question: "16. Which of the following is the main function of red blood cells?", a: "Transport of oxygen", b: "Blood clotting", c: "Fighting infections", d: "Producing antibodies", correct: "a", explanation: "Red blood cells carry oxygen from the lungs to the tissues using hemoglobin." },
+
+  { question: "17. The part of the brain that controls heartbeat and breathing is the:", a: "Cerebellum", b: "Cerebrum", c: "Medulla oblongata", d: "Hypothalamus", correct: "c", explanation: "The medulla oblongata regulates involuntary actions such as heartbeat and breathing." },
+
+  { question: "18. The mode of nutrition in fungi is:", a: "Autotrophic", b: "Heterotrophic", c: "Chemosynthetic", d: "Photosynthetic", correct: "b", explanation: "Fungi obtain their food from other organisms, making them heterotrophic." },
+
+  { question: "19. The correct sequence of the levels of organization in living organisms is:", a: "Cell → Tissue → Organ → System → Organism", b: "Organ → System → Cell → Tissue → Organism", c: "Tissue → Organ → Cell → System → Organism", d: "Cell → Organ → Tissue → System → Organism", correct: "a", explanation: "The correct order is from cell to tissue to organ to system to organism." },
+
+  { question: "20. The organ that secretes bile is the:", a: "Gall bladder", b: "Liver", c: "Pancreas", d: "Small intestine", correct: "b", explanation: "The liver produces bile which helps in the digestion and emulsification of fats." },
+
+  { question: "21. Which of the following is responsible for transporting water and minerals in plants?", a: "Phloem", b: "Xylem", c: "Cortex", d: "Cambium", correct: "b", explanation: "Xylem transports water and dissolved minerals from roots to all parts of the plant." },
+
+  { question: "22. The part of the flower that develops into the fruit after fertilization is the:", a: "Ovule", b: "Ovary", c: "Style", d: "Petal", correct: "b", explanation: "The ovary matures into the fruit, enclosing the seeds." },
+
+  { question: "23. Which of the following pairs are respiratory organs in fish?", a: "Lungs", b: "Spiracles", c: "Gills", d: "Tracheae", correct: "c", explanation: "Fish use gills to exchange oxygen and carbon dioxide in water." },
+
+  { question: "24. Which of these processes is not involved in photosynthesis?", a: "Absorption of carbon dioxide", b: "Conversion of light energy to chemical energy", c: "Oxidation of glucose", d: "Absorption of water", correct: "c", explanation: "Glucose oxidation occurs during respiration, not during photosynthesis." },
+
+  { question: "25. Which part of the plant cell is responsible for providing mechanical support?", a: "Nucleus", b: "Chloroplast", c: "Cell wall", d: "Mitochondrion", correct: "c", explanation: "The cell wall provides rigidity and shape to plant cells." },
+
+  { question: "26. The following are excretory products in humans except:", a: "Carbon dioxide", b: "Urea", c: "Sweat", d: "Oxygen", correct: "d", explanation: "Oxygen is inhaled for respiration and is not an excretory product." },
+
+  { question: "27. The type of joint found in the shoulder is the:", a: "Pivot joint", b: "Hinge joint", c: "Ball and socket joint", d: "Gliding joint", correct: "c", explanation: "Ball and socket joints allow movement in multiple directions, including rotation." },
+
+  { question: "28. The largest organ in the human body is the:", a: "Heart", b: "Liver", c: "Skin", d: "Kidney", correct: "c", explanation: "The skin protects the body, regulates temperature, and acts as a barrier against pathogens." },
+
+  { question: "29. Which of the following organisms reproduces by budding?", a: "Paramecium", b: "Amoeba", c: "Hydra", d: "Euglena", correct: "c", explanation: "Hydra reproduces asexually by forming buds that develop into new individuals." },
+
+  { question: "30. Which of the following diseases is caused by Plasmodium?", a: "Cholera", b: "Typhoid", c: "Malaria", d: "Measles", correct: "c", explanation: "Plasmodium is the parasite responsible for causing malaria." },
+
+  { question: "31. The part of the human ear responsible for maintaining balance is the:", a: "Cochlea", b: "Eardrum", c: "Semicircular canals", d: "Auditory nerve", correct: "c", explanation: "Semicircular canals detect changes in body position, helping maintain balance." },
+
+  { question: "32. Which of the following structures protects the lungs and heart?", a: "Skull", b: "Rib cage", c: "Vertebral column", d: "Pelvic girdle", correct: "b", explanation: "The rib cage shields the heart and lungs from mechanical injury." },
+
+  { question: "33. The hormone responsible for regulating blood sugar level is:", a: "Insulin", b: "Adrenaline", c: "Thyroxine", d: "Oestrogen", correct: "a", explanation: "Insulin lowers blood glucose levels by promoting glucose uptake into cells." },
+
+  { question: "34. The organ that produces insulin is the:", a: "Liver", b: "Pancreas", c: "Kidney", d: "Stomach", correct: "b", explanation: "The pancreas secretes insulin, which regulates blood sugar levels." },
+
+  { question: "35. The process by which green plants lose water vapour through their stomata is called:", a: "Respiration", b: "Transpiration", c: "Translocation", d: "Evaporation", correct: "b", explanation: "Transpiration is the loss of water vapor from plant leaves, aiding in water regulation." },
+
+  { question: "36. Which of the following organisms carries out both autotrophic and heterotrophic nutrition?", a: "Amoeba", b: "Paramecium", c: "Euglena", d: "Spirogyra", correct: "c", explanation: "Euglena can photosynthesize and also consume organic matter for nutrition." },
+
+  { question: "37. Which of these diseases is caused by a virus?", a: "Tuberculosis", b: "Measles", c: "Cholera", d: "Ringworm", correct: "b", explanation: "Measles is caused by a virus and not by bacteria or fungi." },
+
+  { question: "38. The site of gaseous exchange in the lungs is the:", a: "Trachea", b: "Bronchi", c: "Alveoli", d: "Bronchioles", correct: "c", explanation: "Alveoli have thin walls that allow oxygen and carbon dioxide to diffuse efficiently." },
+
+  { question: "39. Which of the following blood vessels carries blood away from the heart?", a: "Vein", b: "Artery", c: "Capillary", d: "Venule", correct: "b", explanation: "Arteries carry oxygenated blood from the heart to various parts of the body." },
+
+  { question: "40. Which of the following organisms transmits sleeping sickness?", a: "Mosquito", b: "Blackfly", c: "Tsetse fly", d: "Housefly", correct: "c", explanation: "The tsetse fly transmits Trypanosoma, the parasite that causes sleeping sickness." }
+];
+
+    
+  
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

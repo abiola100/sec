@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2016  JAMB: CHEMISTRY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2016 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   const quizData = [
+  { 
+    question: "1. The radio-isotope used in industrial radiography for the rapid checking of faults in welds and castings is:", 
+    a: "Phosphorus-32", 
+    b: "Cobalt-60", 
+    c: "Carbon-14", 
+    d: "Iodine-131", 
+    correct: "b", 
+    explanation: "Cobalt-60 is a radioactive isotope that emits high-energy gamma rays, which are highly penetrative. In industrial radiography, these gamma rays pass through metal objects like welds and castings. Areas with faults, cracks, or voids absorb less radiation, creating distinct shadows on photographic film or detectors, allowing rapid detection of structural defects." 
+  },
+
+  { 
+    question: "2. The compound produced when sodium peroxide is heated with excess sodium is:", 
+    a: "Na₂CO₃", 
+    b: "Na₂O", 
+    c: "NaNO₂", 
+    d: "NaOH", 
+    correct: "b", 
+    explanation: "When sodium peroxide (Na₂O₂) reacts with excess metallic sodium at high temperatures, a chemical reaction occurs in which the extra sodium reduces the peroxide to form sodium oxide (Na₂O). This reaction demonstrates the reducing property of sodium in the presence of sodium peroxide." 
+  },
+
+  { 
+    question: "3. The pollutant that contributes to the depletion of the ozone layer is:", 
+    a: "CFCs", 
+    b: "NO₂", 
+    c: "SO₂", 
+    d: "CO", 
+    correct: "a", 
+    explanation: "Chlorofluorocarbons (CFCs) are synthetic compounds used in refrigeration and aerosols. When they reach the stratosphere, ultraviolet radiation breaks them down, releasing chlorine atoms. These chlorine atoms catalytically destroy ozone molecules, converting O₃ into O₂ and depleting the protective ozone layer that shields Earth from harmful UV radiation." 
+  },
+
+  { 
+    question: "4. Which of the following properties is NOT peculiar to matter?", 
+    a: "Kinetic energy of particles increases from solid to gas", 
+    b: "Random motion of particles increases from gas to solid", 
+    c: "Orderliness of particles increases from gas to liquid", 
+    d: "Random motion of particles increases from liquid to gas", 
+    correct: "b", 
+    explanation: "Random motion of particles actually increases as we move from solid to liquid to gas because particles in gases have much higher kinetic energy and move freely. The statement 'random motion of particles increases from gas to solid' is incorrect because in solids, particles vibrate around fixed positions and have minimal random motion." 
+  },
+
+  { 
+    question: "5. What is the concentration of a solution containing 2 g of NaOH in 100 cm³ of solution? [Na = 23, O = 16, H = 1]", 
+    a: "0.05 mol dm⁻³", 
+    b: "0.30 mol dm⁻³", 
+    c: "0.50 mol dm⁻³", 
+    d: "0.40 mol dm⁻³", 
+    correct: "c", 
+    explanation: "The molar mass of NaOH is 23 + 16 + 1 = 40 g/mol. Therefore, 2 g of NaOH corresponds to 2 ÷ 40 = 0.05 mol. Since the solution volume is 100 cm³, or 0.1 dm³, the molarity is 0.05 ÷ 0.1 = 0.50 mol/dm³. This shows how molarity depends on both the amount of solute and the volume of solution." 
+  },
+
+  { 
+    question: "6. The colour of litmus in an alkaline medium is:", 
+    a: "Red", 
+    b: "Yellow", 
+    c: "Pink", 
+    d: "Blue", 
+    correct: "d", 
+    explanation: "Litmus is an acid-base indicator. In acidic solutions, it turns red, and in alkaline (basic) solutions, it turns blue. This is due to a chemical change in the indicator molecule that alters the wavelengths of light it absorbs and reflects." 
+  },
+
+  { 
+    question: "7. The compounds CH₃CH₂CHO and CH₃COCH₃ can be distinguished from each other using:", 
+    a: "Dilute ammonia", 
+    b: "Benedict’s solution", 
+    c: "Tollen’s reagent", 
+    d: "Sodium hydroxide solution", 
+    correct: "c", 
+    explanation: "CH₃CH₂CHO is an aldehyde, and CH₃COCH₃ is a ketone. Aldehydes are easily oxidized and react with Tollen’s reagent (Ag(NH₃)₂⁺) to produce a silver mirror. Ketones generally do not react with Tollen’s reagent under the same conditions. This chemical test differentiates aldehydes from ketones." 
+  },
+
+  { 
+    question: "8. Which of the following statements is true about 2-methylpropane and butane:", 
+    a: "They have different number of carbon atoms", 
+    b: "They are members of the same homologous series", 
+    c: "They have the same boiling points", 
+    d: "They have the same chemical properties", 
+    correct: "b", 
+    explanation: "2-methylpropane and butane both have the molecular formula C₄H₁₀, and both are alkanes. Alkanes are hydrocarbons with single bonds only, so these two compounds are members of the same homologous series. They differ in structure (isomers), which affects some physical properties but not their classification." 
+  },
+
+  { 
+    question: "9. The process that requires the use of hard water in its operation is:", 
+    a: "Tanning", 
+    b: "Bottling", 
+    c: "Laundry", 
+    d: "Dyeing", 
+    correct: "a", 
+    explanation: "Tanning of leather involves chemical reactions that fix tannins onto collagen fibers. Hard water, which contains calcium and magnesium ions, helps in these reactions by forming insoluble complexes that aid the tanning process, improving the quality and durability of leather." 
+  },
+
+  { 
+    question: "10. Cast iron is used in making:", 
+    a: "Chains and agricultural implements", 
+    b: "Iron sheets and retort stands", 
+    c: "Nails and iron rods", 
+    d: "Stoves and cookers", 
+    correct: "a", 
+    explanation: "Cast iron is an alloy of iron with 2–4% carbon. It is hard and brittle, which makes it suitable for objects that require strength but not flexibility, such as chains, agricultural implements, and machinery parts. Its brittleness limits its use where flexibility is needed." 
+  },
+
+  { 
+    question: "11. The product obtained when sodium is burnt in excess air is:", 
+    a: "Na₂O", 
+    b: "Na₂CO₃", 
+    c: "Na₂O₂", 
+    d: "NaOH", 
+    correct: "c", 
+    explanation: "When sodium reacts with excess oxygen in air, it forms sodium peroxide (Na₂O₂) rather than simple sodium oxide. The reaction is: 2 Na + O₂ → Na₂O₂. Sodium peroxide contains the peroxide ion (O₂²⁻) and has strong oxidizing properties." 
+  },
+
+  { 
+    question: "12. The separation technique that is extensively employed in sugar industries is:", 
+    a: "Centrifugation", 
+    b: "Chromatography", 
+    c: "Crystallization", 
+    d: "Distillation", 
+    correct: "c", 
+    explanation: "In sugar production, sugar is extracted from sugarcane or sugar beet juice. The concentrated sugar solution is cooled to allow sugar crystals to form. Crystallization separates pure sugar from the remaining molasses, making it the primary separation technique in sugar industries." 
+  },
+
+  { 
+    question: "13. Ethanol is soluble in water due to the presence of a:", 
+    a: "Carbonyl group", 
+    b: "Hydroxyl group", 
+    c: "Phenyl group", 
+    d: "Methyl group", 
+    correct: "b", 
+    explanation: "Ethanol (CH₃CH₂OH) has a polar hydroxyl (–OH) group that forms hydrogen bonds with water molecules. These hydrogen bonds allow ethanol molecules to mix uniformly with water, making ethanol highly soluble in water." 
+  },
+
+  { 
+    question: "14. The number of electronic shells contained in an atom with electron configuration 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² is:", 
+    a: "3", 
+    b: "2", 
+    c: "4", 
+    d: "5", 
+    correct: "c", 
+    explanation: "The electron configuration shows electrons occupying energy levels n=1,2,3,4. The highest principal quantum number is 4, indicating that the atom has 4 electron shells (K, L, M, N shells)." 
+  },
+
+  { 
+    question: "15. The drying agent suitable for drying ammonia gas is:", 
+    a: "Calcium chloride", 
+    b: "Calcium oxide", 
+    c: "Phosphorus(V) oxide", 
+    d: "Concentrated H₂SO₄", 
+    correct: "d", 
+    explanation: "Ammonia is a basic gas. Concentrated sulfuric acid is a strong dehydrating agent that absorbs water efficiently but does not react with ammonia. Other drying agents, like calcium chloride or phosphorus pentoxide, may react with ammonia, making them unsuitable." 
+  },
+
+  { 
+    question: "16. Which of the following gases is the most dangerous pollutant?", 
+    a: "Hydrogen sulphide", 
+    b: "Carbon monoxide", 
+    c: "Sulphur(IV) oxide", 
+    d: "Carbon dioxide", 
+    correct: "b", 
+    explanation: "Carbon monoxide (CO) is highly toxic because it binds with hemoglobin in red blood cells more strongly than oxygen, reducing oxygen transport in the body. Even low concentrations can be lethal over time, making it one of the most dangerous air pollutants." 
+  },
+
+  { 
+    question: "17. The arrangement of particles in crystal lattices can be studied using:", 
+    a: "X-rays", 
+    b: "β-rays", 
+    c: "α-rays", 
+    d: "γ-rays", 
+    correct: "a", 
+    explanation: "X-ray diffraction is a technique where X-rays are directed at a crystal. The waves scatter and produce a pattern that reveals the positions of atoms in the crystal lattice. This method is fundamental for determining the structure of crystals and materials." 
+  },
+
+  { 
+    question: "18. The nucleus of an atom contains:", 
+    a: "Protons only", 
+    b: "Neutrons only", 
+    c: "Protons and electrons", 
+    d: "Protons and neutrons", 
+    correct: "d", 
+    explanation: "The nucleus is the central part of an atom and contains protons, which are positively charged, and neutrons, which are neutral. Electrons, which are negatively charged, orbit the nucleus in energy levels or shells." 
+  },
+
+  { 
+    question: "19. The principle of the variation of first ionization energy across a period (left to right) is largely due to:", 
+    a: "Decrease in nuclear charge", 
+    b: "Increase in nuclear charge", 
+    c: "Decrease in screening effect", 
+    d: "Increase in screening effect", 
+    correct: "b", 
+    explanation: "As we move across a period from left to right, the nuclear charge (number of protons) increases while electrons are added to the same shell. The increased positive charge pulls electrons closer, making them harder to remove and resulting in higher first ionization energy." 
+  },
+
+  { 
+    question: "20. The soft-water side effect is that:", 
+    a: "It gives an offensive taste", 
+    b: "Excess calcium is precipitated", 
+    c: "—", 
+    d: "—", 
+    correct: "a", 
+    explanation: "Soft water has most of its calcium and magnesium ions removed. While this is useful for reducing scale and soap consumption, the absence of minerals can make the water taste flat or unpleasant, giving it an offensive taste to some people." 
+  },
+
+  { 
+    question: "21. The element that is used as a moderator in nuclear reactors is:", 
+    a: "Boron", 
+    b: "Graphite", 
+    c: "Cadmium", 
+    d: "Uranium", 
+    correct: "b", 
+    explanation: "A moderator in a nuclear reactor is used to slow down fast neutrons so that they can sustain a chain reaction with fuel nuclei. Graphite, which is a form of carbon, is an excellent moderator because it slows neutrons effectively without capturing them, allowing the reactor to operate efficiently." 
+  },
+
+  { 
+    question: "22. Which of the following is an amphoteric oxide?", 
+    a: "Na₂O", 
+    b: "CO₂", 
+    c: "ZnO", 
+    d: "SO₂", 
+    correct: "c", 
+    explanation: "Amphoteric oxides are oxides that can react with both acids and bases. Zinc oxide (ZnO) reacts with hydrochloric acid to form zinc chloride and water, and it also reacts with sodium hydroxide to form sodium zincate. This dual behavior classifies ZnO as amphoteric." 
+  },
+
+  { 
+    question: "23. Which of the following is used as a drying agent for acidic gases?", 
+    a: "Concentrated H₂SO₄", 
+    b: "CaCl₂", 
+    c: "NaOH", 
+    d: "P₂O₅", 
+    correct: "d", 
+    explanation: "Phosphorus(V) oxide (P₂O₅) is a highly effective dehydrating agent for acidic gases. It reacts with water to form phosphoric acid but does not react with acidic gases themselves, allowing it to absorb moisture without altering the gas being dried." 
+  },
+
+  { 
+    question: "24. The IUPAC name of CH₃CH₂COOH is:", 
+    a: "Formic acid", 
+    b: "Ethanoic acid", 
+    c: "Propanoic acid", 
+    d: "Butanoic acid", 
+    correct: "c", 
+    explanation: "CH₃CH₂COOH has three carbon atoms in a straight chain with a carboxyl (-COOH) group at the end. According to IUPAC nomenclature, the parent chain is named after the number of carbon atoms, so this compound is propanoic acid." 
+  },
+
+  { 
+    question: "25. Which of the following processes involves oxidation?", 
+    a: "Gain of electrons", 
+    b: "Addition of hydrogen", 
+    c: "Loss of electrons", 
+    d: "Decrease in oxidation number", 
+    correct: "c", 
+    explanation: "Oxidation is defined as the loss of electrons by a species. It can also be viewed as an increase in oxidation number. For example, when sodium loses one electron to form Na⁺, it is undergoing oxidation." 
+  },
+
+  { 
+    question: "26. The most suitable indicator for a strong acid–strong base titration is:", 
+    a: "Methyl orange", 
+    b: "Phenolphthalein", 
+    c: "Litmus", 
+    d: "Methyl red", 
+    correct: "b", 
+    explanation: "In a titration between a strong acid and a strong base, the pH changes sharply near the equivalence point, which is around 7. Phenolphthalein changes color from colorless in acidic solution to pink in basic solution near this pH, making it an ideal indicator for this titration." 
+  },
+
+  { 
+    question: "27. Which of the following is a neutral oxide?", 
+    a: "N₂O", 
+    b: "SO₂", 
+    c: "CO₂", 
+    d: "CaO", 
+    correct: "a", 
+    explanation: "A neutral oxide is an oxide that does not react with either acids or bases. Nitrous oxide (N₂O) is chemically neutral because it does not show acidic or basic behavior, unlike SO₂ (acidic) or CaO (basic)." 
+  },
+
+  { 
+    question: "28. The oxidation number of chlorine in NaClO₃ is:", 
+    a: "+1", 
+    b: "+3", 
+    c: "+5", 
+    d: "+7", 
+    correct: "c", 
+    explanation: "In NaClO₃, the sum of oxidation numbers must equal zero. Sodium has +1, and oxygen has -2 each (three oxygens = -6). Let x be the oxidation number of chlorine: +1 + x + (-6) = 0 → x = +5. Therefore, chlorine is in the +5 oxidation state." 
+  },
+
+  { 
+    question: "29. The process of coating one metal with another using electrolysis is called:", 
+    a: "Alloying", 
+    b: "Electroplating", 
+    c: "Refining", 
+    d: "Galvanization", 
+    correct: "b", 
+    explanation: "Electroplating is a process in which a thin layer of metal is deposited on the surface of another metal using an electric current. The metal to be coated acts as the cathode, and the plating metal is in the solution as ions. This enhances appearance, corrosion resistance, or conductivity." 
+  },
+
+  { 
+    question: "30. When chlorine gas is passed through slaked lime, the product formed is:", 
+    a: "Bleaching powder", 
+    b: "Calcium chloride", 
+    c: "Hydrochloric acid", 
+    d: "Calcium carbonate", 
+    correct: "a", 
+    explanation: "Chlorine reacts with calcium hydroxide (slaked lime) in the reaction: Cl₂ + Ca(OH)₂ → CaOCl₂ + H₂O. The product, calcium oxychloride (CaOCl₂), is commonly known as bleaching powder, widely used as a disinfectant and bleach." 
+  },
+
+  { 
+    question: "31. The gas that turns moist lead(II) ethanoate paper black is:", 
+    a: "CO₂", 
+    b: "SO₂", 
+    c: "H₂S", 
+    d: "NH₃", 
+    correct: "c", 
+    explanation: "Hydrogen sulphide gas reacts with lead(II) ethanoate (Pb(C₂H₃O₂)₂) to form insoluble black lead(II) sulphide (PbS) according to the reaction: Pb(C₂H₃O₂)₂ + H₂S → PbS + 2 HC₂H₃O₂. This color change is used as a qualitative test for H₂S." 
+  },
+
+  { 
+    question: "32. Which of the following elements is a transition metal?", 
+    a: "Calcium", 
+    b: "Zinc", 
+    c: "Potassium", 
+    d: "Sodium", 
+    correct: "b", 
+    explanation: "Transition metals are defined as elements whose atoms have partially filled d-orbitals or which can form cations with partially filled d-orbitals. Zinc (Zn) is a transition metal because it is in the d-block, even though its common oxidation state Zn²⁺ has a filled d-orbital." 
+  },
+
+  { 
+    question: "33. A salt that is efflorescent when exposed to air is:", 
+    a: "CuSO₄·5H₂O", 
+    b: "MgCl₂·6H₂O", 
+    c: "Na₂CO₃·10H₂O", 
+    d: "CaCl₂·6H₂O", 
+    correct: "c", 
+    explanation: "Efflorescent salts lose water of crystallization when exposed to air. Sodium carbonate decahydrate (Na₂CO₃·10H₂O) releases its water of crystallization slowly in dry air, forming anhydrous sodium carbonate, which is a classic example of efflorescence." 
+  },
+
+  { 
+    question: "34. Which of the following compounds will not react with sodium metal?", 
+    a: "CH₃OH", 
+    b: "C₂H₅OH", 
+    c: "C₆H₆", 
+    d: "H₂O", 
+    correct: "c", 
+    explanation: "Sodium reacts with compounds containing acidic hydrogen, such as alcohols (CH₃OH, C₂H₅OH) and water, forming hydrogen gas and corresponding salts. Benzene (C₆H₆) is nonpolar and lacks acidic hydrogen, so it does not react with sodium metal." 
+  },
+
+  { 
+    question: "35. The main constituent of natural gas is:", 
+    a: "Ethane", 
+    b: "Methane", 
+    c: "Propane", 
+    d: "Butane", 
+    correct: "b", 
+    explanation: "Natural gas primarily consists of methane (CH₄), making up about 85–95% of its composition. Methane is a simple hydrocarbon and is the primary fuel in natural gas for heating, cooking, and electricity generation." 
+  },
+
+  { 
+    question: "36. Which of the following is a chemical change?", 
+    a: "Melting of ice", 
+    b: "Evaporation of water", 
+    c: "Rusting of iron", 
+    d: "Breaking of glass", 
+    correct: "c", 
+    explanation: "Rusting of iron is a chemical change because iron reacts with oxygen and moisture to form a new compound, iron oxide (rust). Unlike melting, evaporation, or breaking, rusting changes the chemical composition permanently." 
+  },
+
+  { 
+    question: "37. The bleaching action of chlorine is due to:", 
+    a: "Its colour", 
+    b: "Its basicity", 
+    c: "Oxidation", 
+    d: "Reduction", 
+    correct: "c", 
+    explanation: "Chlorine bleaches by oxidation. It reacts with water to produce nascent oxygen (Cl₂ + H₂O → HOCl + HCl), which oxidizes colored compounds, destroying their chromophores and making the material appear colorless." 
+  },
+
+  { 
+    question: "38. Which of the following oxides is acidic?", 
+    a: "CO₂", 
+    b: "CaO", 
+    c: "MgO", 
+    d: "Na₂O", 
+    correct: "a", 
+    explanation: "Acidic oxides react with water to form acids. Carbon dioxide reacts with water to form carbonic acid: CO₂ + H₂O → H₂CO₃. The other oxides listed are basic and react with acids instead of water to form salts." 
+  },
+
+  { 
+    question: "39. Temporary hardness of water can be removed by:", 
+    a: "Distillation", 
+    b: "Boiling", 
+    c: "Filtration", 
+    d: "Addition of calcium hydroxide", 
+    correct: "b", 
+    explanation: "Temporary hardness is caused by dissolved bicarbonates of calcium and magnesium. Boiling the water decomposes these bicarbonates into insoluble carbonates, which precipitate out, removing the temporary hardness." 
+  },
+
+  { 
+    question: "40. The monomer of polyvinyl chloride (PVC) is:", 
+    a: "Ethene", 
+    b: "Vinyl chloride", 
+    c: "Chloroethane", 
+    d: "Ethyl chloride", 
+    correct: "b", 
+    explanation: "Polyvinyl chloride (PVC) is a polymer formed by the addition polymerization of vinyl chloride monomers (CH₂=CHCl). Each monomer unit links together, forming long chains that make up the PVC plastic used in pipes, cables, and packaging." 
+  }
+
+
+];
+
+ 
+  
+    
+    
+  
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

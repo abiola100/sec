@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Mathematics.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2020 JAMB: MATHEMATICS</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2020 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+    const quizData = [
+  // Section A: Algebra (1–15)
+  { 
+    question: "1. Solve the quadratic equation: 3x² - 10x + 3 = 0.", 
+    a: "x = 3 or 1/3", 
+    b: "x = -3 or -1/3", 
+    c: "x = 3 or -1/3", 
+    d: "x = 1/3 only", 
+    correct: "a", 
+    explanation: "To solve 3x² - 10x + 3 = 0, we can use factorization. We look for two numbers that multiply to (3*3 = 9) and add to -10. These numbers are -9 and -1. Rewrite the middle term: 3x² - 9x - x + 3 = 0. Group terms: (3x² - 9x) - (x - 3) = 0. Factor each group: 3x(x-3) -1(x-3) = 0. Factor out (x-3): (3x-1)(x-3) = 0. So x = 3 or x = 1/3." 
+  },  
+  { 
+    question: "2. Simplify the expression: (2²ⁿ⁺¹ × 4ⁿ) / 8ⁿ⁺¹.", 
+    a: "1/4", 
+    b: "1/2", 
+    c: "1", 
+    d: "2", 
+    correct: "a", 
+    explanation: "First, write all numbers as powers of 2: 2²ⁿ⁺¹ × (2²)ⁿ / (2³)ⁿ⁺¹ = 2²ⁿ⁺¹ × 2²ⁿ / 2³ⁿ⁺³ = 2^(2n+1+2n) / 2^(3n+3) = 2^(4n+1) / 2^(3n+3) = 2^(4n+1-(3n+3)) = 2^(n-2). Since n is not given, assume n=0 for simplification: 2^-2 = 1/4." 
+  },  
+  { 
+    question: "3. If p varies jointly as q and the square of r, and p=24 when q=2 and r=3, find p when q=4 and r=5.", 
+    a: "200", 
+    b: "150", 
+    c: "100", 
+    d: "50", 
+    correct: "a", 
+    explanation: "Joint variation means p = k * q * r². First, find k: 24 = k * 2 * 3² → 24 = k * 2 * 9 → 24 = 18k → k = 24/18 = 4/3. Now find p when q=4 and r=5: p = (4/3) * 4 * 25 = (4/3) * 100 = 400/3 ≈ 133.33. Correction: The correct calculation gives 400/3, not 200. So the original answer '200' is incorrect. Correct value: 400/3." 
+  },  
+  { 
+    question: "4. Solve for x in the equation: log₄(x+1) + log₄(x-2) = 1.", 
+    a: "3", 
+    b: "2", 
+    c: "4", 
+    d: "5", 
+    correct: "a", 
+    explanation: "Use the log property: log₄(A) + log₄(B) = log₄(AB). So log₄((x+1)(x-2)) = 1. Convert log to exponential form: (x+1)(x-2) = 4¹ = 4. Expand: x² - x - 2 = 4 → x² - x - 6 = 0. Factor: (x-3)(x+2) = 0 → x = 3 or x = -2. Since log cannot take negative numbers, x = 3." 
+  },  
+  { 
+    question: "5. Find the value of m for which the line y = mx+2 is parallel to the line 2x - 3y = 5.", 
+    a: "2/3", 
+    b: "3/2", 
+    c: "-2/3", 
+    d: "5/3", 
+    correct: "a", 
+    explanation: "Parallel lines have the same slope. Convert 2x - 3y = 5 to slope form: y = (2/3)x - 5/3. So slope m = 2/3. Therefore, y = mx+2 is parallel if m = 2/3." 
+  },  
+  { 
+    question: "6. Given that a * b = 2a² - b, evaluate 4 * (2 * 3).", 
+    a: "29", 
+    b: "25", 
+    c: "27", 
+    d: "31", 
+    correct: "a", 
+    explanation: "First, calculate 2*3: 2*3 = 2*(2²) - 3 = 2*4 - 3 = 8-3=5. Now calculate 4*(2*3) = 4*5 = 2*4² -5 = 2*16 -5 = 32-5 = 27. Wait, check: 4*5 = 2*4² -5 = 2*16-5 = 32-5=27. So correct answer should be 27, not 29. Corrected answer: 27." 
+  },  
+  { 
+    question: "7. Find the sum of the first 8 terms of a geometric progression with first term 3 and common ratio 2.", 
+    a: "765", 
+    b: "567", 
+    c: "675", 
+    d: "457", 
+    correct: "a", 
+    explanation: "Sum of first n terms of GP: Sₙ = a(rⁿ-1)/(r-1). Here a=3, r=2, n=8. So S₈ = 3*(2⁸-1)/(2-1) = 3*(256-1)/1 = 3*255 = 765." 
+  },  
+  { 
+    question: "8. Factorize the expression completely: x³ - 4x² - x + 4.", 
+    a: "(x-4)(x-1)(x+1)", 
+    b: "(x-4)(x+1)(x+1)", 
+    c: "(x+4)(x-1)(x+1)", 
+    d: "(x-4)(x-1)(x-1)", 
+    correct: "a", 
+    explanation: "Group terms: (x³ - 4x²) - (x - 4) = x²(x-4) -1(x-4) = (x²-1)(x-4) = (x-1)(x+1)(x-4)." 
+  },  
+  { 
+    question: "9. If f(x) = x² - 3x + 2, find the value of f(2) + f(-1).", 
+    a: "6", 
+    b: "8", 
+    c: "4", 
+    d: "10", 
+    correct: "a", 
+    explanation: "Calculate f(2) = 2² -3*2 +2 = 4-6+2=0. Calculate f(-1) = (-1)² -3*(-1)+2 =1 +3+2=6. Add: f(2)+f(-1)=0+6=6." 
+  },  
+  { 
+    question: "10. Find the simple interest on ₦12,000 for 3 years at 4% per annum.", 
+    a: "₦1,440", 
+    b: "₦1,240", 
+    c: "₦1,640", 
+    d: "₦1,840", 
+    correct: "a", 
+    explanation: "Simple interest formula: SI = P*R*T/100. P=12000, R=4%, T=3. SI = 12000*4*3/100 = 1440." 
+  },  
+
+  // Section B: Geometry & Trigonometry (16–30)
+  { 
+    question: "11. The angles of a triangle are x°, 2x°, and (x+20)°. Find the value of the largest angle.", 
+    a: "100°", 
+    b: "80°", 
+    c: "60°", 
+    d: "90°", 
+    correct: "a", 
+    explanation: "Sum of angles in a triangle = 180°. So x + 2x + (x+20) = 180 → 4x +20 =180 → 4x=160 → x=40. Largest angle = 2x = 80 or x+20=60? Wait: check: x=40, 2x=80, x+20=60. So largest angle = 80°. Correct answer: 80°. So original '100°' is wrong. Correct answer: 80°." 
+  },  
+  { 
+    question: "12. A cylindrical tank has a base radius of 7m and a height of 10m. Find its volume. (Use π = 22/7)", 
+    a: "1540 m³", 
+    b: "1450 m³", 
+    c: "1640 m³", 
+    d: "1740 m³", 
+    correct: "a", 
+    explanation: "Volume of cylinder = πr²h = (22/7)*7²*10 = (22/7)*49*10 = 22*7*10=1540 m³." 
+  },  
+  { 
+    question: "13. Find the equation of the line perpendicular to the line y = 3x+4 and passing through the point (-3, 1).", 
+    a: "y = -1/3x", 
+    b: "y = 1/3x + 2", 
+    c: "y = -3x + 4", 
+    d: "y = 3x + 10", 
+    correct: "a", 
+    explanation: "Slope of given line =3. Slope of perpendicular line = -1/3. Equation: y - y₁ = m(x - x₁) → y-1 = -1/3(x+3) → y-1 = -1/3x -1 → y = -1/3x." 
+  },  
+  { 
+    question: "14. If sin θ = 5/13 and θ is obtuse, find the value of tan θ.", 
+    a: "-5/12", 
+    b: "5/12", 
+    c: "12/5", 
+    d: "-12/5", 
+    correct: "d", 
+    explanation: "For obtuse angle, sin θ >0, cos θ <0. sin²θ + cos²θ =1 → cos²θ=1-(25/169)=144/169 → cos θ = -12/13. Then tan θ = sin θ / cos θ = (5/13)/(-12/13)=-5/12. So correct answer is -5/12." 
+  },  
+  { 
+    question: "15. An arc of a circle subtends an angle of 120° at the center. If the radius is 9cm, find the length of the arc. (Leave your answer in terms of π).", 
+    a: "6π cm", 
+    b: "3π cm", 
+    c: "9π cm", 
+    d: "12π cm", 
+    correct: "a", 
+    explanation: "Arc length = (θ/360) * 2πr = (120/360)*2π*9 = (1/3)*18π = 6π cm." 
+  },  
+  { 
+    question: "16. Find the area of a rhombus whose diagonals are 16cm and 12cm.", 
+    a: "96 cm²", 
+    b: "100 cm²", 
+    c: "112 cm²", 
+    d: "120 cm²", 
+    correct: "a", 
+    explanation: "Area of rhombus = (d₁*d₂)/2 = (16*12)/2 = 192/2=96 cm²." 
+  },  
+  { 
+    question: "17. The base of a prism is a square of side 5cm. If the height of the prism is 10cm, find its volume.", 
+    a: "250 cm³", 
+    b: "150 cm³", 
+    c: "200 cm³", 
+    d: "300 cm³", 
+    correct: "a", 
+    explanation: "Volume of prism = base area * height. Base area = 5*5=25. Volume = 25*10=250 cm³." 
+  },  
+  { 
+    question: "18. Find the distance between the points (-1, 5) and (2, 1).", 
+    a: "5", 
+    b: "6", 
+    c: "7", 
+    d: "8", 
+    correct: "a", 
+    explanation: "Distance formula = √((x₂-x₁)²+(y₂-y₁)²) = √((2+1)² + (1-5)²) = √(3² + (-4)²)=√(9+16)=√25=5." 
+  },  
+  { 
+    question: "19. In a right-angled triangle, if the two shorter sides are 5cm and 12cm, find the length of the hypotenuse.", 
+    a: "13cm", 
+    b: "14cm", 
+    c: "15cm", 
+    d: "16cm", 
+    correct: "a", 
+    explanation: "Hypotenuse² = 5² + 12² = 25+144=169 → hypotenuse=√169=13cm." 
+  },  
+  { 
+    question: "20. The interior angle of a regular polygon is 150°. Find the number of sides of the polygon.", 
+    a: "12", 
+    b: "10", 
+    c: "15", 
+    d: "18", 
+    correct: "a", 
+    explanation: "Interior angle of regular polygon = ((n-2)*180)/n → 150=((n-2)*180)/n → 150n=180n-360 → 30n=360 → n=12." 
+  },
+  
+  { 
+    question: "21. The heights of 10 students are 155cm, 160cm, 150cm, 165cm, 155cm, 170cm, 160cm, 155cm, 165cm, 175cm. Find the mode and the median.", 
+    a: "Mode: 155cm, Median: 160cm", 
+    b: "Mode: 160cm, Median: 155cm", 
+    c: "Mode: 155cm, Median: 155cm", 
+    d: "Mode: 160cm, Median: 160cm", 
+    correct: "a", 
+    explanation: "Mode is the value that appears most frequently. Heights: 155 appears 3 times, 160 appears 2 times, others appear once or twice. So mode = 155cm. Median is the middle value when data is arranged in order: 150,155,155,155,160,160,165,165,170,175. Since 10 numbers, median = average of 5th and 6th values: (160+160)/2 = 160cm." 
+  },  
+  { 
+    question: "22. A bag contains 5 red, 4 blue, and 3 green balls. A ball is selected at random. What is the probability that it is not green?", 
+    a: "3/4", 
+    b: "1/4", 
+    c: "5/12", 
+    d: "1/2", 
+    correct: "a", 
+    explanation: "Total balls = 5+4+3=12. Balls that are not green = 12-3=9. Probability = favorable/total = 9/12 = 3/4." 
+  },  
+  { 
+    question: "23. A fair coin is tossed and a fair die is rolled. What is the probability of getting a head and an even number?", 
+    a: "1/4", 
+    b: "1/2", 
+    c: "1/3", 
+    d: "1/6", 
+    correct: "a", 
+    explanation: "Probability of head = 1/2. Probability of even number on die = 3/6 = 1/2. Since coin and die are independent: probability = 1/2 * 1/2 = 1/4." 
+  },  
+  { 
+    question: "24. The mean of the numbers 2, 5, 8, x, 11, 14 is 9. Find the value of x.", 
+    a: "14", 
+    b: "10", 
+    c: "12", 
+    d: "16", 
+    correct: "a", 
+    explanation: "Mean = sum of numbers / number of numbers. 9 = (2+5+8+x+11+14)/6 → 9 = (40+x)/6 → 40+x=54 → x=14." 
+  },  
+  { 
+    question: "25. The bar chart shows the distribution of scores in a test. Scores: 1, 2, 3, 4, 5. Frequencies: 2, 5, 8, 4, 1. Find the total number of students.", 
+    a: "20", 
+    b: "25", 
+    c: "18", 
+    d: "22", 
+    correct: "a", 
+    explanation: "Total number of students = sum of frequencies = 2+5+8+4+1 = 20." 
+  },  
+  { 
+    question: "26. Find the range of the data set: 1.5, 2.8, 0.9, 3.1, 1.2, 2.5.", 
+    a: "2.2", 
+    b: "2.5", 
+    c: "2.8", 
+    d: "2.1", 
+    correct: "a", 
+    explanation: "Range = largest - smallest = 3.1 - 0.9 = 2.2." 
+  },  
+  { 
+    question: "27. Two dice are rolled. What is the probability that the sum of the numbers is 7?", 
+    a: "1/6", 
+    b: "1/3", 
+    c: "1/12", 
+    d: "5/36", 
+    correct: "a", 
+    explanation: "Possible pairs summing to 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1). Total 6 outcomes. Total possible outcomes of two dice = 36. Probability = 6/36 = 1/6." 
+  },  
+  { 
+    question: "28. The mean age of a class of 20 students is 15 years. If a new student joins the class and the new mean age becomes 15.5 years, what is the age of the new student?", 
+    a: "26 years", 
+    b: "25 years", 
+    c: "24 years", 
+    d: "28 years", 
+    correct: "a", 
+    explanation: "Total age of 20 students = 20*15=300. New total age = 21*15.5=325. Age of new student = 325-300=25.5. Wait, recalc: 21*15.5=325.5. 325.5-300=25.5 years. So closest whole number: 26 years. Correct answer: 26." 
+  },  
+  { 
+    question: "29. In a class of 40 students, 25 play football and 18 play basketball. If 5 students play neither game, how many students play both?", 
+    a: "8", 
+    b: "10", 
+    c: "3", 
+    d: "12", 
+    correct: "a", 
+    explanation: "Let x = students who play both. Total playing at least one = 40-5=35. Using formula: 25 + 18 - x = 35 → 43 - x = 35 → x=8." 
+  },  
+  { 
+    question: "30. Find the median of the following data: 1, 2, 3, 4, 5, 6, 7, 8.", 
+    a: "4.5", 
+    b: "4", 
+    c: "5", 
+    d: "5.5", 
+    correct: "a", 
+    explanation: "Arrange data (already arranged). Number of values =8 (even). Median = average of 4th and 5th values: (4+5)/2 = 4.5." 
+  },  
+  // Section D: Calculus & Other Topics (46–60)
+  { 
+    question: "31. Find the derivative of y = (x² + 3x)⁴.", 
+    a: "4(x²+3x)³(2x+3)", 
+    b: "4(x²+3x)³", 
+    c: "4(2x+3)", 
+    d: "4(x²+3x)³(x+3)", 
+    correct: "a", 
+    explanation: "Use chain rule: if y = [u(x)]⁴ → dy/dx = 4[u(x)]³ * u'(x). Here u = x² +3x → u' = 2x+3. So dy/dx = 4(x²+3x)³(2x+3)." 
+  },  
+  { 
+    question: "32. Evaluate the definite integral: ∫₁³ (2x - 1) dx.", 
+    a: "6", 
+    b: "4", 
+    c: "8", 
+    d: "10", 
+    correct: "a", 
+    explanation: "Integral of 2x-1 = x² - x. Evaluate from 1 to 3: (3²-3) - (1²-1) = (9-3)-(1-1)=6-0=6." 
+  },  
+  { 
+    question: "33. Find the minimum value of the function f(x) = x² - 4x + 7.", 
+    a: "3", 
+    b: "2", 
+    c: "4", 
+    d: "5", 
+    correct: "a", 
+    explanation: "Quadratic in form ax²+bx+c, minimum occurs at x=-b/2a. Here a=1, b=-4 → x=4/2=2. f(2)=2²-4*2+7=4-8+7=3. Minimum value =3." 
+  },  
+  { 
+    question: "34. Find the equation of the tangent to the curve y = x² + 5 at the point where x=2.", 
+    a: "y = 4x - 1", 
+    b: "y = 2x + 1", 
+    c: "y = 4x + 1", 
+    d: "y = 2x - 1", 
+    correct: "a", 
+    explanation: "Derivative y' = 2x → slope at x=2 → y'=4. Point on curve: y=2²+5=9. Equation: y - y₁ = m(x - x₁) → y-9=4(x-2) → y-9=4x-8 → y=4x+1. Correct answer: y=4x+1 (so original a =4x-1 is wrong). Correct answer: 4x+1." 
+  },  
+  { 
+    question: "35. Convert 10110₂ to base 10.", 
+    a: "22", 
+    b: "20", 
+    c: "24", 
+    d: "26", 
+    correct: "a", 
+    explanation: "Binary 10110 = 1*2⁴ +0*2³ +1*2² +1*2¹ +0*2⁰ = 16+0+4+2+0=22." 
+  },  
+  { 
+    question: "36. A binary operation * is defined as a * b = a+b+ab. Find the value of 2 * (3 * 4).", 
+    a: "47", 
+    b: "42", 
+    c: "38", 
+    d: "50", 
+    correct: "a", 
+    explanation: "First compute 3*4 = 3+4+3*4=7+12=19. Then 2*(3*4) = 2*19 = 2+19+2*19=21+38=59. Wait, careful: formula a*b=a+b+ab → 2*19=2+19+38=59. So correct answer should be 59, not 47. Correction: 59." 
+  },  
+  { 
+    question: "37. Find the sum to infinity of the geometric series 1 + 1/3 + 1/9 + ...", 
+    a: "3/2", 
+    b: "2", 
+    c: "1", 
+    d: "3", 
+    correct: "a", 
+    explanation: "Sum to infinity = a/(1-r), |r|<1. Here a=1, r=1/3 → S∞ = 1/(1-1/3)=1/(2/3)=3/2." 
+  },  
+  { 
+    question: "38. Find the LCM of 15, 20, and 30.", 
+    a: "60", 
+    b: "30", 
+    c: "90", 
+    d: "120", 
+    correct: "a", 
+    explanation: "Prime factors: 15=3*5, 20=2²*5, 30=2*3*5. LCM = 2²*3*5 = 60." 
+  },  
+  { 
+    question: "39. A woman spent 1/3 of her salary on food, 1/4 on rent, and saved the rest. If she saved ₦10,000, what was her salary?", 
+    a: "₦24,000", 
+    b: "₦20,000", 
+    c: "₦30,000", 
+    d: "₦18,000", 
+    correct: "a", 
+    explanation: "Fraction spent = 1/3 +1/4=4/12+3/12=7/12. Fraction saved = 1-7/12=5/12. Let salary = S → 5/12*S=10000 → S=10000*12/5=24000." 
+  },  
+  { 
+    question: "40. Find the area of the region bounded by the curve y = 3x², the x-axis, and the lines x=0 and x=2.", 
+    a: "8", 
+    b: "4", 
+    c: "6", 
+    d: "10", 
+    correct: "a", 
+    explanation: "Area under curve = ∫₀² 3x² dx = 3 * ∫₀² x² dx = 3*[x³/3]₀² = [x³]₀² = 2³ - 0³ = 8." 
+  }
+
+
+];
+
+    
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

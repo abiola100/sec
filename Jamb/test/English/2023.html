@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2023 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2023 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+     const quizData = [
+{
+  question: "1. It is important for universities to be independent so that they can",
+  a: "attract funds from industries",
+  b: "determine their goals",
+  c: "be left to expand without research",
+  d: "carry out effective research",
+  correct: "d",
+  section: "PASSAGE I (Questions 1–5)",
+  passage: "Read each passage carefully and answer the questions that follow:",
+  sp: "PASSAGE I:",
+  p: "The financing of the university will always be a vexatious problem not only because of the need for it to maintain a level of independence that allows for the thriving of intellectual pursuit but also for the size of funding that is required to maintain an acceptable level of infrastructure in a modern university. The experience of the Nigerian university in recent years has, in this regard, been almost alarming. The funding levels required constitute sufficient reasons for diversifying the sources. Even if government was in a position on its own to meet all of the university’s financial requirements, I consider it desirable that every effort be made to reduce such contribution in the interest of university autonomy. I also hold the view that the university should seek to become dependent, in a substantial way, on funds generated from within. In other words, the sources of funding of the university should be diversified as much as possible. Based on this principle, we can identify four sources — government, industry, students, and individual philanthropists. I must add quickly that each source has its own set of problems in its continuing interaction with the university, which ought to be addressed here. Of all the four major sources of financing university education mentioned above, contribution through fees from the students involves intricate issues of special concern. If government gives as an expression of its obligation to promote the general welfare of society, if industry gives in order to enhance its chances of procurement of needed human, information, and material resources, as well as enhance its social responsibility, if the general public gives as an indication of voluntary support for a worthy social cause, students (and by inference, their parents) should give in order to purchase an economic good for meeting their own felt need in the expectation that they will be satisfied with the product purchased. (Adapted from Onosode, G. O. *The Politics of Managing People, Prospects and Poverty: The Role of the University*; 1990 OAU Convocation).",
+  explanation: "The correct option is 'carry out effective research'. The passage emphasizes that universities need independence to thrive intellectually. Independence enables them to pursue research freely without undue interference from external bodies such as the government or industries."
+},
+{
+  question: "2. The writer advocates for multiple sources of university funding in order to",
+  a: "enhance university autonomy",
+  b: "reduce dependence on the movement",
+  c: "ensure that the numerous needs of the universities are met",
+  d: "maintain acceptable levels of infrastructural development",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'enhance university autonomy'. The writer argues that having multiple funding sources will make universities less dependent on government funds, thus strengthening their ability to operate freely and independently."
+},
+{
+  question: "3. The expression 'intricate issues of special concern' means",
+  a: "important policy statements",
+  b: "interwoven topics of significance",
+  c: "complex matters requiring careful thought",
+  d: "knotty problems that concern everybody",
+  correct: "c",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'complex matters requiring careful thought'. The phrase 'intricate issues of special concern' describes difficult and sensitive matters that need careful consideration and understanding."
+},
+{
+  question: "4. The word 'diversified', as used in the passage, means",
+  a: "differentiated",
+  b: "varied",
+  c: "diffused",
+  d: "widened",
+  correct: "d",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'widened'. In the context, 'diversified' refers to broadening or expanding the sources of university funding beyond a single source, such as government support."
+},
+{
+  question: "5. The source of university funding emphasized in the passage is",
+  a: "government",
+  b: "industry",
+  c: "general public",
+  d: "students",
+  correct: "d",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'students'. The passage focuses on the financial contributions of students and their parents, describing this as a source that involves intricate issues and is central to the discussion."
+},
+
+{
+  question: "6. In today’s society, few people at home need feel ...... from other people and ...... from the world about them.",
+  a: "estranged / cut off",
+  b: "discouraged / cut out",
+  c: "bad / cut away",
+  d: "intrigued / cut down",
+  correct: "a",
+  section: "PASSAGE II (Questions 6–15)",
+  passage: "The passage below has gaps numbered 6 to 15. Immediately following each gap four options are provided. Choose the most appropriate option for each gap.",
+  sp: "PASSAGE II:",
+  p: "In today’s society, few people at home need feel ......6...... [A. estranged B. discouraged C. bad D. intrigued] from other people and ......7...... [A. cut out B. cut off C. cut away D. cut down] from the world about them. Telephone, television, car, common social and educational ......8...... [A. interest B. associations C. interested D. escapades] with other parents all keep married couples in living ......9...... [A. contact B. contract C. activity D. together] with the rest of the community. If a person feels ......10...... [A. deprived B. isolated C. neglected D. cheated], it may be that he or she has allowed himself or herself to become so. The person who ......11...... [A. administers B. runs C. orders D. arranges] the home is the master of the immediate environment and is free to plan the daily ......12...... [A. chores B. timetable C. organization D. routine] to allow for time off, or for reading, or cultural or social activities, much more so than the worker in a factory or office. In fact, in the case of a full-time housewife and mother, if she uses her time to good effect, she could develop ......13...... [A. mentally B. physically C. economically D. intelligently] by reading or home study as well as enrich herself with the ameliorating experience denied to a working woman, namely loving daily contact with her children. ......14...... [A. Bearing B. Dressing up C. Washing up D. Bringing up] children is regarded by many people as a rewarding ......15...... [A. activity B. experience C. promotion D. engagement] and a labour of love.",
+  explanation: "The correct option is 'estranged / cut off'. The sentence means that people no longer need to feel lonely or disconnected from society, thanks to modern communication and technology."
+},
+{
+  question: "7. ...... from the world about them.",
+  a: "cut out",
+  b: "cut off",
+  c: "cut away",
+  d: "cut down",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'cut off'. The phrase 'cut off from the world' means being isolated or disconnected from other people or events."
+},
+{
+  question: "8. Common social and educational ...... with other parents all keep married couples in living contact with the rest of the community.",
+  a: "interest",
+  b: "associations",
+  c: "interested",
+  d: "escapades",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'associations'. The context refers to shared social or educational groups or activities that connect people within the community."
+},
+{
+  question: "9. Married couples in living ...... with the rest of the community.",
+  a: "contact",
+  b: "contract",
+  c: "activity",
+  d: "together",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'contact'. The phrase 'in living contact with the rest of the community' means maintaining active communication and social relationships."
+},
+{
+  question: "10. If a person feels ......, it may be that he or she has allowed himself or herself to become so.",
+  a: "deprived",
+  b: "isolated",
+  c: "neglected",
+  d: "cheated",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'isolated'. The sentence means that loneliness often results from one’s own withdrawal from social interactions."
+},
+{
+  question: "11. The person who ...... the home is the master of the immediate environment.",
+  a: "administers",
+  b: "runs",
+  c: "orders",
+  d: "arranges",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'runs'. The phrase 'runs the home' means managing or taking care of household responsibilities."
+},
+{
+  question: "12. The person is free to plan the daily ...... to allow for time off or social activities.",
+  a: "chores",
+  b: "timetable",
+  c: "organization",
+  d: "routine",
+  correct: "d",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'routine'. A routine refers to a regular pattern of daily activities that can be adjusted for personal needs."
+},
+{
+  question: "13. If she uses her time to good effect, she could develop ...... by reading or home study.",
+  a: "mentally",
+  b: "physically",
+  c: "economically",
+  d: "intelligently",
+  correct: "a",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'mentally'. Reading and studying at home help in mental development and intellectual growth."
+},
+{
+  question: "14. ...... children is regarded by many people as a rewarding activity.",
+  a: "Bearing",
+  b: "Dressing up",
+  c: "Washing up",
+  d: "Bringing up",
+  correct: "d",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'Bringing up'. The phrase 'bringing up children' means raising and caring for them until they are grown."
+},
+{
+  question: "15. Bringing up children is regarded by many people as a rewarding ...... and a labour of love.",
+  a: "activity",
+  b: "experience",
+  c: "promotion",
+  d: "engagement",
+  correct: "b",
+  section: "",
+  passage: "",
+  sp: "",
+  p: "",
+  explanation: "The correct option is 'experience'. The context suggests that raising children is fulfilling and emotionally enriching."
+},
+
+  {
+    question: "16. ...... is described as meddlesome in the story?",
+    a: "Salma",
+    b: "Bint",
+    c: "Ummi",
+    d: "Mallam Salihu",
+    correct: "d",
+    section: "The Life Changer (Questions 16–25)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Mallam Salihu is described as meddlesome because he involves himself in other people's affairs out of concern and curiosity, which is characteristic of his personality in the story."
+  },
+  {
+    question: "17. The full meaning of EMAL is",
+    a: "Exam hall",
+    b: "Email",
+    c: "Electronic malfunction",
+    d: "Examination malpractice",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "EMAL stands for Examination Malpractice, which refers to any illegal or unethical behaviour during examinations."
+  },
+  {
+    question: "18. What position is Bint in the family?",
+    a: "The last born",
+    b: "First born",
+    c: "Third child",
+    d: "Second child",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Bint is the last born in the family, as mentioned by Ummi in the story. She is the youngest and most playful child."
+  },
+  {
+    question: "19. In which examination was Salma caught cheating?",
+    a: "Moral ethics",
+    b: "Moral philosophy",
+    c: "Sociology of education",
+    d: "Philosophy of religion",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Salma was caught cheating during her Moral Philosophy examination, which led to her expulsion from the university."
+  },
+  {
+    question: "20. Which of the following best describes the story?",
+    a: "Didactic",
+    b: "Political",
+    c: "Apolitical",
+    d: "Amoral",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The story 'The Life Changer' is didactic because it teaches moral lessons about honesty, discipline, and the consequences of one's actions."
+  },
+  {
+    question: "21. Ummi is translated in Arabic as?",
+    a: "My muse",
+    b: "My mentor",
+    c: "My mother",
+    d: "My morning star",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "In Arabic, 'Ummi' means 'my mother', which fits her role in the novel as both a mother and narrator."
+  },
+  {
+    question: "22. The significance of Omar's admission is that it ......",
+    a: "Is a life changing experience",
+    b: "Begins the story telling",
+    c: "Is an insignia of community's appraisal",
+    d: "Is a mark of being a learned person",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Omar's admission into the university marks the beginning of the story and represents a major life-changing event for the family."
+  },
+  {
+    question: "23. Who has a flair for music?",
+    a: "Salma",
+    b: "Ada",
+    c: "Ngozi",
+    d: "Tomiwa",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Tomiwa is portrayed as the character with a strong interest and talent in music, often singing with passion."
+  },
+  {
+    question: "24. Talle was charged with?",
+    a: "Kidnapping and extortion",
+    b: "Murder",
+    c: "Kidnapping and robbery",
+    d: "Smuggling",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Talle was charged with kidnapping and extortion after being caught with a kidnapped boy and demanding ransom."
+  },
+  {
+    question: "25. The title of the head of the village of Lafayette is?",
+    a: "Hakimi",
+    b: "Mai Gari",
+    c: "Madaki",
+    d: "Maji",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The village head in Lafayette is called 'Hakimi', which is a Hausa title meaning 'ruler' or 'local chief'."
+  },
+
+  {
+    question: "26. The stadium had a capacity crowd in spite of the weather",
+    a: "The weather favoured the crowd at the stadium",
+    b: "The crowd defied the weather to fill the stadium",
+    c: "The stadium was not filled because of the weather",
+    d: "The crowd loved the weather at the stadium",
+    correct: "b",
+    section: "Sentence Interpretation (26–30)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'in spite of the weather' means that the weather was bad, but the crowd still filled the stadium. Therefore, the crowd defied the weather."
+  },
+  {
+    question: "27. Imona could not have attended lectures yesterday",
+    a: "It was possible that Imona attended lecture yesterday",
+    b: "It was possible that Imona did not attend lectures yesterday",
+    c: "It was impossible that Imona attended lectures yesterday",
+    d: "It was impossible that Imona did not attend lecture yesterday",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'could not have' expresses impossibility. So, it means that it was impossible that Imona attended lectures yesterday."
+  },
+  {
+    question: "28. The conference is biennial",
+    a: "The conference is held twice every year",
+    b: "The conference is held twice in two years",
+    c: "The conference is held once every other year",
+    d: "The conference lasts for two years",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'biennial' means that something happens once every two years. Therefore, the correct meaning is 'once every other year'."
+  },
+  {
+    question: "29. Only two ministers survived the recent cabinet reshuffle",
+    a: "In the recent changes in government, only two ministers were sacked",
+    b: "In the recent changes in government, all but two ministers remained alive",
+    c: "In recent changes in government, all but two ministers retained their posts",
+    d: "In recent changes in government, all but two ministers were sacked",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'only two ministers survived' means that all other ministers were removed. Therefore, all but two ministers were sacked."
+  },
+  {
+    question: "30. Bassey is as hard as nails",
+    a: "Bassey is very strong",
+    b: "Bassey is very brave",
+    c: "Bassey is determined",
+    d: "Bassey is unsympathetic",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The idiom 'as hard as nails' means that a person is tough and unsympathetic. Therefore, Bassey is unsympathetic."
+  },
+  {
+    question: "31. He gave a painstaking account of his encounter with the ghost of his father",
+    a: "Sordid",
+    b: "Fearful",
+    c: "Half-hearted",
+    d: "Tender-hearted",
+    correct: "c",
+    section: "Antonyms (31–40)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'painstaking' means 'showing great care and thoroughness'. Its opposite is 'half-hearted', which means 'showing little enthusiasm or effort'."
+  },
+  {
+    question: "32. Bala was put off by La’s coquettish behaviour towards him",
+    a: "Unfriendly advances",
+    b: "Inviting and friendly advances",
+    c: "Quarrelsome attitude",
+    d: "Interesting attitude",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'coquettish' means 'flirtatious'. Its opposite is 'unfriendly advances', meaning showing no interest or affection."
+  },
+  {
+    question: "33. Since mortality is the lot of man, argued the preacher, we must all accept death with equanimity",
+    a: "Concern",
+    b: "Uncertainty",
+    c: "Serenity",
+    d: "Anxiety",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'equanimity' means 'calmness or composure'. Its opposite is 'anxiety', which means 'nervousness or worry'."
+  },
+  {
+    question: "34. We admire the minister's passionate and dynamic characteristics",
+    a: "Cruel and passive",
+    b: "Kind and forceful",
+    c: "Passive and charmless",
+    d: "Charmless and cruel",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The antonyms of 'passionate' and 'dynamic' are 'passive' and 'charmless'. Therefore, the correct option is 'passive and charmless'."
+  },
+  {
+    question: "35. I was advised to stay away from cities that are ravaged by crime",
+    a: "Spoilt by",
+    b: "Free from",
+    c: "Suffering from",
+    d: "Having",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'ravaged by' means 'destroyed or damaged by'. The opposite of that is 'free from'."
+  },
+  {
+    question: "36. You can use lethal means if necessary to stop dangerous characters from molesting innocent citizens",
+    a: "Fatal",
+    b: "Cruel",
+    c: "Harmless",
+    d: "Soft",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'lethal' means 'deadly'. Its antonym is 'harmless', which means 'not dangerous'."
+  },
+  {
+    question: "37. His intention was not actually to punish the villagers, and in any case he is now making moves to pacify them",
+    a: "Placate",
+    b: "Ridicule",
+    c: "Appease",
+    d: "Annoy",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'pacify' means 'to calm or appease'. Its opposite is 'annoy', which means 'to make angry or irritated'."
+  },
+  {
+    question: "38. If you are really keen on immediate results, you just have to adopt his pragmatic approach",
+    a: "Practical",
+    b: "Unrealistic",
+    c: "Opportunistic",
+    d: "Sensible",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'pragmatic' means 'practical and realistic'. Its antonym is 'unrealistic'."
+  },
+  {
+    question: "39. My friend was reduced to beggary by various ill-advised business deals",
+    a: "Affluence",
+    b: "Penury",
+    c: "Influence",
+    d: "Poverty",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'beggary' means 'extreme poverty'. Its opposite is 'affluence', which means 'wealth'."
+  },
+  {
+    question: "40. Measures were taken to authenticate the number of the booklets received",
+    a: "Reaffirm",
+    b: "Discredit",
+    c: "Discountenance",
+    d: "Count",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'authenticate' means 'to prove something is genuine or real'. Its opposite is 'discredit', which means 'to cast doubt or deny truth'."
+  },
+
+  {
+    question: "41. Adebayo’s plans for the future are in the air",
+    a: "Suspended",
+    b: "Uncertain",
+    c: "Empty",
+    d: "Floating",
+    correct: "b",
+    section: "Synonyms (41–51)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The idiom 'in the air' means that something is uncertain or undecided. Therefore, 'uncertain' is the correct synonym."
+  },
+  {
+    question: "42. The group of performers thrilled the audience with its peculiar choreography",
+    a: "Form of dancing",
+    b: "Art of theatrics",
+    c: "Type of costuming",
+    d: "Mode of singing",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'choreography' means 'the art of designing and arranging dance movements'. Therefore, the correct synonym is 'form of dancing'."
+  },
+  {
+    question: "43. Our local paper is noted for its incisive editorials on local politics",
+    a: "Sarcastic",
+    b: "Penetrating",
+    c: "Decisive",
+    d: "Destructive",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'incisive' means 'sharp, clear, and direct in thought or expression'. The synonym is 'penetrating'."
+  },
+  {
+    question: "44. The criminal did not bat an eyelid when the judge pronounced the sentence",
+    a: "Displayed no understanding whatsoever",
+    b: "Did not shed a single tear",
+    c: "Moved none of his eyelids",
+    d: "Showed no emotion or surprise",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The idiom 'not bat an eyelid' means 'to show no sign of surprise, emotion, or fear'. Therefore, the correct meaning is 'showed no emotion or surprise'."
+  },
+  {
+    question: "45. The rally was attended only by people who were apolitical",
+    a: "Full of political fervour",
+    b: "Antagonistic to politicians",
+    c: "New-breed politicians",
+    d: "Not interested in politics",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'apolitical' means 'not interested or involved in politics'."
+  },
+  {
+    question: "46. Smiling broadly, she explained why she always took exception to being referred to as his wife",
+    a: "Objected to",
+    b: "Preferred very much",
+    c: "Felt specially honoured by",
+    d: "Liked nothing except",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'to take exception to' means 'to object to or disagree with something'."
+  },
+  {
+    question: "47. In those days, an ordinary school drop-out would come around putting on airs",
+    a: "Trying to impress people",
+    b: "Trying to oppress people",
+    c: "Wearing flashy clothes",
+    d: "Dressed in light materials",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The idiom 'putting on airs' means 'behaving as if one is better or more important than others'. In essence, it means 'trying to impress people'."
+  },
+  {
+    question: "48. Many Nigerians have inured themselves to hardship",
+    a: "Subjected",
+    b: "Submitted",
+    c: "Accustomed",
+    d: "Endeared",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'inured to' means 'accustomed to something unpleasant'. Hence, the correct synonym is 'accustomed'."
+  },
+  {
+    question: "49. There are many venal judges in our law courts today",
+    a: "Qualified",
+    b: "Professional",
+    c: "Corrupt",
+    d: "Honest",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'venal' means 'corrupt or open to bribery'."
+  },
+  {
+    question: "50. He is bound to expose himself by his nefarious activities",
+    a: "Kind",
+    b: "Disreputable",
+    c: "Despicable",
+    d: "Nocturnal",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'nefarious' means 'wicked or evil'. Its closest synonym is 'despicable', meaning 'morally reprehensible or shameful'."
+  },
+  {
+    question: "51. In this house, children are supposed to be in bed by ten o'clock",
+    a: "Just before",
+    b: "Not before",
+    c: "About",
+    d: "Not later than",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'by ten o’clock' means 'not later than ten o’clock'. Therefore, the correct option is 'not later than'."
+  },
+ 
+  {
+    question: "52. Genealogy",
+    a: "genealOGY",
+    b: "geneAlogy",
+    c: "geNEAlogy",
+    d: "GeneALogy",
+    correct: "b",
+    section: "Stress Patterns (52–60)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct stress pattern is geneAlogy, with the stress on the second syllable (A). The word means the study of family history and lineage."
+  },
+  {
+    question: "53. Catholicism",
+    a: "caTHolicism",
+    b: "cathOlicism",
+    c: "CAtholicism",
+    d: "catholiCIsm",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct stress pattern is catholiCIsm, with the stress on the third syllable (CI). This is consistent with how multi-syllabic words ending in '-ism' are stressed."
+  },
+  {
+    question: "54. Choose the option that has a different stress pattern",
+    a: "Ability",
+    b: "Quadruplicate",
+    c: "Registration",
+    d: "Revivalist",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'Registration' has its stress on the third syllable, while the others have their stress on the first. Therefore, 'Registration' has a different stress pattern."
+  },
+  {
+    question: "55. Choose the option that has a different stress pattern",
+    a: "Competent",
+    b: "Represent",
+    c: "Syllables",
+    d: "Quality",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The stress in 'Represent' falls on the last syllable, while in the other words the stress is on the first syllable. Therefore, 'Represent' has a different stress pattern."
+  },
+  {
+    question: "56. Apparent",
+    a: "Arrested",
+    b: "Telephone",
+    c: "Paragraph",
+    d: "Appetite",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The stress in 'Apparent' falls on the second syllable (aPPA-rent), just like in 'Arrested'. Hence, the correct matching option is 'Arrested'."
+  },
+  {
+    question: "57. Unfair",
+    a: "Insight",
+    b: "Towards",
+    c: "First class",
+    d: "Instant",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Both 'Unfair' and 'Towards' are stressed on the second syllable. Therefore, the correct answer is 'Towards'."
+  },
+  {
+    question: "58. Dovetail",
+    a: "Proviso",
+    b: "Simplicity",
+    c: "Jargon",
+    d: "Psychiatry",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The stress in 'Dovetail' falls on the first syllable, just like in 'Jargon'. The others have different stress positions."
+  },
+  {
+    question: "59. Choose the option that has the stress on the first syllable",
+    a: "Insult (noun)",
+    b: "Prepare",
+    c: "Provoke",
+    d: "Pronounce",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "As a noun, 'Insult' has the stress on the first syllable ('INsult'), while as a verb it is on the second. Therefore, 'Insult (noun)' is correct."
+  },
+  {
+    question: "60. Choose the option that has the stress on the first syllable",
+    a: "Frequent (verb)",
+    b: "Mature",
+    c: "Madam",
+    d: "Convict (verb)",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'Madam' has its stress on the first syllable ('MA-dam'). The others are stressed on the second syllable. Hence, 'Madam' is correct."
+  }
+
+
+
+
+
+
+
+
+];
+
+    
+   
+    
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

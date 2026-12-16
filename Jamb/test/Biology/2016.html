@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Biology.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2016  JAMB: BIOLOGY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2016 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   
+   
+    
+   const quizData = [
+  { question: "1. The structure in the cell that controls heredity is the?", a: "Nucleus", b: "Mitochondrion", c: "Lysosome", d: "Ribosome", correct: "a", explanation: "The nucleus has the cell's genetic material called DNA. This DNA carries information that controls all cell activities and heredity." },
+
+  { question: "2. Which of the following is a primary consumer in a food chain?", a: "Grass", b: "Hawk", c: "Grasshopper", d: "Fungus", correct: "c", explanation: "Primary consumers are animals that eat plants directly. A grasshopper eats grass, so it is a primary consumer." },
+
+  { question: "3. The process by which plants make their own food using sunlight is known as?", a: "Respiration", b: "Photosynthesis", c: "Transpiration", d: "Digestion", correct: "b", explanation: "Photosynthesis is the process where plants use sunlight, carbon dioxide, and water to make food (glucose) and oxygen." },
+
+  { question: "4. In humans, the male sex hormone is produced by the?", a: "Testes", b: "Ovary", c: "Pituitary gland", d: "Adrenal gland", correct: "a", explanation: "The testes are the male reproductive organs that produce the hormone testosterone and sperm cells." },
+
+  { question: "5. Which of the following is a method of asexual reproduction?", a: "Fertilization", b: "Pollination", c: "Budding", d: "Meiosis", correct: "c", explanation: "Budding is a type of asexual reproduction where a new organism grows from the body of the parent." },
+
+  { question: "6. The blood vessel that carries oxygenated blood from the lungs to the heart is the?", a: "Pulmonary artery", b: "Pulmonary vein", c: "Aorta", d: "Vena cava", correct: "b", explanation: "The pulmonary vein carries oxygen-rich blood from the lungs to the heart. It is the only vein that carries oxygenated blood." },
+
+  { question: "7. In the nitrogen cycle, the conversion of nitrates to gaseous nitrogen is called?", a: "Nitrogen fixation", b: "Nitrification", c: "Denitrification", d: "Ammonification", correct: "c", explanation: "Denitrification is the process where bacteria change nitrates into nitrogen gas, which goes back into the air." },
+
+  { question: "8. Which of the following is a characteristic of mammals?", a: "Lay eggs", b: "Have feathers", c: "Possess mammary glands", d: "Cold-blooded", correct: "c", explanation: "Mammals have mammary glands that produce milk to feed their young ones. This is a special feature of mammals." },
+
+  { question: "9. The part of the flower that develops into the fruit after fertilization is the?", a: "Ovule", b: "Ovary", c: "Style", d: "Stigma", correct: "b", explanation: "After fertilization, the ovary of the flower becomes the fruit, and the ovules inside it become the seeds." },
+
+  { question: "10. The process by which plants lose water vapor to the atmosphere is called?", a: "Evaporation", b: "Respiration", c: "Transpiration", d: "Guttation", correct: "c", explanation: "Transpiration is the process where plants lose water vapor through small openings called stomata on their leaves." },
+
+  { question: "11. The part of the mammalian brain responsible for controlling balance and coordination is the?", a: "Cerebrum", b: "Cerebellum", c: "Medulla oblongata", d: "Hypothalamus", correct: "b", explanation: "The cerebellum helps in balance and movement. It makes sure that the body’s movements are smooth and coordinated." },
+
+  { question: "12. Which of the following is an example of a parasitic relationship?", a: "Bee and flower", b: "Tapeworm and human", c: "Nitrogen-fixing bacteria and legume", d: "Shark and remora fish", correct: "b", explanation: "A tapeworm lives inside a human body and takes food from it. The tapeworm benefits but the human is harmed, so it is parasitism." },
+
+  { question: "13. In plants, the tissue responsible for transporting water and minerals from roots to leaves is the?", a: "Phloem", b: "Xylem", c: "Cambium", d: "Epidermis", correct: "b", explanation: "Xylem carries water and minerals from the roots to the leaves of a plant." },
+
+  { question: "14. The process by which white blood cells engulf and destroy harmful microorganisms is called?", a: "Phagocytosis", b: "Osmosis", c: "Dialysis", d: "Plasmolysis", correct: "a", explanation: "Phagocytosis happens when white blood cells eat and destroy germs like bacteria." },
+
+  { question: "15. Which of the following is a characteristic of the class Insecta?", a: "Two pairs of antennae", b: "Four pairs of legs", c: "Three body segments", d: "Presence of wings in all species", correct: "c", explanation: "Insects have three body parts: the head, thorax, and abdomen. They also have one pair of antennae and six legs." },
+
+  { question: "16. In genetics, the term used to describe the physical appearance of an organism is?", a: "Genotype", b: "Phenotype", c: "Allele", d: "Chromosome", correct: "b", explanation: "Phenotype means the way an organism looks, like height, color, or shape. It depends on genes and the environment." },
+
+  { question: "17. The organ in the human body that produces insulin is the?", a: "Liver", b: "Pancreas", c: "Kidney", d: "Gall bladder", correct: "b", explanation: "The pancreas makes insulin, which helps to control the amount of sugar in the blood." },
+
+  { question: "18. Which of the following is a method of conserving natural resources?", a: "Deforestation", b: "Establishing national parks", c: "Industrial pollution", d: "Overgrazing", correct: "b", explanation: "Creating national parks helps to protect animals and plants and keeps the environment safe." },
+
+  { question: "19. The part of the eye that controls the amount of light entering is the?", a: "Retina", b: "Cornea", c: "Lens", d: "Iris", correct: "d", explanation: "The iris controls how much light enters the eye by making the pupil larger or smaller." },
+
+  { question: "20. In an ecosystem, organisms that break down dead plants and animals are called?", a: "Producers", b: "Consumers", c: "Decomposers", d: "Scavengers", correct: "c", explanation: "Decomposers like bacteria and fungi break down dead things and return nutrients to the soil." },
+
+  { question: "21. The process by which fruits develop without fertilization is called?", a: "Parthenogenesis", b: "Parthenocarpy", c: "Vegetative propagation", d: "Germination", correct: "b", explanation: "Parthenocarpy means fruits grow without fertilization. It produces seedless fruits like bananas." },
+
+  { question: "22. Which of the following blood vessels carries deoxygenated blood?", a: "Pulmonary artery", b: "Aorta", c: "Pulmonary vein", d: "Coronary artery", correct: "a", explanation: "The pulmonary artery carries blood without oxygen from the heart to the lungs to get oxygen." },
+
+  { question: "23. In plants, the response to light stimulus is known as?", a: "Geotropism", b: "Phototropism", c: "Hydrotropism", d: "Thigmotropism", correct: "b", explanation: "Phototropism means plants grow toward light. It helps them to get more sunlight for photosynthesis." },
+
+  { question: "24. The number of chromosomes in human gametes is?", a: "46", b: "23", c: "44", d: "22", correct: "b", explanation: "Human gametes like sperm and egg have 23 chromosomes each. When they join, the new cell has 46." },
+
+  { question: "25. Which of the following is an example of continuous variation in humans?", a: "Blood groups", b: "Tongue rolling", c: "Height", d: "Sex determination", correct: "c", explanation: "Height shows continuous variation because people have many different heights, not just one or two types." },
+
+  { question: "26. The organ responsible for filtering blood and removing waste products in mammals is the?", a: "Liver", b: "Heart", c: "Kidney", d: "Lung", correct: "c", explanation: "The kidneys clean the blood by removing waste and extra water, which become urine." },
+
+  { question: "27. In a DNA molecule, the base that pairs with Guanine is?", a: "Adenine", b: "Thymine", c: "Cytosine", d: "Uracil", correct: "c", explanation: "In DNA, Guanine always pairs with Cytosine. Adenine pairs with Thymine." },
+
+  { question: "28. Which of the following is a characteristic of amphibians?", a: "Dry scaly skin", b: "Constant body temperature", c: "Gills throughout life", d: "Moist permeable skin", correct: "d", explanation: "Amphibians like frogs have moist skin that allows air to pass through for breathing." },
+
+  { question: "29. The part of the flower that receives pollen grains during pollination is the?", a: "Anther", b: "Stigma", c: "Style", d: "Ovary", correct: "b", explanation: "The stigma is the sticky part that catches pollen during pollination." },
+
+  { question: "30. The process by which plants respond to gravity is called?", a: "Phototropism", b: "Geotropism", c: "Hydrotropism", d: "Thigmotropism", correct: "b", explanation: "Geotropism means growth in response to gravity. Roots grow down and stems grow up." },
+
+  { question: "31. The structure in a plant cell that contains chlorophyll and is the site of photosynthesis is the?", a: "Mitochondrion", b: "Nucleus", c: "Chloroplast", d: "Vacuole", correct: "c", explanation: "Chloroplasts have chlorophyll that traps sunlight for photosynthesis." },
+
+  { question: "32. Which of the following is a primary source of energy in an ecosystem?", a: "Nutrients from the soil", b: "Heat from the earth's core", c: "The sun", d: "Chemical energy from respiration", correct: "c", explanation: "The sun gives energy to plants, which start the food chain in every ecosystem." },
+
+  { question: "33. The process by which a red blood cell swells and may burst when placed in a hypotonic solution is called?", a: "Plasmolysis", b: "Crenation", c: "Haemolysis", d: "Turgidity", correct: "c", explanation: "Haemolysis happens when too much water enters a red blood cell, causing it to burst." },
+
+  { question: "34. In mammals, the exchange of gases between the blood and body cells occurs in the?", a: "Alveoli", b: "Bronchi", c: "Capillaries", d: "Arteries", correct: "c", explanation: "Capillaries are tiny blood vessels where oxygen goes into body cells and carbon dioxide leaves them." },
+
+  { question: "35. Which of the following is a method of asexual reproduction in plants?", a: "Pollination", b: "Fertilization", c: "Budding", d: "Seed formation", correct: "c", explanation: "In budding, a new plant grows from a small part of the parent plant without seeds." },
+
+  { question: "36. The hormone responsible for the development of male secondary sexual characteristics is?", a: "Estrogen", b: "Progesterone", c: "Testosterone", d: "Insulin", correct: "c", explanation: "Testosterone helps in the growth of male features such as a deep voice, beards, and muscles." },
+
+  { question: "37. In the nitrogen cycle, the conversion of atmospheric nitrogen into ammonia is called?", a: "Denitrification", b: "Nitrification", c: "Nitrogen fixation", d: "Ammonification", correct: "c", explanation: "Nitrogen fixation happens when bacteria change nitrogen gas from the air into ammonia for plants to use." },
+
+  { question: "38. Which of the following is a function of the mammalian skeleton?", a: "Production of hormones", b: "Storage of vitamins", c: "Protection of internal organs", d: "Digestion of food", correct: "c", explanation: "The skeleton protects important organs like the brain, heart, and lungs." },
+
+  { question: "39. The part of a seed that develops into the shoot system is the?", a: "Radicle", b: "Plumule", c: "Cotyledon", d: "Testa", correct: "b", explanation: "The plumule grows upward to form the stem and leaves of a new plant." },
+
+  { question: "40. The type of fruit that develops from a single flower with multiple pistils fused together is a/an?", a: "Aggregate fruit", b: "Multiple fruit", c: "Simple fruit", d: "Accessory fruit", correct: "c", explanation: "A simple fruit comes from one ovary of a flower. Examples are tomatoes and oranges." }
+];
+
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

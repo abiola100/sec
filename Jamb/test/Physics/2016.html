@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2016  JAMB: PHYSICS</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2016 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   const quizData = [
+    { 
+        question: "1. What happens to a water pool on a day when the humidity of the air is very low?", 
+        a: "Temperature decreases", 
+        b: "Slow evaporation", 
+        c: "Temperature increases", 
+        d: "Rapid evaporation", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "When the air has very low humidity, it is dry and can take in a lot of water vapor. This makes the water in the pool evaporate faster than usual, which is why evaporation is rapid on dry days."
+    },
+    { 
+        question: "2. A satellite moves in a circular orbit of radius 4R around the Earth. The acceleration of the satellite in terms of g is:", 
+        a: "g/16", 
+        b: "g/4", 
+        c: "4g", 
+        d: "16g", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The acceleration of a satellite is given by a = GM/r². If the orbit radius increases four times, the acceleration decreases by 16 times (because it is inversely proportional to the square of the radius), so it becomes g/16."
+    },
+    { 
+        question: "3. Which of the following is not an electromagnetic radiation?", 
+        a: "X-ray", 
+        b: "Radio waves", 
+        c: "Sunlight", 
+        d: "Sound waves", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Electromagnetic waves include X-rays, radio waves, and sunlight because they can travel through empty space without a medium. Sound waves cannot travel through a vacuum and require a material medium, so they are not electromagnetic waves."
+    },
+    { 
+        question: "4. A charged particle is moving in a uniform magnetic field. If the direction of motion of the charged particle is parallel to the magnetic field, the path of the charge will:", 
+        a: "Be a straight line", 
+        b: "Curve inwards", 
+        c: "Be a parabola", 
+        d: "Curve outwards", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The magnetic force on a moving charge depends on the angle between the velocity and the magnetic field. If the particle moves parallel to the field, the force is zero, so the particle continues in a straight line."
+    },
+    { 
+        question: "5. Which of the following forms of energy can directly be converted to light energy?", 
+        a: "Chemical energy", 
+        b: "Sound energy", 
+        c: "Electrical energy", 
+        d: "All of the above", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Chemical energy (like in burning fuel), electrical energy (like in light bulbs), and even some sound energy (in special cases like sonoluminescence) can be converted into light energy. Therefore, all the listed forms can produce light."
+    },
+    { 
+        question: "6. If the distance between the object and the pinhole of a pinhole camera is reduced by half, the size of the image of the object:", 
+        a: "Is quadrupled", 
+        b: "Is halved", 
+        c: "Remains the same", 
+        d: "Becomes zero", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "In a pinhole camera, the size of the image is proportional to the distance of the object from the pinhole. If the object distance is reduced by half, the image size also becomes half of its original size."
+    },
+    { 
+        question: "7. Under which of the following conditions do gases conduct electricity?", 
+        a: "High pressure and low potential difference", 
+        b: "Low pressure and high potential difference", 
+        c: "Low pressure and low potential difference", 
+        d: "High pressure and high potential difference", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Gases conduct electricity when electrons can move freely. At low pressure, there are fewer gas particles, so it is easier to ionize them. A high potential difference gives enough energy to ionize the gas, allowing conduction."
+    },
+    { 
+        question: "8. Dispersion occurs when white light passes through a glass prism because of the:", 
+        a: "Defects in the glass", 
+        b: "High density of the glass", 
+        c: "Different speeds of the colours in the glass", 
+        d: "Different hidden colours in the light", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "White light is made up of different colors. Each color travels at a different speed in glass, causing them to bend at different angles. This separation of colors is called dispersion."
+    },
+    { 
+        question: "9. The refractive index of a medium is defined as the ratio of the speed of light in:", 
+        a: "Vacuum to the speed of light in the medium", 
+        b: "Medium to the speed of light in vacuum", 
+        c: "Air to the speed of light in the medium", 
+        d: "Medium to the speed of sound in the medium", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The refractive index is calculated by dividing the speed of light in vacuum (c) by the speed of light in the medium (v). It tells us how much the light slows down in that medium."
+    },
+    { 
+        question: "10. The focal length of a concave mirror is 10 cm. What is its magnifying power when the object is placed at 20 cm?", 
+        a: "1", 
+        b: "2", 
+        c: "3", 
+        d: "4", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Using the mirror formula 1/f = 1/u + 1/v with f = 10 cm and u = 20 cm, the image distance v is 20 cm. Magnification M = v/u = 20/10 = 2, so the magnifying power is 2."
+    },
+    { 
+        question: "11. Which of the following is not a form of energy?", 
+        a: "Kinetic energy", 
+        b: "Potential energy", 
+        c: "Thermal energy", 
+        d: "Time", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Kinetic, potential, and thermal energies are all forms of energy because they can do work. Time is not a form of energy; it is a measure of how events progress."
+    },
+    { 
+        question: "12. The principle of conservation of energy states that:", 
+        a: "Energy cannot be created or destroyed", 
+        b: "Energy can be created but not destroyed", 
+        c: "Energy can be destroyed but not created", 
+        d: "Energy can be neither created nor destroyed", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The total energy in a closed system stays constant. Energy can change forms, like from potential to kinetic, but the total amount cannot appear from nothing or vanish."
+    },
+    { 
+        question: "13. The resistance of a conductor depends on:", 
+        a: "Length of the conductor only", 
+        b: "Cross-sectional area only", 
+        c: "Material of the conductor only", 
+        d: "All of the above", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Resistance depends on three factors: the length (longer wires have more resistance), the thickness (thicker wires have less resistance), and the material (some materials resist electricity more than others)."
+    },
+    { 
+        question: "14. The rate of change of momentum is equal to:", 
+        a: "Force", 
+        b: "Mass", 
+        c: "Velocity", 
+        d: "Acceleration", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Momentum is mass times velocity. Force is defined as the change in momentum per unit time, so when momentum changes, the force applied equals that rate of change."
+    },
+    { 
+        question: "15. Which of the following is a vector quantity?", 
+        a: "Speed", 
+        b: "Distance", 
+        c: "Displacement", 
+        d: "Time", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Vector quantities have both magnitude and direction. Displacement tells us not just how far but also in which direction an object moved, so it is a vector."
+    },
+    { 
+        question: "16. The frequency of a wave is defined as:", 
+        a: "The number of complete oscillations per unit time", 
+        b: "The distance between two successive crests", 
+        c: "The time taken for one complete oscillation", 
+        d: "The amplitude of the wave", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Frequency tells us how many complete wave cycles occur in one second. It measures how fast a wave vibrates, so it is the number of oscillations per unit time."
+    },
+    { 
+        question: "17. The SI unit of frequency is the:", 
+        a: "Hertz", 
+        b: "Decibel", 
+        c: "Newton", 
+        d: "Joule", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Frequency is measured in hertz (Hz), which represents one complete oscillation per second. Other units like decibel, Newton, and Joule measure sound level, force, and energy, respectively."
+    },
+    { 
+        question: "18. The speed of light in a vacuum is approximately:", 
+        a: "3 × 10⁸ m/s", 
+        b: "3 × 10⁶ m/s", 
+        c: "3 × 10⁴ m/s", 
+        d: "3 × 10² m/s", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The speed of light in vacuum is about 300,000,000 meters per second, or 3 × 10⁸ m/s. This is a fundamental constant of nature and is the fastest speed possible in the universe."
+    },
+    { 
+        question: "19. The bending of light as it passes from one medium to another is called:", 
+        a: "Reflection", 
+        b: "Refraction", 
+        c: "Diffraction", 
+        d: "Dispersion", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Refraction is the bending of light when it passes from one medium to another, like from air to water. The change in speed of light in different media causes the bending."
+    },
+    { 
+        question: "20. The pitch of a sound can be increased by:", 
+        a: "Decreasing the loudness", 
+        b: "Increasing the intensity", 
+        c: "Increasing the frequency", 
+        d: "Decreasing the intensity", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Pitch is how high or low a sound seems. Increasing the frequency of vibrations makes the sound higher in pitch, while decreasing frequency makes it lower."
+    },
+   
+    { 
+        question: "21. One of the features of the fission process is:", 
+        a: "It leads to chain reaction", 
+        b: "It releases a large amount of energy", 
+        c: "It produces radioactive waste", 
+        d: "All of the above", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Nuclear fission is the splitting of a heavy nucleus into smaller nuclei. It produces a lot of energy, can trigger a chain reaction where more nuclei split, and creates radioactive waste, so all options are correct."
+    },
+    { 
+        question: "22. The half-life of a radioactive substance is the time taken for:", 
+        a: "Half of the substance to decay", 
+        b: "All of the substance to decay", 
+        c: "The substance to reach equilibrium", 
+        d: "The substance to become stable", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Half-life is the time it takes for half of the radioactive atoms in a sample to decay into another substance. The rest of the sample remains undecayed at that time."
+    },
+    { 
+        question: "23. Which of the following is a characteristic of a concave lens?", 
+        a: "It converges light rays", 
+        b: "It diverges light rays", 
+        c: "It forms real images only", 
+        d: "It forms virtual images only", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A concave lens is thinner at the center and thicker at the edges. It spreads out light rays that pass through it, which is called divergence."
+    },
+    { 
+        question: "24. The focal length of a lens is the distance from the lens to the:", 
+        a: "Object", 
+        b: "Image", 
+        c: "Principal focus", 
+        d: "Optical centre", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The focal length is the distance between the lens and its principal focus, where parallel light rays either converge (convex) or appear to diverge (concave)."
+    },
+    { 
+        question: "25. The magnification produced by a lens is given by the ratio of:", 
+        a: "Image size to object size", 
+        b: "Object size to image size", 
+        c: "Image distance to object distance", 
+        d: "Object distance to image distance", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Magnification tells us how big or small the image is compared to the object. It is calculated as the size of the image divided by the size of the object."
+    },
+    { 
+        question: "26. A body is said to be in equilibrium if:", 
+        a: "The net force acting on it is zero", 
+        b: "The net torque acting on it is zero", 
+        c: "Both A and B", 
+        d: "None of the above", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "For a body to be in equilibrium, it must not move or rotate. This happens only if the total forces (translational) and total torques (rotational) on it are zero."
+    },
+    { 
+        question: "27. The period of a simple pendulum depends on:", 
+        a: "Length of the pendulum only", 
+        b: "Mass of the bob only", 
+        c: "Length of the pendulum and acceleration due to gravity", 
+        d: "Amplitude of oscillation", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The period T = 2π√(L/g), where L is the length and g is gravity. The mass of the bob and amplitude (for small swings) do not affect the period."
+    },
+    { 
+        question: "28. The resistance of a conductor depends on:", 
+        a: "Length of the conductor only", 
+        b: "Cross-sectional area only", 
+        c: "Material of the conductor only", 
+        d: "All of the above", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Resistance increases with length, decreases with thickness, and depends on the type of material. Therefore, all factors affect resistance."
+    },
+    { 
+        question: "29. The rate of change of momentum is equal to:", 
+        a: "Force", 
+        b: "Mass", 
+        c: "Velocity", 
+        d: "Acceleration", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Force is defined as the rate of change of momentum. Momentum is mass times velocity, so any change in momentum over time results in a force."
+    },
+    { 
+        question: "30. Which of the following is a vector quantity?", 
+        a: "Speed", 
+        b: "Distance", 
+        c: "Displacement", 
+        d: "Time", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Displacement has both magnitude and direction, making it a vector. Speed and distance are scalar quantities, and time is also scalar."
+    },
+    { 
+        question: "31. The speed of sound in air at 0°C is approximately:", 
+        a: "331 m/s", 
+        b: "300 m/s", 
+        c: "340 m/s", 
+        d: "360 m/s", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The speed of sound in air at 0°C is about 331 meters per second. This value increases with temperature because sound travels faster in warmer air."
+    },
+    { 
+        question: "32. Which of the following is a form of energy conversion in electric bulbs?", 
+        a: "Electrical to light", 
+        b: "Thermal to chemical", 
+        c: "Kinetic to potential", 
+        d: "Sound to electrical", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Electric bulbs convert electrical energy into light energy. Some energy is also converted to heat, but the main purpose is to produce light."
+    },
+    { 
+        question: "33. Which quantity remains constant for a satellite in circular orbit?", 
+        a: "Speed", 
+        b: "Acceleration", 
+        c: "Potential energy", 
+        d: "Kinetic energy", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "In a circular orbit, the speed of the satellite remains constant, but the direction changes. Acceleration changes direction, potential and kinetic energies can vary slightly depending on orbit type."
+    },
+    { 
+        question: "34. The SI unit of electric current is:", 
+        a: "Volt", 
+        b: "Ampere", 
+        c: "Ohm", 
+        d: "Coulomb", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Electric current measures the flow of charge per second. The unit of current is Ampere (A). Volt measures potential, Ohm measures resistance, Coulomb measures charge."
+    },
+    { 
+        question: "35. Which of the following waves is longitudinal?", 
+        a: "Light", 
+        b: "Sound", 
+        c: "Water surface wave", 
+        d: "All of the above", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "In longitudinal waves, the particles vibrate along the direction of wave propagation. Sound waves in air are longitudinal, while light is transverse, and water waves are a combination."
+    },
+    { 
+        question: "36. The energy stored in a stretched spring is called:", 
+        a: "Kinetic energy", 
+        b: "Elastic potential energy", 
+        c: "Gravitational potential energy", 
+        d: "Thermal energy", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "A stretched or compressed spring stores energy in it due to its deformation. This energy is called elastic potential energy because it depends on the elasticity of the material."
+    },
+    { 
+        question: "37. The total energy of a freely falling object is:", 
+        a: "Constant", 
+        b: "Increasing", 
+        c: "Decreasing", 
+        d: "Zero", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The total energy (kinetic + potential) of a freely falling object remains constant if we ignore air resistance. Potential energy converts to kinetic energy, keeping total energy the same."
+    },
+    { 
+        question: "38. Which of the following is true about concave mirrors?", 
+        a: "They always produce virtual images", 
+        b: "They can produce real or virtual images", 
+        c: "They diverge light", 
+        d: "They cannot focus light", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "Concave mirrors can focus parallel light rays to a point. Depending on the object position, they can produce real images (projectable) or virtual images (seen in mirror)."
+    },
+    { 
+        question: "39. What happens to the wavelength of light when it enters a denser medium?", 
+        a: "Increases", 
+        b: "Decreases", 
+        c: "Remains the same", 
+        d: "Becomes infinite", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "When light enters a denser medium, its speed decreases. Since frequency remains the same, the wavelength must decrease according to the formula v = fλ."
+    },
+    { 
+        question: "40. Which of the following affects the pitch of a vibrating string?", 
+        a: "Length of the string", 
+        b: "Tension in the string", 
+        c: "Mass per unit length of the string", 
+        d: "All of the above", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "",
+        explanation: "The pitch (frequency) of a string depends on its length, tension, and mass per unit length. Shorter, tighter, and lighter strings produce higher pitch, while longer, looser, or heavier strings produce lower pitch."
+    }
+
+
+];
+
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

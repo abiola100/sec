@@ -1,7 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap');
 body{
-    max-width: 1200;
+    max-width: 100%;
     font-family: "Ubuntu Sans", sans-serif;
     margin: 0 0px;
     background-color: aliceblue;
@@ -9,6 +9,19 @@ body{
     background-size: cover;
     background-attachment: fixed;
     
+}
+.jamb-button{
+    
+    box-shadow: #642c2c 10px 10px 10px;
+    border-radius: 0 0 40px;
+    padding: 10px;
+
+}
+.jamb-button a{
+    padding: 20px;
+    font-size: 20px;
+    text-decoration: none;
+    font-weight: 700;
 }
 .intro{
     font-size: 30px;
@@ -31,20 +44,99 @@ body{
     font-size: 19px;
     font-weight: 600;
     padding: 40px;
-    max-width: 600px;
+    max-width: 590px;
     border-radius: 5px;
     text-align: center;
     font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
-.list{
-    color: rgb(123,156,24);
+.know-sec{
+    font-size: 30px;
+    color: rgb(3, 1, 2);
+    background-color: white;
+    
+    margin-bottom: 5px;
+    
+    font-size: 19px;
+    font-weight: 600;
+    padding: 40px;
+    max-width: 100%;
+    border-radius: 5px;
+    text-align: center;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
 }
+.jamb{
+    font-size: 30px;
+    color: rgb(3, 1, 2);
+    background-color: white;
+    
+    margin-bottom: 5px;
+    
+    font-size: 19px;
+    font-weight: 600;
+    padding: 40px;
+    max-width: 100%;
+    border-radius: 5px;
+    text-align: center;
+    
+   
+}
+.jamb-container{
+    padding: 10px;
+    border: solid 5px green;
+    border-radius: 20px;
+}
+
+.jamb a{
+    
+    
+    color: black;
+    border-radius: 10px;
+    color:red;
+   
+    
+   
+}
+.list{
+    color:#1e501e;
+    font-size: 20px;
+    font-weight: 800;
+}
+.junior-and-senior-class{
+    display: flex;
+    }
 .all-subject{
+    flex: 1;
    display: flex;
    flex-direction: column;
    align-items: center;
-   justify-content: center;
+   justify-content: flex-start;
    
+}
+.senior-class{
+    flex: 1;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: flex-start;
+   
+}
+
+.seniors{
+      font-size: 22px;
+   
+    background: linear-gradient(to right,#642c2c,#298572,#1e501e);
+    font-weight: 600;
+    max-width: 400px;
+    box-shadow: 3px 3px 3px hsl(0, 2%, 56%);
+    
+    width: 400px;
+    height: 100px;
+    margin-bottom: 10px;
+    border-style: none;
+   
+    border-radius: 10px;
+    color: white;
 }
 
 .header{
@@ -184,6 +276,7 @@ a{
 .he-first button,.he-second button, .he-third button,
 .he2-first button, .he2-second button, .he2-third button,
 .he3-first button, .he3-second button, .he3-third button,
+
 
 .math-first button,.math-second button, .math-third button,
 .math2-first button, .math2-second button, .math2-third button,
@@ -1229,12 +1322,15 @@ a{
 
 }
 
+/* jss1 terms button */
+
+/* jss1 hover*/
 
 
 
 
-    
 /* SECURITY EDUCATION*/
+
 .se{
     display: flex;
     flex-direction: column;
@@ -1642,11 +1738,19 @@ footer{
     height: 20px;
     
 }
+.intro2{
+    
+    max-width: 100%;
+    
+}
  .container{
-    max-width: 200% ;
+    max-width: 100% ;
     padding: 0;
     margin-left: 2px;
  }
+ .junior-and-senior-class{
+    display: block;
+    }
 
 
 

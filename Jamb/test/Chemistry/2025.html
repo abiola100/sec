@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2025  JAMB: CHEMISTRY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2025 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+    const quizData = [
+  { question: "1. Which of the following is a chemical change?", a: "Melting of ice", b: "Boiling of water", c: "Rusting of iron", d: "Breaking of glass", correct: "c", explanation: "Rusting of iron is a chemical change because new substances such as iron oxide are formed during the process. It cannot be reversed easily, and the chemical composition of iron changes permanently. Physical changes like melting and boiling do not change the substance itself.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "2. What is the oxidation number of sulfur in H₂SO₄?", a: "+4", b: "+6", c: "-2", d: "0", correct: "b", explanation: "In sulfuric acid (H₂SO₄), hydrogen has an oxidation number of +1 and oxygen has -2. Let sulfur be x. So 2(+1) + x + 4(-2) = 0. This simplifies to 2 + x - 8 = 0, which gives x = +6. Therefore, sulfur has an oxidation number of +6.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "3. Which of the following gases is not a greenhouse gas?", a: "CO₂", b: "CH₄", c: "N₂", d: "H₂O vapour", correct: "c", explanation: "Greenhouse gases absorb and trap heat in the Earth’s atmosphere. Carbon dioxide, methane, and water vapour are examples of such gases. Nitrogen does not absorb infrared radiation, so it is not a greenhouse gas.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "4. Which particle has the same number of protons and electrons but a different number of neutrons?", a: "Isomer", b: "Isotope", c: "Ion", d: "Molecule", correct: "b", explanation: "Isotopes are atoms of the same element that have the same number of protons and electrons but different numbers of neutrons. This difference causes them to have different mass numbers but the same chemical properties.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "5. What is the molar volume of an ideal gas at STP?", a: "22.4 dm³", b: "24 dm³", c: "1.0 dm³", d: "2.24 dm³", correct: "a", explanation: "At standard temperature and pressure (0°C and 1 atmosphere), one mole of any ideal gas occupies a volume of 22.4 dm³. This is known as the molar volume and is used for gas calculations in chemistry.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "6. Which of the following represents a covalent compound?", a: "NaCl", b: "MgO", c: "H₂O", d: "CaCl₂", correct: "c", explanation: "A covalent compound is formed when two nonmetals share electrons. Water (H₂O) is formed by covalent bonds between hydrogen and oxygen atoms, where electrons are shared rather than transferred. Compounds like NaCl and MgO are ionic.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "7. Which of these processes is endothermic?", a: "Freezing of water", b: "Condensation of steam", c: "Dissolution of NH₄Cl in water", d: "Combustion of methane", correct: "c", explanation: "An endothermic process absorbs heat from the surroundings. When ammonium chloride (NH₄Cl) dissolves in water, it absorbs heat and causes the solution to become cold. The other processes release heat, so they are exothermic.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "8. What is the pH of a solution with [H⁺] = 1 × 10⁻⁴ mol/dm³?", a: "4", b: "10", c: "7", d: "2", correct: "a", explanation: "The pH of a solution is calculated using pH = -log[H⁺]. Substituting [H⁺] = 1 × 10⁻⁴ gives pH = 4. Therefore, the solution is weakly acidic because its pH is less than 7.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "9. What is the IUPAC name of CH₃CH₂OH?", a: "Methanol", b: "Ethanol", c: "Propanol", d: "Butanol", correct: "b", explanation: "The compound CH₃CH₂OH has two carbon atoms and an -OH group. According to IUPAC naming, it is called ethanol. It is the type of alcohol found in alcoholic drinks.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "10. Which of the following is an alkyne?", a: "C₂H₆", b: "C₂H₄", c: "C₂H₂", d: "CH₄", correct: "c", explanation: "An alkyne is a hydrocarbon that contains a triple bond between carbon atoms. C₂H₂, also known as ethyne (acetylene), has a triple bond and belongs to the alkyne series. The others are alkanes or alkenes.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "11. What is the main ore of aluminum?", a: "Hematite", b: "Bauxite", c: "Galena", d: "Magnetite", correct: "b", explanation: "Bauxite is the main ore from which aluminum is extracted. It contains aluminum oxide and hydroxides that are purified and reduced to obtain pure aluminum metal.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "12. Which of these elements has the highest electronegativity?", a: "Fluorine", b: "Oxygen", c: "Nitrogen", d: "Chlorine", correct: "a", explanation: "Electronegativity is the ability of an atom to attract electrons towards itself in a chemical bond. Fluorine is the most electronegative element because it has a strong attraction for electrons due to its small size and high nuclear charge.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "13. What is the formula mass of Na₂CO₃?", a: "106 g/mol", b: "84 g/mol", c: "40 g/mol", d: "23 g/mol", correct: "a", explanation: "The formula mass of sodium carbonate (Na₂CO₃) is calculated as (23 × 2) + 12 + (16 × 3) = 46 + 12 + 48 = 106 g/mol.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "14. What is the oxidation number of Mn in KMnO₄?", a: "+2", b: "+4", c: "+6", d: "+7", correct: "d", explanation: "In potassium permanganate (KMnO₄), potassium has an oxidation number of +1 and oxygen is -2. Let manganese be x. So +1 + x + 4(-2) = 0. This gives x = +7. Therefore, manganese has an oxidation number of +7.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "15. Which of the following is a base?", a: "H₂SO₄", b: "NaOH", c: "HCl", d: "CO₂", correct: "b", explanation: "A base is a substance that produces hydroxide ions (OH⁻) in water. Sodium hydroxide (NaOH) dissolves in water to give Na⁺ and OH⁻ ions, which makes it a strong base.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "16. Which of the following shows periodicity?", a: "Atomic number", b: "Isotopy", c: "Mass number", d: "Ionization energy", correct: "d", explanation: "Periodicity means repeating patterns in properties of elements in the periodic table. Ionization energy shows periodicity because it increases across a period and decreases down a group due to the arrangement of electrons.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "17. Which of the following is not a property of acids?", a: "Sour taste", b: "Turns blue litmus red", c: "Reacts with bases", d: "Soapy feel", correct: "d", explanation: "Acids are sour in taste, turn blue litmus red, and react with bases to form salts and water. A soapy feel is a property of bases, not acids.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "18. The major constituent of natural gas is:", a: "Methane", b: "Ethane", c: "Butane", d: "Propane", correct: "a", explanation: "Natural gas mainly contains methane (CH₄), which makes up about 90% of it. It is a clean-burning fuel used for cooking and electricity generation.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "19. What is the number of neutrons in ³⁹₁₉K?", a: "20", b: "19", c: "39", d: "58", correct: "a", explanation: "The number of neutrons in an atom is calculated as mass number minus atomic number. For potassium-39, it is 39 - 19 = 20 neutrons.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "20. The process of separating liquids with different boiling points is called:", a: "Filtration", b: "Crystallization", c: "Distillation", d: "Sublimation", correct: "c", explanation: "Distillation separates liquids based on differences in their boiling points. The liquid with the lower boiling point evaporates first and is then condensed and collected separately.", section: "", passage: "", sp: "", p: "" },
+
+
+  { question: "21. What is the shape of the water molecule?", a: "Linear", b: "Tetrahedral", c: "Angular (V-shaped)", d: "Trigonal planar", correct: "c", explanation: "A water molecule has two hydrogen atoms bonded to an oxygen atom. The oxygen atom has two lone pairs of electrons that push the hydrogen atoms down, creating a bent or angular shape. The bond angle is about 104.5°, which makes it V-shaped.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "22. Which element forms a basic oxide?", a: "CO₂", b: "SO₂", c: "Na₂O", d: "NO₂", correct: "c", explanation: "Basic oxides are formed by metals and react with acids to form salts and water. Sodium oxide (Na₂O) is a metal oxide that reacts with water to produce sodium hydroxide, a strong base. Therefore, it is a basic oxide.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "23. The number of unpaired electrons in an oxygen atom is:", a: "0", b: "1", c: "2", d: "4", correct: "c", explanation: "Oxygen has an atomic number of 8, so its electronic configuration is 1s² 2s² 2p⁴. In the 2p orbital, there are four electrons, with two of them remaining unpaired. Therefore, oxygen has two unpaired electrons.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "24. Which of the following has a giant covalent structure?", a: "NaCl", b: "H₂O", c: "Diamond", d: "CH₄", correct: "c", explanation: "Diamond is made up of carbon atoms bonded covalently to four other carbon atoms in a large three-dimensional network. This structure extends throughout the solid, forming a very hard material. Hence, it is a giant covalent structure.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "25. Which of the following gases is monoatomic?", a: "O₂", b: "N₂", c: "Ne", d: "Cl₂", correct: "c", explanation: "Monoatomic gases consist of single atoms rather than molecules. Neon (Ne) is a noble gas and exists as individual atoms. The others like O₂, N₂, and Cl₂ exist as diatomic molecules.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "26. Which process is used to obtain pure water from salt water?", a: "Filtration", b: "Decantation", c: "Distillation", d: "Crystallization", correct: "c", explanation: "Distillation is used to separate salt water because the water evaporates when heated, leaving the salt behind. The vapor is then cooled and condensed to form pure water.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "27. Which of these best describes the solubility of gases in water?", a: "Increases with temperature", b: "Decreases with pressure", c: "Increases with pressure", d: "Independent of pressure", correct: "c", explanation: "The solubility of gases in water increases when pressure increases because the gas particles are forced into the liquid. However, solubility decreases as temperature increases because gases escape more easily at higher temperatures.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "28. Which of the following undergoes addition reaction?", a: "Alkane", b: "Alkene", c: "Alkyne", d: "Aromatic hydrocarbon", correct: "b", explanation: "Alkenes contain carbon-carbon double bonds, which can break to allow new atoms to add to the molecule. This is called an addition reaction. Alkanes do not undergo addition reactions because they have only single bonds.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "29. What is the empirical formula of a compound with 40% C, 6.7% H, and 53.3% O?", a: "CHO", b: "CH₂O", c: "C₂H₄O₂", d: "C₆H₁₂O₆", correct: "b", explanation: "To find the empirical formula, we divide each percentage by the atomic mass: C = 40/12 = 3.33, H = 6.7/1 = 6.7, O = 53.3/16 = 3.33. Dividing all by the smallest value gives C:H:O = 1:2:1. Therefore, the empirical formula is CH₂O.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "30. The monomer of polyethylene is:", a: "Ethene", b: "Ethane", c: "Propene", d: "Methane", correct: "a", explanation: "Polyethylene is a polymer made by joining many ethene (C₂H₄) molecules together. During polymerization, the double bond in ethene opens up, allowing the molecules to link into a long chain.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "31. Which of these metals will not liberate hydrogen from dilute HCl?", a: "Zinc", b: "Iron", c: "Copper", d: "Magnesium", correct: "c", explanation: "Copper is below hydrogen in the reactivity series, which means it cannot displace hydrogen from acids. Metals like zinc, iron, and magnesium are above hydrogen, so they react with dilute acids to produce hydrogen gas.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "32. The device used to measure atmospheric pressure is called:", a: "Thermometer", b: "Barometer", c: "Hygrometer", d: "Manometer", correct: "b", explanation: "A barometer is an instrument that measures atmospheric pressure. It works by balancing the weight of mercury in a glass tube against the air pressure. Thermometers measure temperature, while hygrometers measure humidity.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "33. The compound that decolorizes bromine water is:", a: "Ethane", b: "Ethene", c: "Methane", d: "Ethanol", correct: "b", explanation: "Ethene is an unsaturated hydrocarbon that contains a double bond. It reacts with bromine water, breaking the double bond and causing the reddish-brown color of bromine water to disappear. This is a test for unsaturation.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "34. What is the major constituent of air by volume?", a: "Oxygen", b: "Nitrogen", c: "Carbon dioxide", d: "Argon", correct: "b", explanation: "Air is mainly composed of nitrogen, which makes up about 78% of the atmosphere by volume. Oxygen is the second most abundant gas at around 21%, while carbon dioxide and argon are present in smaller amounts.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "35. Which of the following is an amphoteric oxide?", a: "Na₂O", b: "ZnO", c: "CO₂", d: "SO₂", correct: "b", explanation: "An amphoteric oxide reacts with both acids and bases to form salts and water. Zinc oxide (ZnO) shows this property because it can react with hydrochloric acid and sodium hydroxide alike.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "36. A solution that resists change in pH is a:", a: "Salt", b: "Base", c: "Buffer", d: "Acid", correct: "c", explanation: "A buffer solution maintains nearly constant pH even when small amounts of acid or base are added. It usually contains a weak acid and its salt, or a weak base and its salt.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "37. Which of these is an extensive property of matter?", a: "Pressure", b: "Temperature", c: "Mass", d: "Density", correct: "c", explanation: "An extensive property depends on the amount of substance present. Mass changes when the quantity of matter changes, while pressure, temperature, and density do not depend on the size of the sample.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "38. In redox reactions, the oxidizing agent is:", a: "Reduced", b: "Oxidized", c: "A base", d: "Neutral", correct: "a", explanation: "An oxidizing agent causes another substance to lose electrons (to be oxidized) while it gains electrons itself. Therefore, the oxidizing agent is reduced in the process.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "39. The Tetraoxosulphate(VI) acid is commonly known as:", a: "Nitric acid", b: "Hydrochloric acid", c: "Sulphuric acid", d: "Acetic acid", correct: "c", explanation: "Tetraoxosulphate(VI) acid is the systematic name for H₂SO₄. It is commonly called sulphuric acid and is a strong acid widely used in industries for fertilizers, detergents, and batteries.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "40. Which of the following is used as a drying agent for acidic gases?", a: "NaOH", b: "CaO", c: "P₂O₅", d: "Conc. H₂SO₄", correct: "d", explanation: "Concentrated sulfuric acid (H₂SO₄) is used as a drying agent because it absorbs water readily. It is suitable for drying acidic gases, but not basic gases, since it can react with them.", section: "", passage: "", sp: "", p: "" }
+
+
+];
+
+  
+  
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

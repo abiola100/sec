@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Biology.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2022  JAMB: BIOLOGY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2022 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   
+    const quizData = [
+  { question: "1. Which of the following is an example of a microorganism acting as a disease vector?", a: "Fungi decomposing dead plant material", b: "Mosquito transmitting malaria", c: "Bacteria causing food poisoning", d: "Algae producing oxygen through photosynthesis", correct: "b", explanation: "A mosquito carries the malaria parasite from one host to another, acting as a disease vector." },
+  
+  { question: "2. The membrane around the vacuole is known as:", a: "Elaioplast", b: "Amyloplast", c: "Tonoplast", d: "Cytoplast", correct: "c", explanation: "The tonoplast is the membrane surrounding the central vacuole in plant cells." },
+
+  { question: "3. Which of the following is evidence for evolution?", a: "Fossils", b: "Vestigial organs", c: "Homologous structures", d: "All of the above", correct: "d", explanation: "Fossils, vestigial organs, and homologous structures all support evolutionary theory." },
+
+  { question: "4. Which blood vessels carry blood away from the heart?", a: "Arteries", b: "Veins", c: "Capillaries", d: "Lymph vessels", correct: "a", explanation: "Arteries carry oxygenated blood away from the heart to the tissues." },
+
+  { question: "5. Which part of the brain controls balance and coordination?", a: "Cerebrum", b: "Cerebellum", c: "Medulla oblongata", d: "Hypothalamus", correct: "b", explanation: "The cerebellum is responsible for coordination, posture, and balance." },
+
+  { question: "6. The site of photosynthesis in plant cells is:", a: "Mitochondria", b: "Chloroplast", c: "Nucleus", d: "Ribosome", correct: "b", explanation: "Chloroplasts contain chlorophyll, which captures light energy for photosynthesis." },
+
+  { question: "7. An example of a biotic component in an ecosystem is:", a: "Sunlight", b: "Temperature", c: "Trees", d: "Water", correct: "c", explanation: "Biotic components are living organisms, whereas sunlight, water, and temperature are abiotic factors." },
+
+  { question: "8. The human liver produces:", a: "Insulin", b: "Bile", c: "Gastric juice", d: "Amylase", correct: "b", explanation: "The liver produces bile, which helps in the emulsification of fats." },
+
+  { question: "9. Which hormone regulates blood sugar levels?", a: "Adrenaline", b: "Thyroxine", c: "Insulin", d: "Testosterone", correct: "c", explanation: "Insulin lowers blood glucose by facilitating its uptake into cells." },
+
+  { question: "10. Which of the following is an adaptation for defense in animals?", a: "Croaking of a male toad", b: "Basking in lizard", c: "Spines in porcupine fish", d: "Huddling together of penguins", correct: "c", explanation: "Spines deter predators and protect the fish from being eaten." },
+
+  { question: "11. The feeding relationship that exists between a tick and a cow is?", a: "Parasitism", b: "Commensalism", c: "Saprophytism", d: "Mutualism", correct: "a", explanation: "In parasitism, one organism benefits at the expense of the other. A tick feeds on the blood of a cow, harming it in the process." },
+
+  { question: "12. The type of placentation found in a sunflower is?", a: "Marginal", b: "Axile", c: "Parietal", d: "Basal", correct: "c", explanation: "In parietal placentation, ovules are borne on the walls of the ovary. Sunflowers exhibit this type of placentation." },
+
+  { question: "13. The movement of material in the xylem and phloem tissues of the plant are represented by arrows labelled?", a: "I and II respectively", b: "III and IV respectively", c: "II and I respectively", d: "IV and III respectively", correct: "b", explanation: "In plants, xylem transports water and minerals upwards (arrow III), while phloem transports food downwards (arrow IV)." },
+
+  { question: "14. During photosynthesis, the arrow labelled II represents the?", a: "Escape of mineral salts", b: "Release of carbon dioxide", c: "Uptake of oxygen as a by-product", d: "Absorption of light energy", correct: "d", explanation: "During photosynthesis, chlorophyll absorbs light energy, which is used to convert carbon dioxide and water into glucose and oxygen." },
+
+  { question: "15. Which of the following is an example of a biotic component in an ecosystem?", a: "Sunlight", b: "Temperature", c: "Trees", d: "Water", correct: "c", explanation: "Biotic components are living organisms in an ecosystem, such as plants, animals, and microorganisms." },
+
+  { question: "16. Which of the following is a characteristic feature of the phylum Arthropoda?", a: "Presence of a notochord", b: "Segmented body", c: "Presence of a mantle", d: "Presence of a dorsal nerve cord", correct: "b", explanation: "Arthropods have segmented bodies, jointed appendages, and an exoskeleton made of chitin." },
+
+  { question: "17. The process by which green plants synthesize their food is called?", a: "Respiration", b: "Transpiration", c: "Photosynthesis", d: "Germination", correct: "c", explanation: "Photosynthesis is the process by which green plants use sunlight to synthesize foods from carbon dioxide and water." },
+
+  { question: "18. Which of the following is a function of the human skeleton?", a: "Production of hormones", b: "Protection of vital organs", c: "Regulation of body temperature", d: "Production of bile", correct: "b", explanation: "The skeleton provides structural support and protection for vital organs like the brain, heart, and lungs." },
+
+  { question: "19. Which of the following is a characteristic of mammals?", a: "Laying of eggs", b: "Presence of feathers", c: "Presence of mammary glands", d: "Cold-blooded metabolism", correct: "c", explanation: "Mammals are characterized by the presence of mammary glands that produce milk to nourish their young." },
+
+  { question: "20. The part of the brain responsible for regulating heartbeat and breathing is the?", a: "Cerebrum", b: "Cerebellum", c: "Medulla oblongata", d: "Hypothalamus", correct: "c", explanation: "The medulla oblongata controls involuntary functions such as heartbeat and breathing." },
+
+  { question: "21. Unicellular organisms are mostly found among:", a: "Plants", b: "Animals", c: "Microorganisms", d: "Viruses", correct: "c", explanation: "Unicellular organisms, such as bacteria and protozoa, are primarily classified under microorganisms." },
+
+  { question: "22. The part of the brain that controls balance and coordination is the:", a: "Cerebrum", b: "Cerebellum", c: "Medulla oblongata", d: "Hypothalamus", correct: "b", explanation: "The cerebellum is responsible for coordinating voluntary movements and maintaining balance." },
+
+  { question: "23. When a color-blind woman marries a normal man, what is the probability of their son being color-blind?", a: "25%", b: "100%", c: "50%", d: "0%", correct: "b", explanation: "Since the mother is color-blind (XcXc) and the father has normal vision (XY), all male offspring will inherit the X chromosome from their mother and the Y chromosome from their father, resulting in XcY, which is color-blind." },
+
+  { question: "24. The correct pathway for blood flow from the heart to the tissues of mammals is:", a: "Heart → Arteriole → Artery → Tissues", b: "Heart → Artery → Arteriole → Tissues", c: "Heart → Vein → Venule → Tissues", d: "Heart → Venule → Vein → Tissues", correct: "b", explanation: "Blood flows from the heart into arteries, which branch into arterioles before reaching the tissues." },
+
+  { question: "25. The part of the plant responsible for transporting water is the:", a: "Phloem", b: "Xylem", c: "Cambium", d: "Cortex", correct: "b", explanation: "Xylem tissue transports water and minerals from the roots to other parts of the plant." },
+
+  { question: "26. The process by which green plants synthesize their food is called:", a: "Respiration", b: "Transpiration", c: "Photosynthesis", d: "Germination", correct: "c", explanation: "Photosynthesis is the process by which plants use sunlight to synthesize foods from carbon dioxide and water." },
+
+  { question: "27. The excretory organ of the earthworm is:", a: "Kidneys", b: "Malpighian tubules", c: "Nephridia", d: "Lungs", correct: "c", explanation: "Nephridia are the excretory organs in earthworms that remove metabolic waste." },
+
+  { question: "28. The mixture of fresh water and sea water is called:", a: "Brackish water", b: "Saline water", c: "Potable water", d: "Fresh water", correct: "a", explanation: "Brackish water is a mixture of fresh water and sea water, typically found in estuaries." },
+
+  { question: "29. A tree growing with broad and ever-green leaves is likely located in:", a: "A tropical rainforest", b: "A desert biome", c: "A tundra ecosystem", d: "A deciduous forest", correct: "a", explanation: "Tropical rainforests have trees with broad, evergreen leaves to maximize photosynthesis in the constant warm climate." },
+
+  { question: "30. Which inorganic material is needed for photosynthesis?", a: "Oxygen", b: "Carbon dioxide", c: "Nitrogen", d: "Iron", correct: "b", explanation: "Carbon dioxide is a key inorganic component required by plants during photosynthesis to produce glucose." },
+
+  { question: "31. Which of the following is a function of the human skeleton?", a: "Production of hormones", b: "Protection of vital organs", c: "Regulation of body temperature", d: "Production of bile", correct: "b", explanation: "The skeleton provides support, protection for organs like the brain and heart, and facilitates movement." },
+
+  { question: "32. The excretory organ of the earthworm is:", a: "Kidneys", b: "Malpighian tubules", c: "Nephridia", d: "Lungs", correct: "c", explanation: "Nephridia remove metabolic waste from the earthworm’s body." },
+
+  { question: "33. Which of the following blood cells help in clotting?", a: "Red blood cells", b: "White blood cells", c: "Platelets", d: "Plasma", correct: "c", explanation: "Platelets are cell fragments that initiate blood clotting at sites of injury." },
+
+  { question: "34. The movement of food in the phloem is called:", a: "Translocation", b: "Transpiration", c: "Osmosis", d: "Diffusion", correct: "a", explanation: "Phloem translocates organic nutrients (mainly sucrose) from leaves to other parts of the plant." },
+
+  { question: "35. The human liver produces:", a: "Insulin", b: "Bile", c: "Gastric juice", d: "Amylase", correct: "b", explanation: "Bile emulsifies fats and aids digestion." },
+
+  { question: "36. An adaptation for defense in animals is:", a: "Croaking of a male toad", b: "Basking in lizard", c: "Spines in porcupine fish", d: "Huddling together of penguins", correct: "c", explanation: "Spines protect the porcupine fish from predators." },
+
+  { question: "37. Which hormone regulates blood sugar levels?", a: "Adrenaline", b: "Thyroxine", c: "Insulin", d: "Testosterone", correct: "c", explanation: "Insulin lowers blood sugar by facilitating glucose uptake into cells." },
+
+  { question: "38. The part of the brain responsible for regulating heartbeat and breathing is:", a: "Cerebrum", b: "Cerebellum", c: "Medulla oblongata", d: "Hypothalamus", correct: "c", explanation: "The medulla oblongata controls involuntary functions like breathing and heartbeat." },
+
+  { question: "39. The mixture of fresh water and sea water is called:", a: "Brackish water", b: "Saline water", c: "Potable water", d: "Fresh water", correct: "a", explanation: "Brackish water is found in estuaries where rivers meet the sea." },
+
+  { question: "40. Which inorganic material is needed for photosynthesis?", a: "Oxygen", b: "Carbon dioxide", c: "Nitrogen", d: "Iron", correct: "b", explanation: "Carbon dioxide is used along with water and light energy to produce glucose during photosynthesis." }
+];
+
+    
+  
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

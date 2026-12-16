@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2024 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2025 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+    const quizData = [
+  // =============================
+  // PASSAGE I (Questions 1–5)
+  // =============================
+  {
+    question: "1. The presence of a wide variety of edible items in Jos suggests that",
+    a: "the inhabitants are great farmers and innovations",
+    b: "the soil is extremely fertile and receptive",
+    c: "there is a high influx of traders and farmers from other places",
+    d: "it rains all the year round in the city and its environs.",
+    correct: "c",
+    section: "PASSAGE I (Questions 1–5)",
+    passage: "Read each passage carefully and answer the questions that follow.",
+    sp: "Passage I:",
+    p: "Those who have visited the city of Jos in Nigeria attest to its uniqueness. The first striking thing to notice, perhaps, is the benevolence of the climate. It will be no exaggeration to say that in no other Nigerian city does one feel so much at peace, so relaxed, with the climate as in Jos. When people say that Jos is cold, the remark is always a compliment, referring to the cool, serene feeling of being at peace with nature, which one experiences in the city. This feeling is topographically symbolized by the surrounding rocky hills, which adorn the horizon from every angle of the city. These hills remind you of castles, except that whereas castles are man-made, the hills of Jos are natural edifices in which the master mason who had delicately laid those stones one upon another is no other than God Himself. The sun of Jos shines without malice, and even in February and March, when it is scorching hot in most parts of Nigeria, the heat of Jos dances caressingly on the surface of the skin, as if afraid of hurting the organs beneath. It is as if from above, a soft protective layer of blanket intercedes between the heat of the sun and the inhabitants of the city.\n\nCompared to what obtains in most other Nigerian cities, the inhabitants of Jos are openly warm. They are relaxed, and there is the absence of that suffocating feeling, with which a place like Lagos is associated, of a people madly rushing to their graves. The groceries operating at all hooks and crannies of the city give the impression of a great abundance of a variety of food items. It is almost as if some unseen hands are responsible for the presence of these varieties of edible items. The truth of course is that, in Jos, people—civil servants, farmers, and traders—are socially well-disposed to the influx of new settlers and novel ideas, and this ensures an apparent high degree of self-sufficiency. You may be hungry in Jos, but you need not be angry. If other parts of Nigeria had been like Jos, surely, the colonialists would never have left the country without a good fight. Many monuments abound in the city, which tell tales of the Whiteman’s love for this city of solid minerals.",
+    explanation: "The passage mentions that Jos has a variety of groceries and that the people are socially well-disposed to the influx of new settlers and traders. This suggests that the variety of edible items comes from the high influx of traders and farmers from other places."
+  },
+
+  { 
+    question: "2. The benevolence of Jos climate is reflected in the", 
+    a: "feeling of peace and harmony with nature which the city evokes", 
+    b: "cold climate of the city which makes people always dress warmly", 
+    c: "fact that the inhabitants of Jos do not need to work hard", 
+    d: "average life-span of the inhabitants of Jos, which is high", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage repeatedly describes the climate as benevolent, providing a serene and peaceful feeling to those in Jos, indicating that the climate helps people feel at peace with nature."
+  },
+
+  { 
+    question: "3. One distinctive ecological feature symbolizing the close intimacy between Jos and nature is the", 
+    a: "bright horizon adorning the city from every angle", 
+    b: "rocky hills standing at various points of the city like castles", 
+    c: "sun which shines over Jos with benevolence", 
+    d: "clouds which spread a blanket of protection between the sun and the earth.", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage specifically mentions the rocky hills as symbolizing the harmony between Jos and nature, comparing them to castles built delicately by God Himself."
+  },
+
+  { 
+    question: "4. The last paragraph of the passage suggests that", 
+    a: "the colonialists left Jos only after a fight", 
+    b: "the colonialists left Jos reluctantly", 
+    c: "Jos could not contain the many colonialists", 
+    d: "Nigeria’s independence forced many colonialists out of Jos.", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage says that if other parts of Nigeria had been like Jos, colonialists would never have left without a good fight, implying they left Jos reluctantly because they appreciated the city."
+  },
+
+  { 
+    question: "5. The heat of Jos dances caressingly on the surface of the skin, as if afraid to hurt the organ beneath. This means in Jos it is", 
+    a: "never hot", 
+    b: "always cold", 
+    c: "never uncomfortable", 
+    d: "always warm", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The figurative expression indicates that the heat is mild and gentle, making it never uncomfortable despite being sunny and warm."
+  },
+
+  // =============================
+  // PASSAGE II (Questions 6–10)
+  // =============================
+  {
+    question: "6. On the 21st of June 1994, the Director-General received in his office a visitor, the first of its kind in his life. Even though he really could not make any meaning out of his name, the visitor’s second statement that he was a court ______ readily gave the Director-General a clear picture of the man’s purpose.",
+    a: "bailiff",
+    b: "messenger",
+    c: "litigant",
+    d: "clerk",
+    correct: "a",
+    section: "PASSAGE II (Questions 6–15)",
+    passage: "The passage below has gaps numbered 6 to 15. Immediately following each gap, four options are provided. Choose the most appropriate option for each gap.",
+    sp: "Passage II:",
+    p: "On the 21st of June 1994, the Director-General received in his office a visitor, the first of its kind in his life. Even though he really could not make any meaning out of his name, the visitor’s second statement that he was a court ______ readily gave the Director-General a clear picture of the man’s purpose. He immediately gave to the Director-General two sets of papers. The first was a ______ which was to notify the Director-General that he and the agency he represented were being sued for ______ and that he should seek the services of a lawyer who would appear for him on the 6th of July when the case was for mention.\n\nThe second paper was on a motion of ______ which, if granted by the court, would restrain the Director-General or the ______ from publishing further anything on the staff of the ministry or the ______. The motion was also slated for 6th July. Based on the motion, the court became alive as early as 8:30 a.m as the ______ was known for his punctuality. He would sit at exactly 9 a.m. The plaintiffs and their counsel were the first to come into the court room, then came the defence counsel. At the dot of the hour, three bangs were heard, immediately after which the court clerk announced the presence of the judge.\n\nIn no time the court clerk read out the case and both counsel announced their ______. The counsel to the plaintiffs moved his motion relying on a six-paragraph ______ which contained the facts of the case. In response, the defence counsel argued on the premise of an eight-paragraph ______. The motion was granted according to the merit of the argument of the first lawyer.",
+    explanation: "A bailiff is a court officer who announces cases and executes court orders, which fits the description of the visitor."
+  },
+
+  { 
+    question: "7. The first was a ______ which was to notify the Director-General that he and the agency he represented were being sued.", 
+    a: "writ of summons", 
+    b: "subpoena", 
+    c: "call notice", 
+    d: "letter", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "",
+    explanation: "A writ of summons is a legal document used to notify a person that they are being sued and must appear in court."
+  },
+
+  { 
+    question: "8. He and the agency he represented were being sued for ______.", 
+    a: "battery", 
+    b: "slander", 
+    c: "libel", 
+    d: "contempt", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage context indicates that the case involves publication matters; 'libel' refers to defamation in written form, which is appropriate here."
+  },
+
+  { 
+    question: "9. The second paper was on a motion of ______ which, if granted by the court, would restrain the Director-General from publishing further.", 
+    a: "summons", 
+    b: "order", 
+    c: "decision", 
+    d: "interlocutory injunction", 
+    correct: "d", 
+    section: "", passage: "", sp: "", p: "",
+    explanation: "An interlocutory injunction is a temporary court order preventing an action until the case is decided, matching the description in the passage."
+  },
+
+  { 
+    question: "10. The Director-General or the ______ was to be restrained from publishing further anything on the staff of the ministry.", 
+    a: "defender", 
+    b: "defendant", 
+    c: "litigant", 
+    d: "prosecution", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The 'defendant' is the party being sued, and the injunction would restrain him from further publication as stated."
+  },
+ 
+  {
+    question: "11. The motion would restrain the Director-General from publishing anything on the staff of the ministry or the ______.",
+    a: "witness",
+    b: "exhibits",
+    c: "plaintiffs",
+    d: "perjurer",
+    correct: "c",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage mentions that the motion restrains the Director-General from publishing further about the staff or the plaintiffs. 'Plaintiffs' are the parties bringing the case."
+  },
+
+  {
+    question: "12. Based on the motion, the court became alive as early as 8:30 a.m as the ______ was known for his punctuality.",
+    a: "presiding judge",
+    b: "court clerk",
+    c: "justice",
+    d: "prosecutor",
+    correct: "a",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage explicitly states that the court became active early because the presiding judge was known for punctuality."
+  },
+
+  {
+    question: "13. In no time, the court clerk read out the case and both counsel announced their ______.",
+    a: "presence",
+    b: "appearances",
+    c: "arrivals",
+    d: "interests",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "In legal terms, 'appearance' refers to formally stating that a lawyer is representing a party in court, which fits the context."
+  },
+
+  {
+    question: "14. The counsel to the plaintiffs moved his motion relying on a six-paragraph ______ which contained the facts of the case.",
+    a: "oath",
+    b: "affidavit",
+    c: "presentation",
+    d: "arguments",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "An 'affidavit' is a written statement confirmed by oath, containing facts of the case, which matches the passage description."
+  },
+
+  {
+    question: "15. The defence counsel argued on the premise of an eight-paragraph ______.",
+    a: "counter affidavit",
+    b: "declaration",
+    c: "submission",
+    d: "summons",
+    correct: "a",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "A 'counter affidavit' is a written statement responding to the plaintiff’s affidavit, which the passage specifies was eight paragraphs."
+  },
+
+  // =============================
+  // PASSAGE III (Questions 16–25)
+  // =============================
+  {
+    question: "16. Ummi was happy because ______.",
+    a: "Her husband had just been promoted",
+    b: "Her son had just gained admission",
+    c: "Her daughter had been admitted into the university",
+    d: "Her brother had just graduated",
+    correct: "c",
+    section: "PASSAGE III (Questions 16–25)",
+    passage: "Read the passage below carefully and answer the questions that follow.",
+    sp: "Passage III:",
+    p: "When Ummi’s daughter, Bint, told her that her younger brother had just been admitted into the university, she was very excited. This news brought back memories of her own experiences as an undergraduate, which she decided to share with her children. She recalled how life on campus had been an eye-opener to her; a place filled with challenges, temptations, and opportunities to learn beyond the classroom walls. She told them how meeting different people from diverse backgrounds helped her understand human behaviour and how to make choices wisely. Her children listened keenly, especially Omar, who was anxious to experience university life for himself.",
+    explanation: "The passage directly states that Ummi was excited when her daughter shared the news of her younger brother’s admission into the university."
+  },
+
+  {
+    question: "17. What prompted Ummi to share her experience?",
+    a: "She wanted to warn her children against bad friends",
+    b: "She was reminded of her past by her son’s admission",
+    c: "Her husband asked her to do so",
+    d: "Her daughter begged her for a story",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage mentions that the news brought back memories of her own undergraduate experiences, prompting her to share the story."
+  },
+
+  {
+    question: "18. From the passage, Ummi’s tone can best be described as ______.",
+    a: "bitter",
+    b: "sarcastic",
+    c: "nostalgic",
+    d: "indifferent",
+    correct: "c",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "Ummi reflects on her past experiences fondly, which indicates a nostalgic tone."
+  },
+
+  {
+    question: "19. The phrase 'brought back memories' means ______.",
+    a: "created new experiences",
+    b: "reminded her of past events",
+    c: "forgotten the past",
+    d: "stopped her from remembering",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "To 'bring back memories' means to recall past experiences, as clearly used in the passage."
+  },
+
+  {
+    question: "20. What lesson was Ummi trying to teach her children?",
+    a: "That university life is very difficult",
+    b: "That it helps to learn beyond academics",
+    c: "That education is not necessary for success",
+    d: "That only rich students succeed in school",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage explains that Ummi emphasized learning beyond classroom walls, helping her children understand human behaviour and make wise choices."
+  },
+  
+  {
+    question: "21. Ummi’s story reveals that ______.",
+    a: "University life is only about studying",
+    b: "University exposes students to real-life experiences",
+    c: "Meeting people is a waste of time",
+    d: "One should not make new friends",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage describes how Ummi learned about human behaviour and life choices at university, indicating exposure to real-life experiences."
+  },
+
+  {
+    question: "22. The expression 'eye-opener' as used in the passage means ______.",
+    a: "a difficult situation",
+    b: "a revealing experience",
+    c: "a painful lesson",
+    d: "a regrettable mistake",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "An 'eye-opener' is an experience that reveals new insights or understanding, which aligns with Ummi's description of university life."
+  },
+
+  {
+    question: "23. According to the passage, who was most eager to experience university life?",
+    a: "Bint",
+    b: "Ummi",
+    c: "Omar",
+    d: "Ummi’s husband",
+    correct: "c",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage states that Omar listened keenly and was anxious to experience university life for himself."
+  },
+
+  {
+    question: "24. What was the main purpose of Ummi’s story?",
+    a: "To prepare her children for future challenges",
+    b: "To discourage her children from schooling",
+    c: "To make her husband proud",
+    d: "To teach them to obey their teachers only",
+    correct: "a",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "Ummi’s story aimed to teach her children lessons from her own university experience, preparing them for future challenges."
+  },
+
+  {
+    question: "25. The passage is mainly about ______.",
+    a: "A mother’s reflection on her university days",
+    b: "A father’s love for his family",
+    c: "A student’s admission struggles",
+    d: "A teacher’s experience in school",
+    correct: "a",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage focuses on Ummi’s recollection of her university experience and her reflections on lessons learned."
+  },
+
+  // =============================
+  // LEXIS AND STRUCTURE (Questions 26–30)
+  // =============================
+  {
+    question: "26. Choose the option that best completes the sentence: The man who ______ the book is my uncle.",
+    a: "write",
+    b: "writes",
+    c: "written",
+    d: "wrote",
+    correct: "b",
+    section: "LEXIS AND STRUCTURE (Questions 26–30)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct present tense relative clause is 'who writes', as it agrees with the singular subject 'the man'."
+  },
+
+  {
+    question: "27. If I ______ you, I would apologize immediately.",
+    a: "was",
+    b: "were",
+    c: "am",
+    d: "be",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "In hypothetical or conditional sentences, the subjunctive 'were' is used after 'If I'."
+  },
+
+  {
+    question: "28. The teacher insisted that the students ______ on time.",
+    a: "arrive",
+    b: "arrived",
+    c: "had arrived",
+    d: "arrives",
+    correct: "a",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "After verbs of insistence, the subjunctive form 'arrive' is used."
+  },
+
+  {
+    question: "29. He has been absent ______ Monday.",
+    a: "for",
+    b: "since",
+    c: "from",
+    d: "in",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "'Since' is used to indicate the starting point of a period, which fits 'Monday'."
+  },
+
+  {
+    question: "30. The antonym of 'scarcity' is ______.",
+    a: "abundance",
+    b: "lack",
+    c: "shortage",
+    d: "insufficiency",
+    correct: "a",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "'Scarcity' means lack, so the opposite is 'abundance'."
+  },
+  
+  {
+    question: "31. The author of the passage believes that punctuality is important because ______.",
+    a: "it shows respect for time and others",
+    b: "it makes one look serious",
+    c: "it is demanded by teachers only",
+    d: "it helps people to avoid punishment",
+    correct: "a",
+    section: "PASSAGE IV (Questions 31–36)",
+    passage: "Read the passage carefully and answer the questions that follow.",
+    sp: "Passage IV:",
+    p: "Punctuality is one of the greatest virtues a person can cultivate. A punctual person shows respect for time and the people around him. Those who are always late not only inconvenience others but also create the impression that they are unreliable. In schools and workplaces, lateness can cause serious disruption to established routines. It reflects a lack of self-discipline and commitment. To be punctual is to value time — both yours and that of others. Punctuality is therefore not merely a habit, but a moral duty that speaks of a person’s integrity and sense of responsibility.",
+    explanation: "The passage directly states that punctuality shows respect for both one’s own time and the time of others."
+  },
+
+  {
+    question: "32. According to the author, lateness shows ______.",
+    a: "discipline",
+    b: "unreliability",
+    c: "respect",
+    d: "diligence",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage mentions that late people create the impression that they are unreliable."
+  },
+
+  {
+    question: "33. The phrase 'value time' as used in the passage means ______.",
+    a: "to count every second",
+    b: "to appreciate the importance of time",
+    c: "to spend money wisely",
+    d: "to plan a daily schedule",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "'Value time' means to recognize and appreciate the importance of time, as indicated in the passage."
+  },
+
+  {
+    question: "34. Punctuality in the passage is seen as a ______.",
+    a: "habit only",
+    b: "waste of time",
+    c: "moral duty",
+    d: "school rule",
+    correct: "c",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The author states that punctuality is not merely a habit but a moral duty, showing its ethical importance."
+  },
+
+  {
+    question: "35. The main purpose of the passage is to ______.",
+    a: "condemn those who are late",
+    b: "praise punctual people",
+    c: "encourage people to be punctual",
+    d: "advise students to wake early",
+    correct: "c",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage encourages all readers to cultivate punctuality, highlighting its benefits."
+  },
+
+  {
+    question: "36. The author’s tone in the passage can best be described as ______.",
+    a: "persuasive",
+    b: "angry",
+    c: "sarcastic",
+    d: "humorous",
+    correct: "a",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage aims to convince the reader about the importance of punctuality, showing a persuasive tone."
+  },
+
+  // =============================
+  // LEXIS AND STRUCTURE (Questions 37–40)
+  // =============================
+  {
+    question: "37. The student who won the prize worked ______ than anyone else.",
+    a: "more hard",
+    b: "harder",
+    c: "hardest",
+    d: "most hard",
+    correct: "b",
+    section: "LEXIS AND STRUCTURE (Questions 37–40)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Harder' is the correct comparative form of 'hard'."
+  },
+
+  {
+    question: "38. The child was praised for ______ the truth.",
+    a: "say",
+    b: "said",
+    c: "saying",
+    d: "says",
+    correct: "c",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The gerund 'saying' is used after the verb 'praised for' to indicate the action for which praise is given."
+  },
+
+  {
+    question: "39. The boy ran so fast that he ______ first.",
+    a: "came",
+    b: "comes",
+    c: "coming",
+    d: "has come",
+    correct: "a",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "'Came' is the correct past tense to match the past action described by 'ran'."
+  },
+
+  {
+    question: "40. The plural of 'criterion' is ______.",
+    a: "criterions",
+    b: "criteria",
+    c: "criterias",
+    d: "criterion",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The correct plural of the Latin-origin word 'criterion' is 'criteria'."
+  },
+
+  {
+    question: "41. The author of the passage suggests that true leadership is about ______.",
+    a: "commanding others",
+    b: "service and humility",
+    c: "being rich and powerful",
+    d: "winning elections",
+    correct: "b",
+    section: "PASSAGE V (Questions 41–45)",
+    passage: "Read the passage carefully and answer the questions that follow.",
+    sp: "Passage V:",
+    p: "True leadership is not measured by the number of followers one has, but by the positive influence one exerts on others. A true leader serves his people and leads by example. He listens, corrects, and inspires. Leadership is not about wealth, position, or title, but about responsibility, honesty, and selfless service. Great leaders throughout history have been remembered not for their power, but for their character and dedication to the welfare of their people. Those who lead by fear may gain obedience for a while, but those who lead by love and humility gain loyalty that lasts a lifetime.",
+    explanation: "The passage emphasizes that true leadership is demonstrated through service and humility rather than power or wealth."
+  },
+
+  {
+    question: "42. According to the passage, a true leader is remembered for ______.",
+    a: "his position",
+    b: "his wealth",
+    c: "his character and service",
+    d: "his popularity",
+    correct: "c",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage states that great leaders are remembered for their character and dedication to the welfare of their people."
+  },
+
+  {
+    question: "43. The phrase 'lead by example' means ______.",
+    a: "to imitate others",
+    b: "to act in ways worthy of imitation",
+    c: "to order others around",
+    d: "to refuse to follow rules",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "Leading by example means demonstrating behaviors that others can follow, as the passage describes."
+  },
+
+  {
+    question: "44. The author implies that leadership based on fear ______.",
+    a: "is the best form of control",
+    b: "produces short-term obedience",
+    c: "brings long-lasting respect",
+    d: "should be encouraged",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage explains that leaders who rule by fear may gain obedience temporarily, but it is not lasting."
+  },
+
+  {
+    question: "45. Which of the following best describes the author’s attitude?",
+    a: "He dislikes all leaders",
+    b: "He values leadership based on service",
+    c: "He supports dictatorship",
+    d: "He believes wealth makes a leader",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The author appreciates leaders who serve selflessly and lead with integrity, showing a positive attitude toward service-based leadership."
+  },
+
+  // =============================
+  // PASSAGE VI (Questions 46–50)
+  // =============================
+  {
+    question: "46. According to the passage, technology has both advantages and disadvantages because ______.",
+    a: "it only benefits young people",
+    b: "it connects and isolates people at the same time",
+    c: "it is mainly for entertainment",
+    d: "it is very expensive to maintain",
+    correct: "b",
+    section: "PASSAGE VI (Questions 46–50)",
+    passage: "Read the passage carefully and answer the questions that follow.",
+    sp: "Passage VI:",
+    p: "Technology has become an integral part of human life. It has transformed communication, education, medicine, and even relationships. With just a single device, one can speak to someone thousands of kilometres away, access endless information, and carry out financial transactions instantly. However, as technology connects us globally, it also isolates individuals from real human interaction. People now spend more time on their devices than with their loved ones. While technology has made life easier and more convenient, it has also created a generation that struggles to balance the virtual and the real worlds. Therefore, technology is a double-edged sword that must be handled with wisdom.",
+    explanation: "The passage explains that while technology connects people, it also isolates them, showing both advantages and disadvantages."
+  },
+
+  {
+    question: "47. The phrase 'double-edged sword' in the passage means ______.",
+    a: "something that cuts both ways",
+    b: "a dangerous weapon",
+    c: "a useless invention",
+    d: "a broken tool",
+    correct: "a",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "A 'double-edged sword' refers to something that has both positive and negative effects, as the passage illustrates with technology."
+  },
+
+  {
+    question: "48. According to the passage, technology connects people by ______.",
+    a: "making them feel lonely",
+    b: "allowing instant communication",
+    c: "creating more social problems",
+    d: "increasing their stress levels",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage highlights that technology enables instant communication, connecting people across distances."
+  },
+
+  {
+    question: "49. The author’s attitude toward technology can best be described as ______.",
+    a: "completely negative",
+    b: "completely positive",
+    c: "balanced and cautious",
+    d: "indifferent and careless",
+    correct: "c",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The author acknowledges both benefits and drawbacks of technology, showing a balanced and cautious perspective."
+  },
+
+  {
+    question: "50. The main idea of the passage is that ______.",
+    a: "technology has made life too difficult",
+    b: "technology has both positive and negative effects",
+    c: "people should stop using technology",
+    d: "modern life depends on technology completely",
+    correct: "b",
+    section: "", passage: "", sp: "", p: "",
+    explanation: "The passage emphasizes that technology brings both advantages and disadvantages, summarizing the main idea."
+  },
+  
+
+  {
+    question: "51. In this house, children are supposed to be in bed by ten o'clock",
+    a: "Just before",
+    b: "Not before",
+    c: "About",
+    d: "Not later than",
+    correct: "d",
+    section: "Stress Patterns (52–60)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The expression 'by ten o'clock' means 'not later than ten o'clock'. It indicates the latest time allowed for going to bed."
+  },
+
+  {
+    question: "52. Genealogy",
+    a: "genealOGY",
+    b: "geneAlogy",
+    c: "geNEAlogy",
+    d: "GeneALogy",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct stress is on the second syllable — geneAlogy (/ˌdʒiːniˈælədʒi/)."
+  },
+
+  {
+    question: "53. Catholicism",
+    a: "caTHolicism",
+    b: "cathOlicism",
+    c: "CAtholicism",
+    d: "catholiCIsm",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct stress is on the third syllable — catholiCIsm (/kəˈθɒlɪsɪzəm/)."
+  },
+
+  {
+    question: "54. Choose the option that has a different stress pattern",
+    a: "Ability",
+    b: "Quadruplicate",
+    c: "Registration",
+    d: "Revivalist",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "‘Registration’ has the stress on the third syllable, while the others have their stress on the second syllable."
+  },
+
+  {
+    question: "55. Choose the option that has a different stress pattern",
+    a: "Competent",
+    b: "Represent",
+    c: "Syllables",
+    d: "Quality",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "‘Represent’ has stress on the last syllable, while the others have their stress on the first syllable."
+  },
+
+  {
+    question: "56. Apparent",
+    a: "Arrested",
+    b: "Telephone",
+    c: "Paragraph",
+    d: "Appetite",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "‘Arrested’ has its stress on the second syllable, unlike the others which are stressed on the first syllable."
+  },
+
+  {
+    question: "57. Unfair",
+    a: "Insight",
+    b: "Towards",
+    c: "First class",
+    d: "Instant",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "‘Unfair’ has its stress on the second syllable (unFAIR), while ‘Insight’ is stressed on the first syllable (INsight)."
+  },
+
+  {
+    question: "58. Dovetail",
+    a: "Proviso",
+    b: "Simplicity",
+    c: "Jargon",
+    d: "Psychiatry",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "‘Jargon’ is stressed on the first syllable (JARgon), while ‘Dovetail’ shares the same pattern."
+  },
+
+  {
+    question: "59. Choose the option that has the stress on the first syllable",
+    a: "Insult (noun)",
+    b: "Prepare",
+    c: "Provoke",
+    d: "Pronounce",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "As a noun, ‘Insult’ is stressed on the first syllable (INsult), while as a verb it is stressed on the second (inSULT)."
+  },
+
+  {
+    question: "60. Choose the option that has the stress on the first syllable",
+    a: "Frequent (verb)",
+    b: "Mature",
+    c: "Madam",
+    d: "Convict (verb)",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "‘Madam’ has stress on the first syllable (MAdam), while the others are stressed on the second."
+  },
+
+
+
+
+
+
+
+
+
+
+];
+
+    
+    
+   
+    
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

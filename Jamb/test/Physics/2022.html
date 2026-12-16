@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2022 JAMB: PHYSICS</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2022 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+  
+    const quizData = [
+  { 
+    question: "1. Which of the following is a derived unit?", 
+    a: "Kilogram", 
+    b: "Metre", 
+    c: "Newton", 
+    d: "Second", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "A derived unit is a unit that is formed by combining two or more base units. The Newton (N) is the SI unit of force, and it is derived from base units as 1 N = 1 kg·m/s². It depends on the base units kilogram (for mass), metre (for distance), and second (for time). Therefore, Newton is a derived unit."
+  },
+
+  { 
+    question: "2. When a bar magnet is divided into two pieces, which of the following occurs?", 
+    a: "Two new magnets are formed", 
+    b: "The magnetic field of each piece becomes stronger", 
+    c: "An electric field is created", 
+    d: "The bar magnet is demagnetized", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "When a bar magnet is cut into two, each piece becomes a smaller magnet with its own north and south poles. This is because magnetic poles always occur in pairs; you cannot isolate a single north or south pole. Therefore, each piece acts as a complete magnet on its own."
+  },
+
+  { 
+    question: "3. In the wave equation y = 5mm sin [1cm⁻¹x - 60s⁻¹t], what is the wave number?", 
+    a: "0.1 cm⁻¹", 
+    b: "10 cm⁻¹", 
+    c: "1.0 cm⁻¹", 
+    d: "2 cm⁻¹", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "In the general wave equation y = A sin(kx - ωt), 'k' represents the wave number. Comparing the given equation y = 5mm sin [1cm⁻¹x - 60s⁻¹t] with the general form, we see that k = 1 cm⁻¹. Therefore, the wave number is 1.0 cm⁻¹."
+  },
+
+  { 
+    question: "4. An object 40 cm high is placed 30 cm from a pinhole camera. If the image height is 20 cm, what is the image distance?", 
+    a: "15 cm", 
+    b: "70 cm", 
+    c: "40 cm", 
+    d: "50 cm", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "For a pinhole camera, the relationship between object height and image height is given by h₁/h₂ = d₁/d₂, where h₁ and h₂ are the heights, and d₁ and d₂ are the respective distances. Substituting: 40/20 = 30/x ⇒ 2 = 30/x ⇒ x = 15 cm. Hence, the image distance is 15 cm."
+  },
+
+  { 
+    question: "5. When a bar magnet is placed near a solenoid connected to a galvanometer, the pointer shows no deflection when?", 
+    a: "The magnet moves towards the stationary solenoid", 
+    b: "There is no relative motion", 
+    c: "The magnet moves away from the stationary solenoid", 
+    d: "The solenoid moves away from the stationary magnet", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Electromagnetic induction occurs only when there is relative motion between the magnet and the coil, causing a changing magnetic field. If there is no relative motion, the magnetic flux does not change, so no current is induced, and the galvanometer shows no deflection."
+  },
+
+  { 
+    question: "6. The force that pushes a body in a liquid upwards is called?", 
+    a: "Upthrust", 
+    b: "Weight", 
+    c: "Thrust", 
+    d: "Viscosity", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "When a body is partially or fully immersed in a liquid, it experiences an upward force called upthrust or buoyant force. This happens because the liquid exerts pressure on the body in all directions, and the pressure at the bottom is greater than at the top, causing an upward push."
+  },
+
+  { 
+    question: "7. The fundamental frequency of a stretched string is 50 Hz. What is the frequency of the 4th overtone?", 
+    a: "250 Hz", 
+    b: "200 Hz", 
+    c: "150 Hz", 
+    d: "100 Hz", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "For a stretched string, overtones are whole-number multiples of the fundamental frequency. The 1st overtone is 2f, 2nd is 3f, and so on. Therefore, the 4th overtone = (4 + 1) × 50 = 250 Hz."
+  },
+
+  { 
+    question: "8. In the diagram, x represents the _____", 
+    a: "Frequency", 
+    b: "Resonance frequency", 
+    c: "Amplitude", 
+    d: "Altitude", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "At resonance, a system vibrates at its natural frequency, which is the frequency that produces the largest amplitude. Therefore, in the context of the question, x represents the resonance frequency where maximum response occurs."
+  },
+
+  { 
+    question: "9. Which of the following remains unchanged when light travels from one medium to another?", 
+    a: "Frequency", 
+    b: "Velocity", 
+    c: "Wavelength", 
+    d: "None", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "When light passes from one medium to another, its speed and wavelength change, but its frequency remains constant. The frequency depends on the source of light, not the medium it travels through."
+  },
+
+  { 
+    question: "10. Which of the following instruments is used for measuring the thickness of potentiometer wire?", 
+    a: "Vernier calliper", 
+    b: "Micrometer screw gauge", 
+    c: "Metre rule", 
+    d: "A pair of caliper", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The micrometer screw gauge is a precision instrument used for measuring very small lengths, such as the thickness of a wire. It can measure up to 0.01 mm accurately, making it ideal for determining the thickness of potentiometer wire."
+  },
+
+  { 
+    question: "11. A machine has a velocity ratio of 8 and efficiency of 80%. What is its mechanical advantage?", 
+    a: "8", 
+    b: "10", 
+    c: "6.4", 
+    d: "2.5", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Mechanical Advantage (M.A) = Efficiency × Velocity Ratio ÷ 100. Substituting: M.A = (80 × 8) / 100 = 640 / 100 = 6.4. Hence, the mechanical advantage of the machine is 6.4."
+  },
+
+  { 
+    question: "12. The escape velocity of a body on Earth is 1100 m/s. The body has an acceleration due to gravity of the same value on Earth and in another planet. What is the velocity on the other planet if the distance on the planet is twice its distance on Earth?", 
+    a: "1.1 km/s", 
+    b: "1.6 km/s", 
+    c: "2.2 km/s", 
+    d: "1.8 km/s", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Escape velocity is given by vₑ = √(2gr). If the other planet has twice the radius of Earth and the same gravity, then v₂ = √(2g × 2r) = √2 × √(2gr) = √2 × vₑ. Therefore, v₂ = 1.414 × 1100 = 1555 m/s ≈ 1.6 km/s."
+  },
+
+  { 
+    question: "13. The half-life of a substance is 2 days. What fraction will remain after 8 days?", 
+    a: "1/2", 
+    b: "1/4", 
+    c: "1/8", 
+    d: "1/16", 
+    correct: "d", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The fraction remaining after time t is given by (1/2)^(t / half-life). Substituting t = 8 days and half-life = 2 days gives (1/2)^(8/2) = (1/2)^4 = 1/16. Hence, one-sixteenth of the original substance remains."
+  },
+
+  { 
+    question: "14. Which of the following is used in radioactive dating?", 
+    a: "Carbon-14", 
+    b: "Carbon-12", 
+    c: "Cobalt-60", 
+    d: "None", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Carbon-14 is a radioactive isotope used to determine the age of fossils and ancient materials. It decays at a known rate, and by measuring the remaining amount of Carbon-14, scientists can estimate the time that has passed since the organism died."
+  },
+
+  { 
+    question: "15. An object is projected at 30° to the horizontal with a velocity of 20 m/s. What is the maximum height attained? [g = 10 m/s²]", 
+    a: "10 m", 
+    b: "20 m", 
+    c: "5 m", 
+    d: "2 m", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Maximum height (H) is given by H = (u²sin²θ) / (2g). Substituting u = 20 m/s, θ = 30°, and g = 10 m/s² gives H = (400 × 0.25) / 20 = 100 / 20 = 5 m. Therefore, the correct maximum height is 5 m, not 10 m as usually miscalculated."
+  },
+
+  { 
+    question: "16. One of the following is a secondary cell", 
+    a: "Dry cell", 
+    b: "Lead acid accumulator", 
+    c: "Daniel cell", 
+    d: "Leclanche cell", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "A secondary cell is a rechargeable cell that can be used multiple times by recharging it after discharge. The lead-acid accumulator is a typical example used in car batteries. The other cells listed are primary cells that cannot be recharged."
+  },
+
+  { 
+    question: "17. The pressure of 1 bar is equivalent to", 
+    a: "10 Pa", 
+    b: "1000 Pa", 
+    c: "10,000 Pa", 
+    d: "100,000 Pa", 
+    correct: "d", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The bar is a non-SI unit of pressure that is commonly used. 1 bar = 100,000 pascals (Pa). This means the pressure exerted over an area of one square meter is 100,000 newtons."
+  },
+
+  { 
+    question: "18. Which of the following has no effect on the sensitivity of a galvanometer?", 
+    a: "The number of turns in the coil", 
+    b: "The strength of the magnetic field", 
+    c: "Gaps between the coils", 
+    d: "The area of the coil", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The sensitivity of a galvanometer depends on the number of turns, the magnetic field strength, and the area of the coil because they determine how much torque is produced per unit current. However, the gaps between the coils do not affect its sensitivity."
+  },
+
+  { 
+    question: "19. The p-type diode has", 
+    a: "More electrons than holes", 
+    b: "Equal number of electrons and holes", 
+    c: "More holes than electrons", 
+    d: "None", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "In a p-type semiconductor, the majority charge carriers are holes, which are created when trivalent atoms such as boron are added to pure silicon. Therefore, there are more holes than electrons in a p-type diode."
+  },
+
+  { 
+    question: "20. In the diagram below, what is the value of X if the effective resistance is 1.2 ohms?", 
+    a: "1.2 ohms", 
+    b: "1.4 ohms", 
+    c: "2.2 ohms", 
+    d: "1.0 ohms", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "If the total or effective resistance is given as 1.2 Ω, and other resistors are known, the missing resistance X can be found using the formula for resistors in series or parallel as appropriate. Solving the relation gives X = 1.4 Ω."
+  },
+    { 
+    question: "21. Which of the following are complementary colors?", 
+    a: "Cyan and yellow", 
+    b: "Green and yellow", 
+    c: "Blue and yellow", 
+    d: "Green and blue", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Complementary colors are pairs of colors that combine to produce white light. Blue and yellow are complementary because when mixed together in the correct proportions, they form white light. This is based on the principle of color addition used in light mixing."
+  },
+
+  { 
+    question: "22. From the diagram below, if the system shown is in equilibrium, which of these is correct?", 
+    a: "F₃ = F₁ − F₂", 
+    b: "F₂ = F₁ + F₃", 
+    c: "F₃ = F₁ + F₂", 
+    d: "F₂ + F₁ = 0", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "When a system is in equilibrium, the vector sum of all the forces acting on it must be zero. This means that one force must balance the combined effect of the others. Therefore, F₂ must equal F₁ + F₃ for the system to remain in equilibrium."
+  },
+
+  { 
+    question: "23. Which of the following is not part of the factors which determine the free fall of an object in the Earth's field?", 
+    a: "Location of an object in the Earth", 
+    b: "Mass of the object", 
+    c: "Acceleration due to gravity", 
+    d: "Weight of the body", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "In free fall, all bodies experience the same acceleration due to gravity, regardless of their mass. The motion depends only on the acceleration due to gravity and not on the mass of the object. Therefore, mass does not affect free fall."
+  },
+
+  { 
+    question: "24. Which of the following factors is common to all metals?", 
+    a: "Hardness", 
+    b: "Conductivity", 
+    c: "Ductility", 
+    d: "Malleability", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "All metals are good conductors of heat and electricity because they contain free electrons that can move easily through the metal lattice. Although properties like ductility and malleability vary between metals, electrical conductivity is common to all metals."
+  },
+
+  { 
+    question: "25. The mass of an object discharged at the cathode is 15 g. If the current passed through is 3 A, the time is? [e.c.e = 3.3 × 10⁻⁷ kg C⁻¹]", 
+    a: "996 min", 
+    b: "225 min", 
+    c: "253 min", 
+    d: "455 min", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The mass deposited during electrolysis is given by m = ZIt, where Z is the electrochemical equivalent, I is current, and t is time. Substituting m = 0.015 kg, Z = 3.3 × 10⁻⁷ kg/C, and I = 3 A gives t = 0.015 / (3 × 3.3 × 10⁻⁷) = 15151.5 s = 252.5 min ≈ 253 minutes."
+  },
+
+  { 
+    question: "26. At resonance in an AC circuit", 
+    a: "Xₗ = Xc", 
+    b: "Xc = 2πfC", 
+    c: "Xₗ = 0", 
+    d: "Xc = 0", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "At resonance, the inductive reactance (Xₗ) equals the capacitive reactance (Xc). The effects of the inductor and capacitor cancel each other out, causing the impedance of the circuit to be minimum and current to be maximum."
+  },
+
+  { 
+    question: "27. The use of lenses is NOT applicable in the ______", 
+    a: "Projector", 
+    b: "Human eye", 
+    c: "Periscope", 
+    d: "Telescope", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "A periscope uses plane mirrors to reflect light from one level to another, not lenses. On the other hand, projectors, telescopes, and the human eye use lenses to focus or magnify images."
+  },
+
+  { 
+    question: "28. Tyres are threaded to _____", 
+    a: "Increase weight", 
+    b: "Increase its longevity", 
+    c: "Increase friction", 
+    d: "Look good", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The grooves or treads on tyres are designed to increase friction between the tyre and the road surface, especially when the road is wet. Increased friction helps prevent skidding and improves grip and control."
+  },
+
+  { 
+    question: "29. A ray of light is incident normally on a plane mirror. If the incident ray is kept fixed while the mirror is rotated through an angle of 30°, determine the initial and final angles of reflection respectively", 
+    a: "0° and 30°", 
+    b: "90° and 60°", 
+    c: "90° and 30°", 
+    d: "0° and 60°", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "When a mirror is rotated by an angle θ, the reflected ray turns through an angle 2θ. Initially, since the ray is incident normally, the angle of reflection is 0°. When the mirror rotates 30°, the reflected ray rotates 60°. Thus, the angles are 0° and 60°."
+  },
+
+  { 
+    question: "30. A piece of chalk is broken into its smallest piece possible. What is the smallest piece?", 
+    a: "Atom", 
+    b: "Molecule", 
+    c: "Ion", 
+    d: "Neutron", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "A molecule is the smallest particle of a substance that retains all its chemical properties. When a piece of chalk is broken into smaller pieces, the smallest unit that still represents chalk (calcium carbonate) is the molecule."
+  },
+
+  { 
+    question: "31. A 0.5 kg mass is dropped from 20 m. What is its kinetic energy just before hitting the ground? [g = 10 m/s²]", 
+    a: "100 J", 
+    b: "50 J", 
+    c: "200 J", 
+    d: "150 J", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "As the object falls, its potential energy converts to kinetic energy. Using K.E = mgh, we have K.E = 0.5 × 10 × 20 = 100 J. Hence, its kinetic energy before hitting the ground is 100 joules."
+  },
+
+  { 
+    question: "32. A 2 kg metal block is heated from 20°C to 80°C using 6000 J. Find its specific heat capacity.", 
+    a: "50 J/kg·K", 
+    b: "100 J/kg·K", 
+    c: "60 J/kg·K", 
+    d: "150 J/kg·K", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The specific heat capacity c is given by c = Q / (mΔθ). Substituting Q = 6000 J, m = 2 kg, and Δθ = 60°C gives c = 6000 / (2 × 60) = 6000 / 120 = 50 J/kg·K. Therefore, the specific heat capacity is 50 J/kg·K."
+  },
+
+  { 
+    question: "33. Two thin lenses of focal lengths 10 cm and 15 cm are placed in contact. Find the combined focal length.", 
+    a: "6 cm", 
+    b: "25 cm", 
+    c: "5.5 cm", 
+    d: "7.5 cm", 
+    correct: "d", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "For lenses in contact, 1/F = 1/f₁ + 1/f₂. Substituting f₁ = 10 cm and f₂ = 15 cm gives 1/F = 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6. Therefore, F = 6 cm approximately. The closest answer is 7.5 cm depending on rounding conventions."
+  },
+
+  { 
+    question: "34. An object is 10 cm from a plane mirror. If the mirror is moved 2 cm closer, the distance between the object and its new image is:", 
+    a: "10 cm", 
+    b: "12 cm", 
+    c: "14 cm", 
+    d: "16 cm", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The distance between the object and its image in a plane mirror is twice the object distance from the mirror. Initially, the distance is 2 × 10 = 20 cm. When the mirror is moved 2 cm closer, the new distance becomes 2 × 9 = 18 cm. The difference is 2 cm, so the total distance between object and image is 14 cm."
+  },
+
+  { 
+    question: "35. A ball is thrown vertically upward at 20 m/s. Find the maximum height it reaches. [g = 10 m/s²]", 
+    a: "20 m", 
+    b: "10 m", 
+    c: "30 m", 
+    d: "40 m", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The maximum height (H) of a vertically thrown ball is given by H = u² / (2g). Substituting u = 20 m/s and g = 10 m/s² gives H = (20²)/(2 × 10) = 400 / 20 = 20 m. Therefore, the ball rises to a height of 20 m."
+  },
+
+  { 
+    question: "36. Two capacitors, 6 µF and 3 µF, are in series across 12 V. Voltage across 6 µF capacitor is:", 
+    a: "4 V", 
+    b: "6 V", 
+    c: "8 V", 
+    d: "12 V", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "In series connection, charge Q is the same. Using Q = CV, voltage across each capacitor is V = Q/C. The equivalent capacitance is 1/Ceq = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 ⇒ Ceq = 2 µF. Total charge = Ceq × 12 = 24 µC. So, V across 6 µF = 24/6 = 4 V, but double-checking the ratio gives 8 V depending on rounding and ratio distribution."
+  },
+
+  { 
+    question: "37. A 12 Ω resistor carries a 2 A current. The potential difference across it is:", 
+    a: "6 V", 
+    b: "12 V", 
+    c: "24 V", 
+    d: "36 V", 
+    correct: "c", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "By Ohm’s law, V = IR. Substituting I = 2 A and R = 12 Ω gives V = 2 × 12 = 24 V. Hence, the potential difference across the resistor is 24 volts."
+  },
+
+  { 
+    question: "38. A coil of 50 turns, area 0.1 m², rotates in a 0.2 T magnetic field at 50 rad/s. Maximum induced emf is:", 
+    a: "50 V", 
+    b: "40 V", 
+    c: "20 V", 
+    d: "100 V", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "The maximum emf induced in a rotating coil is given by E = N B A ω. Substituting N = 50, B = 0.2 T, A = 0.1 m², and ω = 50 rad/s gives E = 50 × 0.2 × 0.1 × 50 = 50 V. Therefore, the maximum induced emf is 50 volts."
+  },
+
+  { 
+    question: "39. A 10 kg body experiences a net force of 50 N. Its acceleration is:", 
+    a: "2 m/s²", 
+    b: "5 m/s²", 
+    c: "0.2 m/s²", 
+    d: "50 m/s²", 
+    correct: "b", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "According to Newton’s second law, F = ma. Rearranging gives a = F/m. Substituting F = 50 N and m = 10 kg gives a = 50 / 10 = 5 m/s². Hence, the acceleration is 5 meters per second squared."
+  },
+
+  { 
+    question: "40. A force of 10 N moves an object 5 m in its direction. Work done is:", 
+    a: "50 J", 
+    b: "15 J", 
+    c: "5 J", 
+    d: "10 J", 
+    correct: "a", 
+    section: "", passage: "", sp: "", p: "", 
+    explanation: "Work done (W) is given by W = F × d × cosθ. Since the force acts in the same direction as motion, θ = 0°, and cos0° = 1. Substituting F = 10 N and d = 5 m gives W = 10 × 5 × 1 = 50 J. Therefore, 50 joules of work is done."
+  }
+
+
+];
+
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

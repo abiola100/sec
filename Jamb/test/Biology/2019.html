@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Biology.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2019  JAMB: BIOLOGY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2019 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   
+   
+    const quizData = [
+  { question: "1. Behavioural adaptation that protects prey from predators?", a: "Hibernation", b: "Shedding of leaves", c: "Secreting irritating fluid", d: "Dormancy", correct: "c", explanation: "Some animals and plants produce fluids that are irritating or taste bad to predators. This helps to protect them from being eaten. It is a way of defending themselves by stopping or scaring predators." },
+  { question: "2. Period of inactivity seen in some animals during long periods of heat or drought?", a: "Migration", b: "Aestivation", c: "Hibernation", d: "Adaptation", correct: "b", explanation: "Aestivation is when animals become inactive during very hot and dry periods. They rest and slow down their body activities to save energy and water. This helps them survive when the environment is too harsh." },
+  { question: "3. Insect-trapping movements of the leaves of Venus flytrap is a behavioural adaptation for?", a: "Support", b: "Surviving adverse weather", c: "Obtaining food", d: "Dormancy", correct: "c", explanation: "Venus flytrap is a plant that grows in poor soil. It catches insects using its leaves. This helps the plant get extra nutrients that the soil does not provide. This movement of leaves to trap insects is called a behavioural adaptation for getting food." },
+  { question: "4. Animals are said to be gregarious when?", a: "They survive cold weather", b: "They transmit information from one individual to another", c: "They are of the same species moving together in a group", d: "They give an alarm to alert others to danger", correct: "c", explanation: "Animals are called gregarious when they live together and move in groups. Being in a group can help protect them from predators and also makes it easier to find food." },
+  { question: "5. Type of nutrition shown by Spirogyra?", a: "Symbiosis", b: "Holozoic", c: "Chemosynthetic", d: "Holophytic", correct: "d", explanation: "Spirogyra is a green algae that can make its own food using sunlight. This process is called photosynthesis. Making food in this way is called holophytic nutrition because the organism produces all its food from sunlight, water, and carbon dioxide." },
+  { question: "6. Excretory organ that removes nitrogenous waste in humans?", a: "Liver", b: "Kidney", c: "Skin", d: "Lungs", correct: "b", explanation: "The kidney is an organ in humans that filters the blood. It removes waste materials like urea and extra water from the blood. These wastes are then sent out of the body as urine. This helps the body stay healthy by getting rid of harmful substances." },
+  { question: "7. Which of the following does NOT contribute to population growth?", a: "High birth rate", b: "High immigration rate", c: "Low mortality rate", d: "High mortality rate", correct: "d", explanation: "Population grows when more individuals are born and when more individuals move into an area. If many individuals die or leave, the population will not grow. High mortality rate means many die, so it stops the population from growing." },
+  { question: "8. Photosynthesis in plants primarily occurs in?", a: "Mitochondria", b: "Chloroplasts", c: "Nucleus", d: "Ribosomes", correct: "b", explanation: "Photosynthesis is the process by which plants make their food using sunlight. This happens in special parts of the plant cells called chloroplasts. Chloroplasts contain a green pigment called chlorophyll that captures sunlight to make food." },
+  { question: "9. Denitrifying bacteria carry out which process?", a: "Convert nitrite to nitrate", b: "Convert ammonia to nitrite", c: "Convert nitrate to atmospheric nitrogen", d: "Convert atmospheric nitrogen to ammonia", correct: "c", explanation: "Some bacteria called denitrifying bacteria change nitrate in the soil into nitrogen gas, which goes back into the air. This is part of the nitrogen cycle that helps maintain balance in nature." },
+  { question: "10. A plant cell is plasmolyzed as a result of?", a: "Endosmosis", b: "Endocytosis", c: "Exosmosis", d: "Exocytosis", correct: "c", explanation: "Plasmolysis happens when a plant cell loses water. Water moves out of the cell because the outside solution has more salts or sugar. When water leaves, the cell membrane shrinks away from the cell wall. This process is called exosmosis." },
+
+  { question: "11. Food test for reducing sugars: Which food produces a brick-red colour with Benedict's solution?", a: "Glucose", b: "Starch", c: "Egg white", d: "Maltose", correct: "a", explanation: "Benedict's solution is a chemical used to test for sugars that can be reduced, like glucose. When glucose is heated with Benedict's solution, it changes color and forms a brick-red solid, showing that glucose is present." },
+  { question: "12. Blood vessel that carries blood from the alimentary canal to the liver?", a: "Hepatic artery", b: "Hepatic vein", c: "Hepatic portal vein", d: "Mesenteric artery", correct: "c", explanation: "The hepatic portal vein carries blood full of nutrients from the intestines to the liver. The liver then processes these nutrients and removes harmful substances before the blood goes to the rest of the body." },
+  { question: "13. Conjugation in Paramecium is?", a: "Micronucleus disintegrates", b: "Each ex-conjugant divides only once", c: "Genetic material is exchanged between two individuals", d: "No exchange of genetic material occurs", correct: "c", explanation: "Conjugation is when two Paramecium cells come together and exchange genetic material. This creates variation in their genes, which is important for survival and evolution." },
+  { question: "14. Correct sequence in a food chain?", a: "Grass → Grasshopper → Frog → Snake", b: "Grass → Frog → Grasshopper → Snake", c: "Grasshopper → Grass → Frog → Snake", d: "Frog → Grass → Grasshopper → Snake", correct: "a", explanation: "A food chain shows how energy moves from one living thing to another. Grass is eaten by grasshoppers, which are eaten by frogs, which are eaten by snakes. This is the correct order of energy transfer." },
+  { question: "15. Main function of the large intestine?", a: "Absorption of water and salts", b: "Digestion of proteins", c: "Production of bile", d: "Absorption of nutrients", correct: "a", explanation: "The large intestine absorbs water and salts from food that cannot be digested. This helps form solid waste (faeces) that can be removed from the body. It is important for maintaining the body's water balance." },
+  { question: "16. Photosynthesis occurs primarily in?", a: "Mitochondria", b: "Chloroplasts", c: "Nucleus", d: "Ribosomes", correct: "b", explanation: "Plants make food using sunlight, water, and carbon dioxide in a process called photosynthesis. This happens inside chloroplasts, which contain chlorophyll to capture sunlight." },
+  { question: "17. Which is NOT a function of the liver?", a: "Detoxification of harmful substances", b: "Storage of glycogen", c: "Production of insulin", d: "Synthesis of plasma proteins", correct: "c", explanation: "The liver has many jobs: it detoxifies harmful substances, stores energy as glycogen, and makes some proteins. Insulin is not made by the liver; it is made by the pancreas." },
+  { question: "18. Role of enzymes in digestion?", a: "Increase the temperature of the digestive tract", b: "Break down large molecules into smaller ones", c: "Absorb nutrients directly into the bloodstream", d: "Protect the digestive organs from pathogens", correct: "b", explanation: "Enzymes are special proteins that help break down large food molecules like proteins, fats, and carbohydrates into smaller molecules. These smaller molecules can then be absorbed into the body for energy and growth." },
+  { question: "19. Excretory organ in humans that filters blood?", a: "Kidney", b: "Liver", c: "Skin", d: "Lungs", correct: "a", explanation: "The kidney is responsible for filtering blood. It removes waste products like urea, salts, and extra water. These wastes are then excreted as urine, keeping the body clean and healthy." },
+  { question: "20. Primary function of stomata in plants?", a: "Absorption of water", b: "Transport of nutrients", c: "Gas exchange", d: "Photosynthesis", correct: "c", explanation: "Stomata are tiny pores on leaves that allow gases like carbon dioxide and oxygen to move in and out of the leaf. This is important for photosynthesis and for the plant to breathe." },
+
+  { question: "21. Perception of smell in mammals?", a: "chemicals → olfactory nerve endings → brain", b: "dissolved chemicals → nasal sensory cells → brain", c: "chemicals → mucus membrane sensory cells → brain", d: "dissolved chemicals → sensory cells → olfactory nerve → brain", correct: "d", explanation: "Molecules from smells dissolve in mucus inside the nose. They activate special sensory cells, which send signals through the olfactory nerve to the brain. The brain then identifies the smell." },
+  { question: "22. Which factor does NOT contribute to population growth?", a: "High birth rate and high immigration rate", b: "Low birth rate and high immigration rate", c: "Low mortality rate and low emigration rate", d: "High mortality rate and high emigration rate", correct: "d", explanation: "Population grows when there are more births and when more individuals enter the area. High death rate and high emigration mean more individuals leave or die, so population growth slows down." },
+  { question: "23. Why are flatworms and roundworms invertebrates?", a: "They are small animals", b: "They can live inside vertebrates", c: "Some of them are unicellular", d: "They have no backbones", correct: "d", explanation: "Invertebrates are animals that do not have a backbone. Flatworms and roundworms are examples because their bodies do not have a spinal column." },
+  { question: "24. Correct sequence in a food chain?", a: "Grass → Snake → Toad → Grasshopper → Hawk", b: "Grass → Grasshopper → Toad → Snake → Hawk", c: "Grass → Grasshopper → Snake → Toad → Hawk", d: "Grass → Snake → Grasshopper → Toad → Hawk", correct: "b", explanation: "Energy flows from producers to different consumers in a food chain. Grass is eaten by grasshoppers, then by toads, then snakes, and finally by hawks. This is the correct order." },
+  { question: "25. Plasmolysis in plant cells occurs due to?", a: "Endosmosis", b: "Endocytosis", c: "Exosmosis", d: "Exocytosis", correct: "c", explanation: "Plasmolysis happens when a plant cell loses water to the surrounding solution. The cell membrane pulls away from the cell wall, and the cytoplasm shrinks. This is called exosmosis." },
+  { question: "26. One of the most important driving factors for evolution?", a: "Mutation", b: "Natural selection", c: "Genetic drift", d: "Gene flow", correct: "a", explanation: "Mutations are changes in the genetic material of an organism. They introduce new traits, which can help species adapt and evolve over time. Without mutations, evolution would be very slow." },
+  { question: "27. Alkaloids in plants are used to produce?", a: "Gum", b: "Drugs", c: "Resins", d: "Oils", correct: "b", explanation: "Alkaloids are chemicals made by some plants. They can have strong effects on the body and are often used to make medicines and drugs for treating diseases." },
+  { question: "28. Process carried out by denitrifying bacteria?", a: "Convert nitrite to nitrate", b: "Convert ammonia to nitrite", c: "Convert nitrate to atmospheric nitrogen", d: "Convert atmospheric nitrogen to ammonia", correct: "c", explanation: "Denitrifying bacteria take nitrates from the soil and release nitrogen gas back into the air. This completes the nitrogen cycle and keeps nitrogen balanced in the environment." },
+  { question: "29. How do soldier termites differ from worker termites?", a: "Large head and strong mandibles", b: "Small head and weak mandibles", c: "Large eyes and wings", d: "Small head and strong mandibles", correct: "a", explanation: "Soldier termites have big heads and strong jaws (mandibles) to protect the colony from enemies. Workers are smaller and do not have strong mandibles because they have different roles like gathering food." },
+  { question: "30. Which factor leads to an increase in population size?", a: "Emigration", b: "Natality", c: "Mortality", d: "Disease", correct: "b", explanation: "Natality is the birth rate. When many individuals are born, the population increases. Other factors like death or emigration decrease population size." },
+
+  { question: "31. Percentage of water in soil sample: crucible 10 g, crucible + soil before heating 29 g, after heating 18 g?", a: "20%", b: "25%", c: "40%", d: "60%", correct: "d", explanation: "The water in the soil weighs 29 − 18 = 11 g. To find the percentage, divide the water mass by the mass of dry soil (18 g) and multiply by 100. (11 ÷ 18) × 100 = about 60%. This is how much water was in the soil." },
+  { question: "32. Structure correctly matched with organism?", a: "Stomata → Spirogyra", b: "Alveoli → Earthworm", c: "Malpighian tubule → Mammal", d: "Contractile vacuole → Protozoa", correct: "d", explanation: "Contractile vacuoles are found in protozoa. They remove excess water from the cell to keep it from bursting. This is important because these organisms live in water where water can enter their cells." },
+  { question: "33. One-way sequence of gaseous exchange in fish?", a: "Mouth → Operculum → Gills", b: "Mouth → Gills → Operculum", c: "Operculum → Gills → Mouth", d: "Gills → Operculum → Mouth", correct: "b", explanation: "Water enters the fish's mouth, passes over the gills where oxygen is absorbed and carbon dioxide is released, and then leaves through the operculum. This ensures that the fish gets enough oxygen from water." },
+  { question: "34. True statement in blood transfusion?", a: "AB → AB only", b: "A ↔ B", c: "AB receives only A or B", d: "O → O only", correct: "a", explanation: "Blood group AB can receive blood from any group but can only donate to AB. This is because it has both antigens and does not make antibodies against A or B, so it is a universal recipient." },
+  { question: "35. Plants that grow in deserts are called?", a: "Hydrophytes", b: "Epiphytes", c: "Xerophytes", d: "Mesophytes", correct: "c", explanation: "Xerophytes are plants that can survive in dry areas. They have special features like thick leaves or stems to store water. Cacti are good examples of xerophytes." },
+  { question: "36. Main function of the large intestine?", a: "Absorption of nutrients", b: "Absorption of water and salts", c: "Production of bile", d: "Digestion of proteins", correct: "b", explanation: "The large intestine absorbs water and salts from the food left after digestion. This helps form solid waste called faeces and prevents dehydration." },
+  { question: "37. Excretory organ that filters blood?", a: "Kidney", b: "Liver", c: "Skin", d: "Lungs", correct: "a", explanation: "The kidneys filter waste and extra substances from the blood. They produce urine, which removes urea, salts, and excess water from the body." },
+  { question: "38. Function of digestive enzymes?", a: "Increase temperature", b: "Break down molecules", c: "Absorb nutrients", d: "Protect organs", correct: "b", explanation: "Digestive enzymes help break down large food molecules into smaller ones that can be absorbed by the body. Without enzymes, digestion would be too slow or impossible." },
+  { question: "39. Correct order in a food chain?", a: "Grass → Snake → Toad → Grasshopper → Hawk", b: "Grass → Grasshopper → Toad → Snake → Hawk", c: "Grass → Grasshopper → Snake → Toad → Hawk", d: "Grass → Snake → Grasshopper → Toad → Hawk", correct: "b", explanation: "Energy flows from producers to different levels of consumers. Grass is eaten by grasshopper (primary consumer), then by toad (secondary consumer), then snake (tertiary consumer), and finally hawk (apex predator). This is the correct order." },
+  { question: "40. Primary function of stomata?", a: "Absorption of water", b: "Transport of nutrients", c: "Gas exchange", d: "Photosynthesis", correct: "c", explanation: "Stomata are small openings on leaves. They allow gases like oxygen and carbon dioxide to move in and out. This is important for photosynthesis and breathing of the plant." }
+];
+
+  
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

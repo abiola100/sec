@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Biology.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2021  JAMB: BIOLOGY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2021 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   
+    const quizData = [
+  { question: "1. One of the functions of the xylem is?", a: "Strengthening the stem", b: "Manufacturing food", c: "Reducing loss of water", d: "Conducting manufactured food", correct: "a", explanation: "Xylem strengthens the stem and conducts water and minerals from roots to other parts of the plant." },
+
+  { question: "2. Which of the statements below is not characteristic of wind-pollinated flowers?", a: "Stigmas are usually large and feathery", b: "Nectary is usually absent", c: "The pollen grains have rough spiny surfaces", d: "The flowers are not scented", correct: "c", explanation: "Wind-pollinated flowers usually have smooth pollen grains, not rough spiny surfaces." },
+
+  { question: "3. Which of the following produces both hormones and enzymes?", a: "Ileum", b: "Pancreas", c: "Gall bladder", d: "Kidney", correct: "b", explanation: "The pancreas produces digestive enzymes and hormones like insulin and glucagon." },
+
+  { question: "4. Which of the following is a measure for the control of bilharzia?", a: "Cutting low bushes around homes", b: "Application of molluscicides in water bodies", c: "Screening windows and doors with mosquito nets", d: "Application of herbicides in water bodies", correct: "b", explanation: "Molluscicides kill snails that serve as intermediate hosts for bilharzia." },
+
+  { question: "5. Where does photosynthesis mainly occur in plants?", a: "Xylem", b: "Phloem", c: "Chloroplast", d: "Stomata", correct: "c", explanation: "Photosynthesis occurs in chloroplasts which contain chlorophyll." },
+
+  { question: "6. Which human blood cells are responsible for fighting infections?", a: "Red blood cells", b: "White blood cells", c: "Platelets", d: "Plasma", correct: "b", explanation: "White blood cells defend the body against infection." },
+
+  { question: "7. Which organism is involved in nitrogen fixation?", a: "Amoeba", b: "Rhizobium", c: "Euglena", d: "Paramecium", correct: "b", explanation: "Rhizobium bacteria fix atmospheric nitrogen into forms usable by plants." },
+
+  { question: "8. In Mendelian genetics, the allele that masks the effect of another allele is called?", a: "Recessive", b: "Dominant", c: "Codominant", d: "Polygenic", correct: "b", explanation: "A dominant allele masks the expression of a recessive allele." },
+
+  { question: "9. The main excretory product in humans is?", a: "Carbon dioxide", b: "Urea", c: "Glucose", d: "Oxygen", correct: "b", explanation: "Urea is the primary nitrogenous waste excreted by humans." },
+
+  { question: "10. In a food chain, which organism is the primary consumer?", a: "Herbivore", b: "Carnivore", c: "Producer", d: "Decomposer", correct: "a", explanation: "Primary consumers feed directly on producers." },
+
+  { question: "11. Which of the following food substances will produce a brick-red colour when warmed with Benedict's solution?", a: "Glucose", b: "Starch", c: "Egg white", d: "Maltose", correct: "a", explanation: "Benedict's solution tests for reducing sugars, producing a brick-red precipitate with glucose." },
+
+  { question: "12. The blood vessel which carries blood from the alimentary canal to the liver is the?", a: "Hepatic artery", b: "Hepatic vein", c: "Hepatic portal vein", d: "Mesenteric artery", correct: "c", explanation: "The hepatic portal vein transports nutrient-rich blood from the digestive tract to the liver." },
+
+  { question: "13. Which of the following is TRUE of the process of conjugation in Paramecium?", a: "Micronucleus disintegrates", b: "Each ex-conjugant divides only once", c: "Genetic material is exchanged between two individuals", d: "No exchange of genetic material occurs", correct: "c", explanation: "Conjugation in Paramecium involves exchange of genetic material, creating variation." },
+
+  { question: "14. Choose the sequence which represents the correct order of organisms in a food chain:", a: "Grass → Grasshopper → Frog → Snake", b: "Grass → Frog → Grasshopper → Snake", c: "Grasshopper → Grass → Frog → Snake", d: "Frog → Grass → Grasshopper → Snake", correct: "a", explanation: "Energy flows from producers to primary, secondary, and tertiary consumers in that sequence." },
+
+  { question: "15. The main function of the large intestine is?", a: "Absorption of water and salts", b: "Digestion of proteins", c: "Production of bile", d: "Absorption of nutrients", correct: "a", explanation: "The large intestine absorbs water and salts from indigestible food matter." },
+
+  { question: "16. The process of photosynthesis in plants primarily occurs in the?", a: "Mitochondria", b: "Chloroplasts", c: "Nucleus", d: "Ribosomes", correct: "b", explanation: "Chloroplasts contain chlorophyll for photosynthesis." },
+
+  { question: "17. Which of the following is NOT a function of the liver?", a: "Detoxification of harmful substances", b: "Storage of glycogen", c: "Production of insulin", d: "Synthesis of plasma proteins", correct: "c", explanation: "Insulin is produced by the pancreas, not the liver." },
+
+  { question: "18. Enzymes in the digestive system function to?", a: "Increase the temperature of the digestive tract", b: "Break down large molecules into smaller ones", c: "Absorb nutrients directly into the bloodstream", d: "Protect the digestive organs from pathogens", correct: "b", explanation: "Digestive enzymes catalyse the breakdown of complex food molecules." },
+
+  { question: "19. The excretory organ in humans that filters blood is the?", a: "Kidney", b: "Liver", c: "Skin", d: "Lungs", correct: "a", explanation: "Kidneys filter waste and excess substances from the blood to form urine." },
+
+  { question: "20. The primary function of stomata in plants is?", a: "Absorption of water", b: "Transport of nutrients", c: "Gas exchange", d: "Photosynthesis", correct: "c", explanation: "Stomata allow the exchange of gases and water vapor." },
+
+  { question: "21. The correct sequence for the perception of smell in mammals is?", a: "chemicals → olfactory nerve endings → brain", b: "dissolved chemicals → nasal sensory cells → brain", c: "chemicals → mucus membrane sensory cells → brain", d: "dissolved chemicals → sensory cells → olfactory nerve → brain", correct: "d", explanation: "Olfactory sensory cells detect dissolved chemicals and send signals via the olfactory nerve to the brain." },
+
+  { question: "22. Which of the following factors does NOT contribute to population growth?", a: "High birth rate and high immigration rate", b: "Low birth rate and high immigration rate", c: "Low mortality rate and low emigration rate", d: "High mortality rate and high emigration rate", correct: "d", explanation: "High mortality and emigration rates reduce population size." },
+
+  { question: "23. Flatworms and roundworms are said to be invertebrates because?", a: "They are small animals", b: "They can live inside vertebrates", c: "Some of them are unicellular", d: "They have no backbones", correct: "d", explanation: "Invertebrates are animals without backbones." },
+
+  { question: "24. Choose the sequence which represents the correct order of organisms in a food chain:", a: "Grass → Snake → Toad → Grasshopper → Hawk", b: "Grass → Grasshopper → Toad → Snake → Hawk", c: "Grass → Grasshopper → Snake → Toad → Hawk", d: "Grass → Snake → Grasshopper → Toad → Hawk", correct: "b", explanation: "Energy flows from producers to primary, secondary, tertiary consumers, then apex predators." },
+
+  { question: "25. A plant cell is plasmolyzed as a result of?", a: "Endosmosis", b: "Endocytosis", c: "Exosmosis", d: "Exocytosis", correct: "c", explanation: "Exosmosis causes the cell to lose water, leading to plasmolysis." },
+
+  { question: "26. One of the most important driving factors for evolution is?", a: "Mutation", b: "Natural selection", c: "Genetic drift", d: "Gene flow", correct: "a", explanation: "Mutations introduce genetic variation, which drives evolution." },
+
+  { question: "27. Alkaloids are excretory products used to produce?", a: "Gum", b: "Drugs", c: "Resins", d: "Oils", correct: "b", explanation: "Alkaloids are nitrogenous compounds used in medicine." },
+
+  { question: "28. The process carried out by denitrifying bacteria is?", a: "Converts nitrite to nitrate", b: "Converts ammonia to nitrite", c: "Converts nitrate to atmospheric nitrogen", d: "Converts atmospheric nitrogen to ammonia", correct: "c", explanation: "Denitrifying bacteria reduce nitrate to nitrogen gas." },
+
+  { question: "29. The soldier termites differ from the worker termites by?", a: "Large head and strong mandibles", b: "Small head and weak mandibles", c: "Large eyes and wings", d: "Small head and strong mandibles", correct: "a", explanation: "Soldier termites have large heads and strong mandibles for defense." },
+
+  { question: "30. Which of the following can lead to an increase in the size of a population?", a: "Emigration", b: "Natality", c: "Mortality", d: "Disease", correct: "b", explanation: "Increased natality (birth rate) increases population size." },
+
+  { question: "31. Determine the percentage of water in a soil sample: Mass of crucible = 10g, mass before heating = 29g, mass after heating = 18g", a: "20%", b: "25%", c: "40%", d: "60%", correct: "d", explanation: "Water lost = 29-18=11g. %Water = (11/18)*100 ≈ 60%." },
+
+  { question: "32. Which of the following structures is correctly matched with the organism in which it is found?", a: "Stomata → Spirogyra", b: "Alveoli → Earthworm", c: "Malpighian tubule → Mammal", d: "Contractile vacuole → Protozoa", correct: "d", explanation: "Contractile vacuoles in protozoa expel excess water." },
+
+  { question: "33. The sequence of the one-way gaseous exchange mechanism in a fish is?", a: "Mouth → Operculum → Gills", b: "Mouth → Gills → Operculum", c: "Operculum → Gills → Mouth", d: "Gills → Operculum → Mouth", correct: "b", explanation: "Water enters mouth, passes over gills, and exits via operculum." },
+
+  { question: "34. Which of the following is true in blood transfusion?", a: "A person of blood group AB can donate blood only to another person of blood group AB", b: "Persons of blood groups A and B can donate or receive blood from each other", c: "A person of blood group AB can receive blood only from persons of blood group A or B", d: "A person of blood group O can donate only to a person of blood group O", correct: "a", explanation: "Blood group AB can donate only to AB." },
+
+  { question: "35. The plants that grow in deserts or very dry areas are referred to as?", a: "Hydrophytes", b: "Epiphytes", c: "Xerophytes", d: "Mesophytes", correct: "c", explanation: "Xerophytes are adapted to dry environments." },
+
+  { question: "36. The main function of the large intestine is?", a: "Absorption of nutrients", b: "Absorption of water and salts", c: "Production of bile", d: "Digestion of proteins", correct: "b", explanation: "Large intestine absorbs water and salts from indigestible food matter." },
+
+  { question: "37. The excretory organ in humans that filters blood is the?", a: "Kidney", b: "Liver", c: "Skin", d: "Lungs", correct: "a", explanation: "Kidneys filter waste from blood to form urine." },
+
+  { question: "38. Enzymes in the digestive system function to?", a: "Increase the temperature of the digestive tract", b: "Break down large molecules into smaller ones", c: "Absorb nutrients directly into the bloodstream", d: "Protect the digestive organs from pathogens", correct: "b", explanation: "Digestive enzymes catalyse breakdown of complex molecules." },
+
+  { question: "39. Choose the sequence which represents the correct order of organisms in a food chain:", a: "Grass → Snake → Toad → Grasshopper → Hawk", b: "Grass → Grasshopper → Toad → Snake → Hawk", c: "Grass → Grasshopper → Snake → Toad → Hawk", d: "Grass → Snake → Grasshopper → Toad → Hawk", correct: "b", explanation: "Energy flows from producers to primary, secondary, tertiary consumers, then apex predators." },
+
+  { question: "40. The primary function of stomata in plants is?", a: "Absorption of water", b: "Transport of nutrients", c: "Gas exchange", d: "Photosynthesis", correct: "c", explanation: "Stomata allow exchange of gases and water vapor for respiration and photosynthesis." }
+];
+
+    
+  
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

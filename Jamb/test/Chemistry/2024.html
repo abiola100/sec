@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2024  JAMB: CHEMISTRY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2024 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+    const quizData = [
+  { question: "1. Which of the following elements will exhibit the most electronegative character?", a: "Al", b: "Si", c: "P", d: "S", correct: "d", explanation: "Electronegativity means the ability of an atom to attract electrons towards itself in a bond. Across a period in the periodic table, electronegativity increases from left to right because atomic size decreases and the effective nuclear charge increases. Among Al, Si, P, and S, sulphur (S) is furthest to the right and has the smallest atomic size. Therefore, sulphur is the most electronegative element among the options.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "2. Acid hydrolysis of nitriles will yield?", a: "Alkanes", b: "Aldehydes", c: "Carboxylic acids", d: "Alcohols", correct: "c", explanation: "Nitriles contain the -CN group. When they are hydrolyzed with an acid, the -CN group is converted into a -COOH group. This means that acid hydrolysis of nitriles produces carboxylic acids. The reaction involves adding water molecules to break the triple bond between carbon and nitrogen, forming a carboxyl group.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "3. How many isomers of C₄H₉OH will be tertiary alkanol?", a: "1", b: "2", c: "3", d: "4", correct: "b", explanation: "C₄H₉OH (butanol) can have several isomers depending on the position of the hydroxyl group and branching. The tertiary alkanol is one where the carbon attached to the -OH group is bonded to three other carbon atoms. There are two such structures possible, which are tertiary butanols. Therefore, there are two tertiary alkanol isomers of C₄H₉OH.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "4. Which of the following makes oils distinguished from fats?", a: "Oil contains a higher proportion of unsaturation", b: "Fats contain a higher proportion of unsaturation", c: "Oil and fats have the same proportion of unsaturation", d: "Neither oil nor fats have unsaturation", correct: "a", explanation: "The main difference between oils and fats is the degree of unsaturation in their fatty acid chains. Oils have more double bonds (unsaturated), which makes them liquid at room temperature. Fats have fewer double bonds (more saturated), which makes them solid at room temperature. Therefore, oils contain a higher proportion of unsaturation than fats.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "5. The characteristic crystalline shape of solid water is due to _____", a: "Covalent bonds", b: "Hydrogen bonds", c: "Ionic bonds", d: "Metallic bonds", correct: "b", explanation: "When water freezes into ice, each water molecule forms hydrogen bonds with four neighboring water molecules. These hydrogen bonds hold the molecules in a fixed open lattice structure that gives ice its crystalline shape. This arrangement is less dense than liquid water, which is why ice floats.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "6. The chemical formula for laughing gas is _____", a: "NO", b: "NO₂", c: "N₂O", d: "N₂O₅", correct: "c", explanation: "Laughing gas is a common name for nitrous oxide, which has the chemical formula N₂O. It is a colorless gas with a slightly sweet odor and is used as an anesthetic in dentistry and minor surgeries. It produces mild euphoria and relaxation, which is why it is called laughing gas.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "7. The sulphide used in coating electric fluorescent tubes is _____", a: "Iron (II) sulphide", b: "Sphalerite", c: "Zinc sulphide", d: "Sulphide mineral", correct: "c", explanation: "Fluorescent tubes use materials that glow when electricity passes through them. Zinc sulphide (ZnS) is one such material because it exhibits phosphorescence. When coated inside fluorescent lamps, it absorbs ultraviolet light and emits visible light, producing the glow that we see.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "8. Calculate the volume in dm³ of oxygen evolved at STP when a current of 5A is passed through acidified water for 772s (molar volume of gas at STP = 22.4 dm³):", a: "0.056", b: "0.224", c: "224", d: "560", correct: "b", explanation: "Electrolysis of water produces oxygen and hydrogen gases. From the equation 2H₂O → 2H₂ + O₂, 4 Faradays of charge produce 1 mole of O₂. The total charge passed is Q = It = 5 × 772 = 3860 C. Since 1 Faraday = 96500 C, moles of O₂ = 3860 ÷ (4 × 96500) = 0.01 mol. The volume of O₂ = 0.01 × 22.4 = 0.224 dm³.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "9. Hydrogenation of Benzene to cyclohexane is called _____", a: "Cracking", b: "Polymerisation", c: "Reforming", d: "Aromatization", correct: "d", explanation: "Hydrogenation means the addition of hydrogen to a compound. When benzene (an aromatic compound) reacts with hydrogen in the presence of a catalyst such as nickel, it forms cyclohexane, which is a saturated compound. This process is the reverse of aromatization and involves breaking the double bonds of benzene and adding hydrogen atoms.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "10. The pollutant that contributes to the depletion of the ozone layer is _____", a: "CF₄", b: "CS₂", c: "CCl₄", d: "CFC", correct: "d", explanation: "Chlorofluorocarbons (CFCs) are compounds used in refrigeration, air conditioners, and aerosol sprays. When they reach the upper atmosphere, ultraviolet radiation breaks them down, releasing chlorine atoms. These chlorine atoms react with ozone (O₃), destroying it and leading to ozone layer depletion.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "11. What changes sodium hydroxide pellets to liquid?", a: "Oxygen", b: "Water vapour", c: "Carbon (IV) oxide", d: "Nitrogen", correct: "b", explanation: "Sodium hydroxide (NaOH) is a very hygroscopic substance, meaning it absorbs water vapor from the air. When it absorbs enough water, it dissolves in it and turns into a liquid solution. Therefore, it changes to liquid due to water vapor from the atmosphere.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "12. The compound used as 'antifreeze' in car radiators in cold regions of the world is:", a: "Ethanol", b: "Ethylene glycol", c: "Ethanal", d: "Propan-1,2-diol", correct: "b", explanation: "Ethylene glycol is added to car radiators in cold regions to prevent the water from freezing. It lowers the freezing point of the water by forming hydrogen bonds, which makes the solution stay in liquid form even at very low temperatures. This is why it is called antifreeze.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "13. What are the laws that form the general gas equation?", a: "Boyle's and Charles' laws", b: "Boyle's, Charles' and Graham's laws", c: "Gaps between the coils", d: "The area of the coil", correct: "a", explanation: "The general gas equation combines Boyle’s Law, which relates pressure and volume, and Charles’s Law, which relates volume and temperature. The combination gives PV/T = constant. Therefore, the general gas equation is derived from Boyle’s and Charles’s laws.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "14. Chlorine, bromine, and iodine resemble each other in that all:", a: "Dissolve in alkalis", b: "Displace each other from solutions of their salts", c: "React violently with hydrogen on heating", d: "Are electron donors", correct: "a", explanation: "Chlorine, bromine, and iodine are all halogens in Group 17 of the periodic table. They all react with alkalis to form salts and complex compounds, such as sodium chloride or sodium hypochlorite. This chemical behavior shows their close resemblance as halogens.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "15. The method suitable for separating suspended particles in liquid is:", a: "Decantation", b: "Distillation", c: "Centrifugation", d: "Chromatography", correct: "c", explanation: "Centrifugation is a process that separates suspended particles from a liquid by spinning the mixture rapidly. The centrifugal force pushes the denser particles to the bottom, leaving the liquid at the top. This method is used in laboratories and industries for separating fine solid particles from liquids.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "16. A hydrocarbon X has a molar mass of 26 and a carbon atom percentage of 92.3%. What is its molecular formula?", a: "C₂H₂", b: "C₂H₆", c: "CH₄", d: "C₃H₈", correct: "a", explanation: "To find the molecular formula, we calculate the empirical formula based on the percentage composition. If carbon is 92.3%, hydrogen is 7.7%. The ratio of moles gives CH. The molar mass of CH is 13. Since the molecular mass is 26, we multiply by 2 to get C₂H₂. Therefore, the molecular formula is C₂H₂.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "17. Silica gel, when exposed to air, turns liquid. What kind of substance is it?", a: "Deliquescent", b: "Hygroscopic", c: "Efflorescent", d: "Hydrophobic", correct: "a", explanation: "Deliquescent substances absorb moisture from the atmosphere until they dissolve in the absorbed water and form a liquid solution. Silica gel behaves this way by absorbing water vapor, which eventually makes it turn liquid when left exposed to air.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "18. In an equilibrium reaction, which of the following conditions indicate that the maximum yield of the product will be obtained?", a: "Equilibrium constant is very large", b: "ΔH = TΔS", c: "ΔH ≥ TΔS", d: "Equilibrium constant is less than zero", correct: "a", explanation: "The equilibrium constant (K) measures the extent of a reaction. A very large K means that the concentration of products is much greater than that of reactants at equilibrium. Therefore, a large equilibrium constant indicates that the reaction goes almost completely to the right, producing a maximum yield of the product.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "19. Under high pressure, real gases do not obey laws because their molecules:", a: "Have become more energetic", b: "Have become less energetic", c: "Have become smaller in size", d: "Have become larger in size", correct: "b", explanation: "At high pressures, gas molecules are forced very close to one another, and the volume occupied by the molecules themselves becomes significant. Also, the attractive forces between the molecules increase, making them deviate from ideal gas behavior. Therefore, real gases no longer obey gas laws under high pressure.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "20. The salt responsible for temporary hardness is:", a: "Calcium sulphate", b: "Magnesium chloride", c: "Calcium bicarbonate", d: "Magnesium sulphate", correct: "c", explanation: "Temporary hardness of water is caused by the presence of dissolved bicarbonates of calcium and magnesium. These salts can be removed by boiling the water, which decomposes the bicarbonates into carbonates that precipitate out. Therefore, calcium bicarbonate is responsible for temporary hardness.", section: "", passage: "", sp: "", p: "" },
+  { question: "21. Common salt (NaCl) is used to preserve foods. Which of the following properties can be used to determine its purity before use?", a: "Solubility in water", b: "Melting point", c: "Relative density", d: "Crystalline nature", correct: "b", explanation: "The melting point of a pure substance is fixed and definite. When impurities are present, the melting point changes — it either decreases or becomes less sharp. Therefore, the purity of common salt can be checked by determining its melting point. If it melts sharply at its known temperature, it is pure.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "22. The rate of a chemical reaction is NOT affected by one of these factors:", a: "Concentration", b: "Temperature", c: "Pressure", d: "Colour", correct: "d", explanation: "The rate of a chemical reaction depends on factors that influence how often and how energetically particles collide, such as temperature, pressure, surface area, and concentration. The colour of the substances has no effect on how fast the reaction occurs, so it does not affect the rate of a chemical reaction.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "23. The functional group represented in CH₃CHO is:", a: "Alkanol", b: "Alkanal", c: "Alkanone", d: "Alkanoate", correct: "b", explanation: "The compound CH₃CHO contains the -CHO group, which is known as the aldehyde or alkanal group. Compounds with this functional group end in ‘-al’, such as ethanal or methanal. Therefore, CH₃CHO represents an alkanal.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "24. On exposure to the atmosphere, a hydrated salt loses its water of crystallization to become anhydrous. This phenomenon is referred to as:", a: "Efflorescence", b: "Deliquescence", c: "Hydroscopy", d: "Hydrolysis", correct: "a", explanation: "Efflorescence occurs when a hydrated salt loses its water of crystallization on exposure to air and forms a powdery anhydrous substance. This happens because the vapor pressure of the water inside the crystal is higher than that of the surrounding air, causing water to escape.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "25. Which of the following statements is true of the electrochemical series?", a: "Electropositivity of metals increases down the series", b: "Electropositivity of non-metals decreases down the series", c: "Electronegativity of non-metals decreases", d: "Electropositivity of metals decreases down the series", correct: "d", explanation: "The electrochemical series lists elements according to their electrode potentials. As you go down the series, metals become less electropositive because their tendency to lose electrons decreases. Therefore, the electropositivity of metals decreases down the electrochemical series.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "26. Which of the following pairs are both substances deliquescent?", a: "CaCl₂ and H₂SO₄", b: "NaOH and MgSO₄·7H₂O", c: "CaCl₂ and NaOH", d: "CuO and NaCl", correct: "c", explanation: "Deliquescent substances are those that absorb moisture from the air until they dissolve in it to form a solution. Both calcium chloride (CaCl₂) and sodium hydroxide (NaOH) show this property, which is why they are used as drying agents.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "27. The bond formed between H₂O and H⁺ to form the hydroxonium ion H₃O⁺ is:", a: "Dative", b: "Covalent", c: "Electrovalent", d: "Ionic", correct: "a", explanation: "In the hydroxonium ion (H₃O⁺), the oxygen atom in water donates a lone pair of electrons to a hydrogen ion (H⁺) to form a coordinate or dative covalent bond. In this type of bond, both shared electrons come from the same atom, which in this case is oxygen.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "28. Gas molecules are said to be perfectly elastic because:", a: "They collide without loss of energy", b: "They move about in straight lines", c: "The distances between them are negligible", d: "The volume occupied by them is negligible", correct: "a", explanation: "In an ideal gas, when molecules collide with one another or with the walls of the container, they do not lose any kinetic energy. This means that their collisions are perfectly elastic, and the total energy of the system remains constant.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "29. A solid that absorbs water from the atmosphere and forms an aqueous solution is:", a: "Hydrophilic", b: "Efflorescent", c: "Deliquescent", d: "Hygroscopic", correct: "c", explanation: "A deliquescent substance absorbs water vapor from the air until it dissolves in it and forms a liquid solution. Examples include sodium hydroxide and calcium chloride. This property makes them useful as drying or moisture-absorbing agents.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "30. Which of the following can undergo both addition reaction and substitution reaction?", a: "Benzene", b: "Pentane", c: "Propane", d: "Hexane", correct: "a", explanation: "Benzene is an aromatic compound that can undergo substitution reactions, such as halogenation, and under special conditions can also undergo addition reactions, such as hydrogenation. This dual behavior makes it unique among hydrocarbons.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "31. Which of the following elements will form a basic oxide?", a: "Sulphur", b: "Chlorine", c: "Magnesium", d: "Silicon", correct: "c", explanation: "Basic oxides are formed by metals and react with acids to produce salts and water. Magnesium is a metal, and when it reacts with oxygen, it forms magnesium oxide (MgO), which is basic in nature. Nonmetals like sulphur and chlorine form acidic oxides instead.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "32. When ammonium chloride is heated, it decomposes into ammonia and hydrogen chloride gases. This reaction is best described as a:", a: "Reversible reaction", b: "Neutralization reaction", c: "Irreversible reaction", d: "Displacement reaction", correct: "a", explanation: "When ammonium chloride is heated, it breaks down into ammonia (NH₃) and hydrogen chloride (HCl) gases. When cooled, these gases recombine to form ammonium chloride again. This shows that the reaction can go in both directions, making it a reversible reaction.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "33. Which of the following compounds will show both oxidation and reduction when heated?", a: "NH₄Cl", b: "CuO", c: "NH₄NO₃", d: "CaCO₃", correct: "c", explanation: "Ammonium nitrate (NH₄NO₃) decomposes on heating to give nitrous oxide (N₂O) and water. During this process, nitrogen in the ammonium part is oxidized while nitrogen in the nitrate part is reduced. Therefore, the same compound undergoes both oxidation and reduction, a process known as disproportionation.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "34. Which of the following gases is used in welding?", a: "Nitrogen", b: "Oxygen", c: "Acetylene", d: "Hydrogen chloride", correct: "c", explanation: "Acetylene gas is used in oxy-acetylene welding. It burns in oxygen with a very hot flame that can reach about 3000°C. This high temperature allows metals to melt and join together during welding.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "35. A compound has an empirical formula CH₂O and a molar mass of 180 g/mol. What is its molecular formula?", a: "C₂H₄O₂", b: "C₃H₆O₃", c: "C₄H₈O₄", d: "C₆H₁₂O₆", correct: "d", explanation: "The empirical formula CH₂O has a molar mass of 30 g/mol. To find the molecular formula, divide the compound’s molar mass by that of the empirical formula: 180 ÷ 30 = 6. Multiply each subscript in the empirical formula by 6 to get C₆H₁₂O₆. This is the molecular formula of glucose.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "36. Which of the following statements about isotopes is correct?", a: "They have the same number of protons but different numbers of neutrons.", b: "They have different atomic numbers but same mass numbers.", c: "They have different electronic configurations.", d: "They exist only among gases.", correct: "a", explanation: "Isotopes are atoms of the same element that have the same number of protons (hence the same atomic number) but different numbers of neutrons, resulting in different mass numbers. For example, carbon-12 and carbon-14 are isotopes of carbon.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "37. When sodium reacts with water, the solution formed is:", a: "Acidic", b: "Basic", c: "Neutral", d: "Amphoteric", correct: "b", explanation: "Sodium reacts vigorously with water to form sodium hydroxide (NaOH) and hydrogen gas. Sodium hydroxide is a strong base, so the solution formed is basic in nature. The reaction also releases heat and causes the hydrogen to burn with a flame.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "38. Which of the following compounds can exhibit hydrogen bonding?", a: "CH₄", b: "NH₃", c: "HCl", d: "CO₂", correct: "b", explanation: "Hydrogen bonding occurs when hydrogen is directly attached to highly electronegative atoms such as nitrogen, oxygen, or fluorine. In ammonia (NH₃), nitrogen is electronegative and forms hydrogen bonds between molecules. This gives NH₃ its relatively high boiling point.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "39. The oxidation number of nitrogen in HNO₃ is:", a: "+1", b: "+3", c: "+5", d: "+4", correct: "c", explanation: "In HNO₃, hydrogen has an oxidation number of +1 and oxygen has -2. Let the oxidation number of nitrogen be x. Then: 1 + x + (3 × -2) = 0, which gives x = +5. Therefore, nitrogen has an oxidation number of +5 in nitric acid.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "40. Which of the following indicators is suitable for a titration between a strong acid and a weak base?", a: "Phenolphthalein", b: "Methyl orange", c: "Litmus", d: "Bromothymol blue", correct: "b", explanation: "In a titration between a strong acid and a weak base, the equivalence point occurs in the acidic range. Methyl orange changes colour in an acidic pH range (from red to yellow), making it the most suitable indicator for this type of titration.", section: "", passage: "", sp: "", p: "" }
+
+
+];
+
+  
+  
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

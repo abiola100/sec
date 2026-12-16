@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2021  JAMB: CHEMISTRY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2021 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+ 
+  
+    
+   const quizData = [
+  { question: "1. What is the common name for the compound (CH₃)₂ CH CH₂ -Br?", a: "Isobutyl bromide", b: "Methyl bromide", c: "Propyl bromide", d: "Butyl bromide", correct: "a", explanation: "The compound (CH₃)₂CHCH₂Br has a branched structure with a bromine atom attached to the end of a side chain. The prefix 'iso' indicates that the carbon atom next to the terminal carbon is attached to three other carbons. Therefore, the correct name is isobutyl bromide.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "2. The enzyme that converts glucose to ethyl alcohol is:", a: "Maltase", b: "Zymase", c: "Diastase", d: "Invertase", correct: "b", explanation: "Zymase is a complex of enzymes found in yeast that helps in converting glucose into ethyl alcohol and carbon dioxide through the process of fermentation. This reaction is what makes alcoholic drinks and causes bread to rise.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "3. The scientist who stated that matter can be converted into energy is:", a: "Boyle", b: "Lavoisier", c: "Avogadro", d: "Einstein", correct: "d", explanation: "Albert Einstein proposed the famous equation E = mc², which shows that mass and energy are interchangeable. This means that matter can be transformed into energy and energy can be transformed into matter under certain conditions.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "4. What is the IUPAC name for the compound HC≡CCH₃?", a: "Acetylene", b: "Methylacetylene", c: "Butanol", d: "Decanoic acid", correct: "b", explanation: "The compound HC≡CCH₃ has three carbon atoms with a triple bond between the first and second carbon atoms. According to IUPAC naming, it is called propyne, but the common name is methylacetylene because it has a methyl group attached to an acetylene unit.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "5. Which of the following is a non-metal that remains liquid at room temperature?", a: "Chlorine", b: "Phosphorus", c: "Bromine", d: "Helium", correct: "c", explanation: "Bromine is a reddish-brown liquid non-metal at room temperature. It is one of the only two elements that exist as a liquid at room temperature, the other being mercury which is a metal.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "6. What is the chemical name for the compound CuCO₃?", a: "Copper (III) carbonate", b: "Copper (II) carbonate", c: "Copper (I) carbonate", d: "Copper", correct: "b", explanation: "In CuCO₃, copper has a +2 oxidation state because the carbonate ion has a charge of -2. Therefore, the correct name of the compound is copper(II) carbonate.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "7. A 'breath-test' used by traffic police to check for drunken driving uses:", a: "Turmeric on filter paper", b: "Silica-gel coated with saliva nitrate", c: "Potassium permanganate-sulphuric acid", d: "Potassium dichromate-sulphuric acid", correct: "d", explanation: "The breathalyzer test contains potassium dichromate in sulphuric acid, which reacts with alcohol in a driver’s breath. If alcohol is present, it changes the color of the solution from orange to green, showing that the driver has been drinking.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "8. Which one of the following is not a mixture?", a: "Air", b: "Mercury", c: "Milk", d: "Cement", correct: "b", explanation: "Mercury is a pure element made up of only one type of atom. A mixture is made of two or more substances physically combined, but mercury exists in its pure metallic form.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "9. The atomic weight of nitrogen is:", a: "10", b: "12", c: "14", d: "16", correct: "c", explanation: "Nitrogen has an atomic number of 7 and usually contains 7 protons and 7 neutrons. The total mass number is 14, which makes its atomic weight approximately 14.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "10. The gas which causes global warming is:", a: "O₂", b: "CO₂", c: "N₂", d: "He", correct: "b", explanation: "Carbon dioxide (CO₂) is a greenhouse gas that traps heat in the Earth's atmosphere. Excessive CO₂ from burning fossil fuels increases the Earth's temperature and contributes to global warming.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "11. Oxygen is absent in:", a: "Kerosene", b: "Soil", c: "Glass", d: "Cement", correct: "a", explanation: "Kerosene is a hydrocarbon that contains only carbon and hydrogen atoms. Since it does not contain oxygen, it is said that oxygen is absent in kerosene.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "12. A sample of substances like camphor or dry ice disappears when exposed to air. This phenomenon is called:", a: "Sublimation", b: "Evaporation", c: "Diffusion", d: "Radiation", correct: "a", explanation: "Sublimation is the process in which a solid changes directly into gas without becoming a liquid first. Camphor and dry ice both undergo sublimation when exposed to air.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "13. The maximum electrons in the N shell is:", a: "2", b: "8", c: "18", d: "32", correct: "d", explanation: "The number of electrons that can occupy a shell is given by 2n², where n is the shell number. For the N shell, n = 4, so the maximum number of electrons is 2 × 4² = 32.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "14. Neutrons were discovered by:", a: "James Chadwick", b: "Ernest Rutherford", c: "J.J. Thomson", d: "John Dalton", correct: "a", explanation: "James Chadwick discovered the neutron in 1932. He found that these particles have no electrical charge and are present in the nucleus along with protons.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "15. Which of the following is not a chemical change?", a: "Burning of paper", b: "Rusting of iron", c: "Melting of ice", d: "Cooking of rice", correct: "c", explanation: "Melting of ice is a physical change because it only changes the state of matter from solid to liquid without changing the chemical composition of water.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "16. The scientist who proposed the plum pudding model of the atom was:", a: "Rutherford", b: "Dalton", c: "Thomson", d: "Bohr", correct: "c", explanation: "J.J. Thomson proposed the plum pudding model where the atom was imagined as a sphere of positive charge with electrons embedded inside it like plums in a pudding.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "17. The number of neutrons in an atom of chlorine-37 is:", a: "17", b: "18", c: "20", d: "21", correct: "c", explanation: "The atomic number of chlorine is 17, which means it has 17 protons. The mass number of chlorine-37 is 37, so the number of neutrons is 37 - 17 = 20.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "18. Which of the following statements about catalysts is correct?", a: "Catalysts increase activation energy", b: "Catalysts are permanently altered during reactions", c: "Catalysts increase the rate of chemical reaction", d: "Catalysts reduce equilibrium yield", correct: "c", explanation: "A catalyst increases the rate of a chemical reaction by lowering the activation energy required. It does not get consumed or permanently changed in the reaction.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "19. A solution that resists changes in pH is called:", a: "Neutral solution", b: "Basic solution", c: "Acidic solution", d: "Buffer solution", correct: "d", explanation: "A buffer solution maintains a nearly constant pH even when small amounts of acid or base are added. It contains a weak acid and its conjugate base or a weak base and its conjugate acid.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "20. Which of the following has the highest boiling point?", a: "Butane", b: "Methane", c: "Propane", d: "Pentane", correct: "d", explanation: "Pentane has the highest boiling point because it has the largest molecular mass among the given compounds. As the number of carbon atoms increases, the boiling point also increases due to stronger intermolecular forces.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "21. Which of the following oxides is amphoteric?", a: "CaO", b: "Na₂O", c: "Al₂O₃", d: "CO₂", correct: "c", explanation: "Aluminium oxide (Al₂O₃) is amphoteric because it can react with both acids and bases to form salts and water. This dual behaviour shows that it has both acidic and basic properties.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "22. The process of coating iron with zinc to prevent rusting is called:", a: "Alloying", b: "Electroplating", c: "Galvanization", d: "Painting", correct: "c", explanation: "Galvanization is the process of applying a protective layer of zinc on iron to prevent rusting. The zinc coating acts as a barrier, and even if scratched, it prevents oxidation by corroding first instead of the iron.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "23. Which of these elements is a halogen?", a: "Oxygen", b: "Fluorine", c: "Nitrogen", d: "Sulphur", correct: "b", explanation: "Fluorine is a halogen element that belongs to Group 17 of the periodic table. Halogens are highly reactive non-metals that form salts when combined with metals.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "24. The oxidation number of sulphur in H₂SO₄ is:", a: "+2", b: "+4", c: "+6", d: "0", correct: "c", explanation: "In H₂SO₄, each hydrogen has a +1 charge and each oxygen has a -2 charge. The total charge must be zero, so the sulphur must have an oxidation number of +6 to balance the charges.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "25. Which of the following gases is used in the manufacture of ammonia?", a: "Nitrogen and hydrogen", b: "Nitrogen and oxygen", c: "Nitrogen and chlorine", d: "Hydrogen and carbon dioxide", correct: "a", explanation: "Ammonia is manufactured by combining nitrogen and hydrogen gases in the Haber process. Under high pressure and temperature, with an iron catalyst, they react to form ammonia gas (NH₃).", section: "", passage: "", sp: "", p: "" },
+
+  { question: "26. The electronic configuration of calcium is:", a: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s²", b: "1s² 2s² 2p⁶ 3s² 3p⁵", c: "1s² 2s² 2p⁶ 3s² 3p⁶", d: "1s² 2s² 2p⁶ 3s² 4s¹", correct: "a", explanation: "Calcium has an atomic number of 20, which means it has 20 electrons. These are distributed as 2 in the first shell, 8 in the second, 8 in the third, and 2 in the fourth, giving the configuration 1s² 2s² 2p⁶ 3s² 3p⁶ 4s².", section: "", passage: "", sp: "", p: "" },
+
+  { question: "27. Which of the following is a reducing agent?", a: "KMnO₄", b: "H₂O₂", c: "H₂S", d: "Cl₂", correct: "c", explanation: "Hydrogen sulphide (H₂S) acts as a reducing agent because it donates hydrogen or electrons to other substances during chemical reactions, getting oxidized to sulphur or sulphur dioxide.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "28. Which of these processes is not a separation technique?", a: "Filtration", b: "Distillation", c: "Condensation", d: "Chromatography", correct: "c", explanation: "Condensation is a process where gas changes into liquid, but it is not a separation technique. Filtration, distillation, and chromatography are actual methods used to separate mixtures into their components.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "29. Which of the following compounds will decolourize bromine water?", a: "Ethane", b: "Ethene", c: "Methane", d: "Propane", correct: "b", explanation: "Ethene is an unsaturated hydrocarbon containing a double bond. It reacts with bromine water, breaking the double bond and causing the reddish-brown bromine water to lose its colour.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "30. The pH of a neutral solution at 25°C is:", a: "1", b: "7", c: "10", d: "14", correct: "b", explanation: "A neutral solution, such as pure water, has equal concentrations of hydrogen ions (H⁺) and hydroxide ions (OH⁻). At 25°C, this balance gives a pH value of 7.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "31. Which of the following elements forms a cation with a +2 charge?", a: "Sodium", b: "Calcium", c: "Potassium", d: "Aluminum", correct: "b", explanation: "Calcium has two electrons in its outermost shell, which it easily loses to form a stable Ca²⁺ ion with a +2 charge.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "32. The process of solid changing directly to gas is called:", a: "Evaporation", b: "Condensation", c: "Sublimation", d: "Freezing", correct: "c", explanation: "Sublimation is the direct change of a solid into a gas without becoming liquid. Substances such as dry ice and camphor undergo sublimation when exposed to air.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "33. The first periodic table was arranged by:", a: "Dalton", b: "Mendeleev", c: "Moseley", d: "Bohr", correct: "b", explanation: "Dmitri Mendeleev arranged the first periodic table based on the increasing atomic masses of elements and grouped them according to similar chemical properties.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "34. The law that states that equal volumes of gases contain equal number of molecules is:", a: "Boyle’s law", b: "Charles’s law", c: "Avogadro’s law", d: "Graham’s law", correct: "c", explanation: "Avogadro’s law states that equal volumes of all gases, under the same temperature and pressure, contain equal numbers of molecules. This law forms the basis of the concept of the mole.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "35. The major constituent of natural gas is:", a: "Methane", b: "Ethane", c: "Propane", d: "Butane", correct: "a", explanation: "Methane (CH₄) is the main component of natural gas, making up about 85–95 percent. It is used as a clean fuel for cooking and electricity generation.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "36. Which of the following elements is used in the making of light bulb filaments?", a: "Copper", b: "Iron", c: "Tungsten", d: "Nickel", correct: "c", explanation: "Tungsten is used in light bulb filaments because it has a very high melting point and can withstand high temperatures without melting or evaporating easily.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "37. The process by which a liquid changes to gas below its boiling point is:", a: "Condensation", b: "Evaporation", c: "Freezing", d: "Sublimation", correct: "b", explanation: "Evaporation occurs when molecules at the surface of a liquid gain enough energy to escape into the gas phase, even before the boiling point is reached.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "38. Which of the following gases supports combustion?", a: "Nitrogen", b: "Oxygen", c: "Carbon dioxide", d: "Hydrogen", correct: "b", explanation: "Oxygen is essential for combustion because it reacts with fuels to produce heat and light energy. Without oxygen, burning cannot occur.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "39. Which of these is not a noble gas?", a: "Argon", b: "Krypton", c: "Neon", d: "Chlorine", correct: "d", explanation: "Chlorine is not a noble gas. It is a halogen, which is very reactive, while noble gases are found in Group 18 and are chemically inactive.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "40. Which of these acids is found in vinegar?", a: "Tartaric acid", b: "Citric acid", c: "Acetic acid", d: "Oxalic acid", correct: "c", explanation: "Vinegar contains acetic acid, which gives it its sour taste and strong smell. It is produced by the fermentation of ethanol by acetic acid bacteria.", section: "", passage: "", sp: "", p: "" }
+
+
+];
+
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

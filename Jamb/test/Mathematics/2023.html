@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Mathematics.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2023 JAMB: MATHEMATICS</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2023 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+     const quizData = [ 
+  // Section A: Algebra (1–15)
+  { 
+    question: "1. Solve for x: 3x - 5 = 16.", 
+    a: "7", 
+    b: "6", 
+    c: "5", 
+    d: "4", 
+    correct: "a", 
+    section: "Section A: Algebra (1–15)", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "To solve 3x - 5 = 16, we need to make x the subject. Step 1: Add 5 to both sides to remove -5, giving 3x = 21. Step 2: Divide both sides by 3 to isolate x. That gives x = 21 ÷ 3 = 7. Therefore, x = 7."
+  },
+
+  { 
+    question: "2. If 2x + 3 = 11, what is x?", 
+    a: "4", 
+    b: "3", 
+    c: "5", 
+    d: "6", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "We want to find x in 2x + 3 = 11. Step 1: Subtract 3 from both sides to remove the +3, giving 2x = 8. Step 2: Divide both sides by 2 to make x the subject. That gives x = 8 ÷ 2 = 4. So x = 4."
+  },
+
+  { 
+    question: "3. Expand: (x + 2)(x - 3).", 
+    a: "x² - x - 6", 
+    b: "x² - x + 6", 
+    c: "x² + x - 6", 
+    d: "x² - 6", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "To expand (x + 2)(x - 3), multiply each term in the first bracket by each term in the second bracket. Step 1: x × x = x². Step 2: x × (-3) = -3x. Step 3: 2 × x = 2x. Step 4: 2 × (-3) = -6. Combine like terms: x² - 3x + 2x - 6 = x² - x - 6. Therefore, the expansion is x² - x - 6."
+  },
+
+  { 
+    question: "4. Factorize: x² - 5x + 6.", 
+    a: "(x - 2)(x - 3)", 
+    b: "(x + 2)(x - 3)", 
+    c: "(x - 1)(x - 6)", 
+    d: "(x + 1)(x - 6)", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "We want two numbers that multiply to give +6 and add to give -5. These numbers are -2 and -3. So we can write x² - 5x + 6 as (x - 2)(x - 3). That is the factorized form."
+  },
+
+  { 
+    question: "5. Solve x² - 4 = 0.", 
+    a: "±2", 
+    b: "±4", 
+    c: "±1", 
+    d: "±3", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "We start with x² - 4 = 0. Add 4 to both sides to get x² = 4. Take the square root of both sides. When we take the square root, we get two possible values: x = +2 or x = -2. So x = ±2."
+  },
+
+  { 
+    question: "6. Differentiate f(x) = x² + 3x + 2.", 
+    a: "2x + 3", 
+    b: "2x + 2", 
+    c: "x + 3", 
+    d: "x + 2", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "To differentiate, use the rule d/dx of xⁿ = n×xⁿ⁻¹. Step 1: The derivative of x² is 2x. Step 2: The derivative of 3x is 3. Step 3: The derivative of a constant (2) is 0. Combine them: 2x + 3. So f'(x) = 2x + 3."
+  },
+
+  { 
+    question: "7. Integrate ∫ (3x² + 2x) dx.", 
+    a: "x³ + x² + C", 
+    b: "x³ + x²", 
+    c: "x³ + x + C", 
+    d: "x² + x + C", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "To integrate, use the rule ∫xⁿ dx = xⁿ⁺¹ ÷ (n + 1) + C. Step 1: For 3x², increase the power by 1 to get x³, then divide by 3. 3 ÷ 3 = 1, so it becomes x³. Step 2: For 2x, increase power to 2, divide by 2, giving x². Combine them with constant of integration C: x³ + x² + C."
+  },
+
+  { 
+    question: "8. Find derivative of f(x) = 4x³ - 2x² + x.", 
+    a: "12x² - 4x + 1", 
+    b: "12x² - 4x", 
+    c: "12x² - 2x + 1", 
+    d: "12x² - 2x", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "Differentiate term by term. Step 1: Derivative of 4x³ is 12x². Step 2: Derivative of -2x² is -4x. Step 3: Derivative of x is 1. Combine: 12x² - 4x + 1."
+  },
+
+  { 
+    question: "9. Integrate ∫ (5x³ - 3x² + x) dx.", 
+    a: "5/4 x⁴ - x³ + 1/2 x² + C", 
+    b: "5/4 x⁴ - x³ + 1/2 x + C", 
+    c: "5/4 x⁴ - x² + 1/2 x + C", 
+    d: "5/4 x⁴ - x³ + 1/2 x²", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "Integrate term by term. Step 1: ∫5x³ dx = 5 × x⁴ ÷ 4 = 5/4 x⁴. Step 2: ∫(-3x²) dx = -3 × x³ ÷ 3 = -x³. Step 3: ∫x dx = x² ÷ 2 = 1/2 x². Combine them and add +C for constant of integration: 5/4 x⁴ - x³ + 1/2 x² + C."
+  },
+
+  { 
+    question: "10. Derivative of f(x) = sin x.", 
+    a: "cos x", 
+    b: "-cos x", 
+    c: "sin x", 
+    d: "-sin x", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The rule of differentiation for trigonometric functions says that d/dx of sin x = cos x. Therefore, the derivative of sin x is cos x."
+  },
+  
+  { 
+    question: "11. Solve for θ: tan θ = 1.", 
+    a: "45°", 
+    b: "30°", 
+    c: "60°", 
+    d: "90°", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "We know that tan θ = opposite ÷ adjacent. From standard trigonometric ratios, tan 45° = 1 because the opposite and adjacent sides of a 45° triangle are equal. Therefore, when tan θ = 1, θ must be 45°."
+  },
+
+  { 
+    question: "12. Calculate cos 60°.", 
+    a: "1/2", 
+    b: "√3/2", 
+    c: "√2/2", 
+    d: "1", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "From standard trigonometric values, in a right-angled triangle of 30°, 60°, and 90°, the cosine of 60° equals adjacent side divided by hypotenuse. That ratio gives 1/2. So, cos 60° = 1/2."
+  },
+
+  { 
+    question: "13. Find sin 30°.", 
+    a: "1/2", 
+    b: "√3/2", 
+    c: "√2/2", 
+    d: "1", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "In a standard 30°–60°–90° triangle, the side opposite 30° is half of the hypotenuse. Since sine is opposite over hypotenuse, sin 30° = 1/2."
+  },
+
+  { 
+    question: "14. Find sin 45°.", 
+    a: "√2/2", 
+    b: "1/2", 
+    c: "√3/2", 
+    d: "1", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "In a 45°–45°–90° triangle, both legs are equal and the hypotenuse is √2 times a leg. So, sin 45° = opposite ÷ hypotenuse = 1 ÷ √2 = √2/2."
+  },
+
+  { 
+    question: "15. If cos θ = 1/2, find θ.", 
+    a: "60°", 
+    b: "30°", 
+    c: "45°", 
+    d: "90°", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "We know from trigonometric values that cos 60° = 1/2. Therefore, if cos θ = 1/2, then θ must be 60°."
+  },
+
+ 
+  { 
+    question: "16. Sum of interior angles of a triangle.", 
+    a: "180°", 
+    b: "90°", 
+    c: "360°", 
+    d: "270°", 
+    correct: "a", 
+    section: "Section B: Geometry & Trigonometry (16–30)", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "A triangle can be divided into two right angles, each measuring 90°. The total sum of all interior angles in any triangle is 180°. This rule applies to all types of triangles — scalene, isosceles, and equilateral."
+  },
+
+  { 
+    question: "17. Right triangle sides 3 cm and 4 cm. Hypotenuse?", 
+    a: "5 cm", 
+    b: "6 cm", 
+    c: "7 cm", 
+    d: "8 cm", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "We can find the hypotenuse using Pythagoras’ theorem: Hypotenuse² = (3)² + (4)² = 9 + 16 = 25. Taking the square root gives hypotenuse = √25 = 5 cm."
+  },
+
+  { 
+    question: "18. Area of a circle of radius r?", 
+    a: "πr²", 
+    b: "πd²", 
+    c: "½ πr²", 
+    d: "πr", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The formula for the area of a circle is given by A = πr², where r is the radius. It means we square the radius and multiply by π (approximately 3.142)."
+  },
+
+  { 
+    question: "19. Circumference of a circle of radius r?", 
+    a: "2πr", 
+    b: "πd", 
+    c: "πr²", 
+    d: "πr", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The formula for the circumference (the distance around a circle) is C = 2πr. This means we multiply the radius by 2 and then multiply by π."
+  },
+
+  { 
+    question: "20. Area of a rectangle 8 cm by 6 cm.", 
+    a: "48 cm²", 
+    b: "30 cm²", 
+    c: "32 cm²", 
+    d: "28 cm²", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The area of a rectangle is found by multiplying length by width. Here, length = 8 cm and width = 6 cm. So, Area = 8 × 6 = 48 cm²."
+  },
+  
+  { 
+    question: "21. Cube with side 3 cm. Volume?", 
+    a: "27 cm³", 
+    b: "18 cm³", 
+    c: "9 cm³", 
+    d: "36 cm³", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The formula for the volume of a cube is Volume = side³. Since each side of the cube is 3 cm, Volume = 3 × 3 × 3 = 27 cm³. Therefore, the volume of the cube is 27 cm³."
+  },
+
+  { 
+    question: "22. Sphere radius 7 cm. Volume = 4/3 πr³.", 
+    a: "1436 cm³", 
+    b: "1450 cm³", 
+    c: "1420 cm³", 
+    d: "1400 cm³", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "To find the volume of a sphere, we use V = 4/3 πr³. Here, r = 7 cm. So, V = 4/3 × π × 7³. Step 1: 7³ = 343. Step 2: 4/3 × 343 = 457.33. Step 3: Multiply by π (3.142). 457.33 × 3.142 ≈ 1436 cm³. Therefore, the volume is approximately 1436 cm³."
+  },
+
+  { 
+    question: "23. Distance between points (-1,5) and (2,1).", 
+    a: "5", 
+    b: "6", 
+    c: "7", 
+    d: "8", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "We use the distance formula: d = √((x₂ - x₁)² + (y₂ - y₁)²). Here, (x₁, y₁) = (-1, 5) and (x₂, y₂) = (2, 1). Step 1: x₂ - x₁ = 2 - (-1) = 3. Step 2: y₂ - y₁ = 1 - 5 = -4. Step 3: Substitute: d = √(3² + (-4)²) = √(9 + 16) = √25 = 5. So, the distance is 5 units."
+  },
+
+  { 
+    question: "24. Hypotenuse of right triangle with sides 5 cm and 12 cm.", 
+    a: "13 cm", 
+    b: "14 cm", 
+    c: "15 cm", 
+    d: "16 cm", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "Using Pythagoras’ theorem: Hypotenuse² = (5)² + (12)² = 25 + 144 = 169. Take the square root: √169 = 13 cm. Therefore, the hypotenuse is 13 cm."
+  },
+
+  { 
+    question: "25. Interior angle of regular polygon is 150°. Number of sides?", 
+    a: "12", 
+    b: "10", 
+    c: "15", 
+    d: "18", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The formula for interior angle of a regular polygon is (n - 2) × 180 / n. Let this equal 150°. So, (n - 2) × 180 / n = 150. Multiply both sides by n: 180n - 360 = 150n. Simplify: 30n = 360. Divide both sides by 30: n = 12. Therefore, the polygon has 12 sides."
+  },
+
+  { 
+    question: "26. Find gradient of line through (-2,4) and (3,-6).", 
+    a: "-2", 
+    b: "2", 
+    c: "1/2", 
+    d: "-1/2", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The gradient (m) of a line is given by (y₂ - y₁) ÷ (x₂ - x₁). Using (-2,4) and (3,-6): y₂ - y₁ = -6 - 4 = -10. x₂ - x₁ = 3 - (-2) = 5. So, m = -10 ÷ 5 = -2. Therefore, the gradient is -2."
+  },
+
+  { 
+    question: "27. Area of triangle with sides 6 cm, 8 cm, 10 cm.", 
+    a: "24 cm²", 
+    b: "48 cm²", 
+    c: "30 cm²", 
+    d: "20 cm²", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "We can use Heron’s formula: s = (a + b + c)/2. Here, a = 6, b = 8, c = 10. So, s = (6 + 8 + 10)/2 = 24/2 = 12. Then, Area = √[s(s - a)(s - b)(s - c)] = √[12(12 - 6)(12 - 8)(12 - 10)] = √[12 × 6 × 4 × 2] = √576 = 24 cm². Therefore, the area is 24 cm²."
+  },
+
+  { 
+    question: "28. Airplane flies 500 km East, then 1200 km South. Distance from start?", 
+    a: "1300 km", 
+    b: "1400 km", 
+    c: "1500 km", 
+    d: "1250 km", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The path forms a right-angled triangle, where East and South are perpendicular. Use Pythagoras’ theorem: distance² = 500² + 1200² = 250000 + 1440000 = 1690000. Take the square root: √1690000 = 1300 km. So, the airplane is 1300 km from the starting point."
+  },
+
+  { 
+    question: "29. Arc of circle radius 9 cm subtends 120°. Length of arc?", 
+    a: "6π cm", 
+    b: "3π cm", 
+    c: "9π cm", 
+    d: "12π cm", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The formula for length of an arc is L = (θ/360) × 2πr. Here, θ = 120°, r = 9 cm. Substitute: L = (120/360) × 2π × 9 = (1/3) × 18π = 6π cm. Therefore, the arc length is 6π cm."
+  },
+
+  { 
+    question: "30. Area of rhombus with diagonals 16 cm and 12 cm.", 
+    a: "96 cm²", 
+    b: "100 cm²", 
+    c: "112 cm²", 
+    d: "120 cm²", 
+    correct: "a", 
+    section: "", 
+    passage: "", 
+    sp: "", 
+    p: "",
+    explanation: "The formula for area of a rhombus is (1/2) × d₁ × d₂. Here, d₁ = 16 cm and d₂ = 12 cm. So, Area = 1/2 × 16 × 12 = 8 × 12 = 96 cm²."
+  },
+
+  { 
+    question: "31. Mean of 5, 10, 15, 20, 25.", 
+    a: "15", 
+    b: "18", 
+    c: "20", 
+    d: "12", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "To find the mean, we add all the values and divide by how many values there are. Step 1: 5 + 10 + 15 + 20 + 25 = 75. Step 2: There are 5 numbers. Step 3: Mean = 75 ÷ 5 = 15. Therefore, the mean is 15."
+  },
+
+  { 
+    question: "32. Median of 12, 15, 18, 21, 24, 27, 30.", 
+    a: "21", 
+    b: "18", 
+    c: "20", 
+    d: "24", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "The median is the middle number when the data is arranged in order. Since there are 7 numbers, the middle one is the 4th value. Counting: 12 (1st), 15 (2nd), 18 (3rd), 21 (4th). Therefore, the median is 21."
+  },
+
+  { 
+    question: "33. Mode of 2, 4, 6, 8, 4, 10, 12.", 
+    a: "4", 
+    b: "6", 
+    c: "8", 
+    d: "10", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "The mode is the number that appears most often. In this list, 4 appears twice while all others appear once. Therefore, the mode is 4."
+  },
+
+  { 
+    question: "34. Range of 8, 12, 5, 20, 15.", 
+    a: "15", 
+    b: "10", 
+    c: "20", 
+    d: "12", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "The range is the difference between the largest and smallest numbers. The largest number is 20, and the smallest is 5. So, Range = 20 − 5 = 15. Therefore, the range is 15."
+  },
+
+  { 
+    question: "35. Probability of getting a head when a coin is tossed.", 
+    a: "1/2", 
+    b: "1/3", 
+    c: "1/4", 
+    d: "1", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "A coin has two sides: head and tail. There is only one head, and there are two possible outcomes. Probability = Number of favourable outcomes ÷ Total outcomes = 1 ÷ 2 = 1/2. Therefore, the probability of getting a head is 1/2."
+  },
+
+  { 
+    question: "36. A die is rolled once. Probability of getting an even number.", 
+    a: "1/2", 
+    b: "1/3", 
+    c: "1/6", 
+    d: "2/3", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "A die has 6 faces: 1, 2, 3, 4, 5, 6. The even numbers are 2, 4, and 6. There are 3 even numbers out of 6 possible outcomes. Probability = 3/6 = 1/2. Therefore, the probability is 1/2."
+  },
+
+  { 
+    question: "37. A bag has 4 red, 5 blue, 3 green balls. Probability of picking a red ball.", 
+    a: "1/3", 
+    b: "1/4", 
+    c: "1/2", 
+    d: "1/12", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "Total balls = 4 + 5 + 3 = 12. Number of red balls = 4. Probability = 4 ÷ 12 = 1/3. Therefore, the probability of picking a red ball is 1/3."
+  },
+
+  { 
+    question: "38. Two coins tossed. Probability of getting two heads.", 
+    a: "1/4", 
+    b: "1/3", 
+    c: "1/2", 
+    d: "3/4", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "Possible outcomes are HH, HT, TH, TT. There is only one outcome with two heads (HH). So, Probability = 1 ÷ 4 = 1/4. Therefore, the probability of getting two heads is 1/4."
+  },
+
+  { 
+    question: "39. Probability of getting an odd number when a die is rolled.", 
+    a: "1/2", 
+    b: "1/3", 
+    c: "1/6", 
+    d: "2/3", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "A die shows 1, 2, 3, 4, 5, and 6. The odd numbers are 1, 3, and 5. There are 3 odd numbers out of 6 total outcomes. So, Probability = 3/6 = 1/2. Therefore, the probability is 1/2."
+  },
+
+  { 
+    question: "40. A card is drawn from a deck of 52 cards. Probability of drawing a king.", 
+    a: "1/13", 
+    b: "1/12", 
+    c: "1/26", 
+    d: "1/52", 
+    correct: "a", 
+    section: "", 
+    sp: "", 
+    p: "",
+    explanation: "In a standard deck of 52 cards, there are 4 kings (one in each suit). Therefore, Probability = 4 ÷ 52 = 1/13. So, the probability of drawing a king is 1/13."
+  }
+
+
+
+
+
+];
+
+  
+   
+    
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

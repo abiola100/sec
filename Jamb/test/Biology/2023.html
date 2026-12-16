@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Biology.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2023  JAMB: BIOLOGY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2023 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   
+   const quizData = [
+  { question: "1. Which of the following is an example of a microorganism in action as a disease vector?", a: "Fungi decomposing dead plant material", b: "Mosquito transmitting malaria", c: "Bacteria causing food poisoning", d: "Algae producing oxygen through photosynthesis", correct: "b", explanation: "Mosquitoes transmit Plasmodium, the parasite that causes malaria." },
+
+  { question: "2. The membrane around the vacuole is known as:", a: "Elaioplast", b: "Amyloplast", c: "Tonoplast", d: "Cytoplast", correct: "c", explanation: "The tonoplast surrounds the vacuole and regulates the movement of substances in and out." },
+
+  { question: "3. Which of the following is evidence of evolution?", a: "All of the above", b: "Similarities in embryonic development", c: "Fossils of extinct organisms", d: "Homologous structures in different species", correct: "a", explanation: "Fossils, embryonic similarities, and homologous structures all provide evidence of evolution." },
+
+  { question: "4. Which of these is the most inclusive level of classification in the Linnaean system?", a: "Kingdom", b: "Domain", c: "Class", d: "Phylum", correct: "b", explanation: "Domain is the broadest taxonomic category in biological classification." },
+
+  { question: "5. Which of the following is a method of asexual reproduction in plants?", a: "Pollination", b: "Vegetative propagation", c: "Seed dispersal", d: "Fertilization", correct: "b", explanation: "Vegetative propagation allows plants to reproduce without gametes." },
+
+  { question: "6. Most fishes do not sink in water because of the presence of:", a: "Swim bladder", b: "Air bladder", c: "Air sacs", d: "Air in spongy bones", correct: "a", explanation: "The swim bladder provides buoyancy, preventing fishes from sinking." },
+
+  { question: "7. Which of the following is a characteristic of cells related to irritability?", a: "Ability to respond to stimuli", b: "Ability to synthesize proteins", c: "Ability to generate energy", d: "Ability to replicate DNA", correct: "a", explanation: "Irritability is the ability of cells to respond to environmental stimuli." },
+
+  { question: "8. Which of these processes is not involved in photosynthesis?", a: "Absorption of carbon dioxide", b: "Conversion of light energy to chemical energy", c: "Oxidation of glucose", d: "Absorption of water", correct: "c", explanation: "Glucose oxidation occurs during respiration, not photosynthesis." },
+
+  { question: "9. Which of the following is responsible for transporting water and minerals in plants?", a: "Phloem", b: "Xylem", c: "Cortex", d: "Cambium", correct: "b", explanation: "Xylem carries water and minerals from the roots to other parts of the plant." },
+
+  { question: "10. The mitochondrion consists of:", a: "Chemicals that break up complex compounds in the cells into simpler compounds", b: "Rich store of ribonucleic acid", c: "Digestive enzymes and hormones", d: "Protein phosphorus and fats", correct: "a", explanation: "Mitochondria release energy by breaking down nutrients into simpler compounds." },
+
+  { question: "11. In amoeba, the ectoplasm is bounded by a thin membrane known as:", a: "Plasmasol", b: "Plasmagel", c: "Plasmalemma", d: "Protoplasm", correct: "c", explanation: "The plasmalemma surrounds the amoeba's cytoplasm and controls material exchange." },
+
+  { question: "12. Centipedes are:", a: "Equally dangerous as millipedes", b: "Less dangerous than millipedes", c: "More dangerous than millipedes", d: "There are not many articular surfaces", correct: "c", explanation: "Centipedes have venomous bites, making them more dangerous than millipedes." },
+
+  { question: "13. The immature fruits of opium poppy are:", a: "Capsules", b: "Berries", c: "Drupes", d: "Achenes", correct: "a", explanation: "Immature opium poppy fruits are capsules that later release seeds." },
+
+  { question: "14. Which type of cartilage is found in the external ear, epiglottis, and larynx?", a: "Hyaline cartilage", b: "Fibrocartilage", c: "Elastic cartilage", d: "None of the above", correct: "c", explanation: "Elastic cartilage provides flexibility to the ear, epiglottis, and larynx." },
+
+  { question: "15. Which of these lacks a true nucleus?", a: "Amoeba", b: "Moss", c: "Rhizopus", d: "Bacteria", correct: "d", explanation: "Bacteria are prokaryotic cells and do not have a true nucleus." },
+
+  { question: "16. The inner ear has two types of coiled structures called cochlea which:", a: "Receives sound impulses", b: "Has sensory cells which carry impulses to the spinal cord", c: "Connects to the eustachian tube", d: "Possess cells sensitive to balance", correct: "d", explanation: "Cochlea contains sensory cells that help maintain balance." },
+
+  { question: "17. The viruses are the smallest known organisms and are divided into two parts; the outer part and the inner part. The outer part is protein and the inner part is:", a: "Nucleus", b: "Vacuole", c: "Particle", d: "DNA and RNA", correct: "d", explanation: "Viruses have nucleic acid (DNA or RNA) enclosed within a protein coat." },
+
+  { question: "18. The thallus of a lichen consists of:", a: "A virus and a fungus", b: "Algae cells and fungal hyphae", c: "Bacterial and fungal cells", d: "Soredium and basidiomycetes", correct: "b", explanation: "Lichen is a symbiotic association of algae and fungi." },
+
+  { question: "19. The palisade parenchyma is found in the:", a: "Stem", b: "Leaf", c: "Flower", d: "Root", correct: "b", explanation: "Palisade parenchyma is the main photosynthetic tissue in leaves." },
+
+  { question: "20. The term 'cell' was given by:", a: "Robert Hooke", b: "Schwann", c: "De Bary", d: "Tatum", correct: "a", explanation: "Robert Hooke first observed and named cells in cork tissue." },
+
+  { question: "21. Which of the following is a characteristic of asexual reproduction?", a: "Involves two parents", b: "Offspring are genetically identical to parents", c: "Requires gametes", d: "Occurs only in plants", correct: "b", explanation: "Asexual reproduction produces offspring genetically identical to the parent." },
+
+  { question: "22. The process by which green plants manufacture food using sunlight is called:", a: "Respiration", b: "Transpiration", c: "Photosynthesis", d: "Germination", correct: "c", explanation: "Photosynthesis converts light energy into chemical energy in plants." },
+
+  { question: "23. Which of the following is not a function of the skeletal system?", a: "Protection of internal organs", b: "Production of blood cells", c: "Storage of minerals", d: "Production of hormones", correct: "d", explanation: "The skeletal system does not produce hormones." },
+
+  { question: "24. The basic unit of heredity is:", a: "Gene", b: "Chromosome", c: "DNA", d: "Protein", correct: "a", explanation: "Genes carry hereditary information from one generation to the next." },
+
+  { question: "25. The process by which cells obtain energy from glucose is called:", a: "Photosynthesis", b: "Respiration", c: "Transpiration", d: "Fermentation", correct: "b", explanation: "Respiration breaks down glucose to release energy for cellular activities." },
+
+  { question: "26. Which of the following is a characteristic of living organisms?", a: "Ability to move", b: "Ability to respond to stimuli", c: "Ability to breathe", d: "Ability to produce light", correct: "b", explanation: "Responding to stimuli is a fundamental characteristic of living organisms." },
+
+  { question: "27. The organ responsible for filtering blood in humans is the:", a: "Heart", b: "Kidney", c: "Liver", d: "Lungs", correct: "b", explanation: "Kidneys remove wastes and excess substances from the blood." },
+
+  { question: "28. A tree growing with broad and ever-green leaves is likely located in:", a: "A tropical rainforest", b: "A desert biome", c: "A tundra ecosystem", d: "A deciduous forest", correct: "a", explanation: "Tropical rainforests support evergreen, broad-leaved trees due to high rainfall." },
+
+  { question: "29. Which inorganic material is needed for photosynthesis?", a: "Oxygen", b: "Carbon dioxide", c: "Nitrogen", d: "Iron", correct: "b", explanation: "Carbon dioxide is required for photosynthesis to produce glucose." },
+
+  { question: "30. The excretory organ of the earthworm is:", a: "Kidneys", b: "Malpighian tubules", c: "Nephridia", d: "Lungs", correct: "c", explanation: "Nephridia remove nitrogenous wastes from the body of earthworms." },
+
+  { question: "31. Opium poppy produces:", a: "Nicotine", b: "Quinine", c: "Morphine", d: "Caffeine", correct: "c", explanation: "Morphine is the active alkaloid obtained from opium poppy." },
+
+  { question: "32. Agglutination occurs when blood is passed from blood group:", a: "A to AB", b: "AB to A", c: "O to AB", d: "O to A", correct: "b", explanation: "Incompatible blood groups cause agglutination, as seen from AB to A transfusion." },
+
+  { question: "33. The part of the fish's body that is sensitive to vibration is:", a: "Lateral fin", b: "Dorsal fin", c: "Gills", d: "Tail fin", correct: "a", explanation: "The lateral line system detects vibrations in water, helping fish sense movement." },
+
+  { question: "34. The bird shown below:", a: "Captures fast-moving prey in flight", b: "Probes for insects hidden in tree bark", c: "Sips nectar", d: "Catches fish in shallow water", correct: "b", explanation: "Some birds feed by probing tree bark to find hidden insects." },
+
+  { question: "35. Which type of cartilage provides a smooth surface for joint movement and is commonly found in the ribs, trachea, and bronchi?", a: "Fibrocartilage", b: "Elastic cartilage", c: "Hyaline cartilage", d: "Articular cartilage", correct: "c", explanation: "Hyaline cartilage provides smooth surfaces for joint movement." },
+
+  { question: "36. On storage, the sweetness of corn is lost. This is because:", a: "Polysaccharide is reconverted into soluble sugar", b: "Concentration of sugar increases due to storage", c: "Of conversion of sugar to polysaccharide", d: "Enzymes responsible for the conversion are lost", correct: "c", explanation: "Sugar in corn converts into starch over time, reducing sweetness." },
+
+  { question: "37. The eye worm is known as:", a: "Wuchereria bancrofti", b: "Brugia malayi", c: "Loa loa", d: "Dracunculus medinensis", correct: "c", explanation: "Loa loa is a parasitic worm that infects the human eye." },
+
+  { question: "38. Which of these plants is not a pitcher plant?", a: "Nepenthes", b: "Crotalaria", c: "Sarracenia", d: "Dionaea", correct: "b", explanation: "Crotalaria is not a carnivorous pitcher plant, unlike Nepenthes and Sarracenia." },
+
+  { question: "39. One of these arthropods is a carrier of viruses and other microorganisms:", a: "Termite", b: "Ant", c: "Bee", d: "Flea", correct: "d", explanation: "Fleas act as vectors and can transmit diseases to humans and animals." },
+
+  { question: "40. The mitochondrion consists of:", a: "Chemicals that break up complex compounds in the cells into simpler compounds", b: "Rich store of ribonucleic acid", c: "Digestive enzymes and hormones", d: "Protein phosphorus and fats", correct: "a", explanation: "Mitochondria release energy from nutrients by breaking them into simpler compounds." }
+];
+
+    
+  
+   
+   
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

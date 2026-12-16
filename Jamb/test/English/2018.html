@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2018 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2018 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+
+    const quizData = [
+  // Section A: Passage-Based Comprehension 1
+  {
+    question: "1. According to this passage, it gives the child great pleasure:",
+    a: "for Daddy to see the tower he has built",
+    b: "to destroy the tower himself",
+    c: "to see his tower accidentally destroyed",
+    d: "to be helped to destroy the tower",
+    correct: "b",
+    section: "Passage I — Comprehension (Questions 1–4)",
+    passage: "Read the passage and answer Questions 1–4.",
+    sp: "Passage:",
+    p: "In order to approach the problem of anxiety in play, let us consider the activity of building and destroying a tower. Many a mother thinks that her little son is in a 'destructive stage' or even has a 'destructive personality' because after building a big, big tower, the boy cannot follow her advice to leave the tower for Daddy to see, but instead must kick it and make it collapse. The almost manic pleasure with which children watch the collapse in a second of the product of long play-labour has puzzled many, especially since the child does not appreciate it at all if his tower falls by accident or by a helpful uncle’s hand. He, the builder, must destroy it himself. This game, I should think, arises from the not so distant experience of sudden falls at the very time when standing upright on wobbly legs afforded a new and fascinating perspective on existence. The child who consequently learns to make a tower 'stand up' enjoys causing the same tower to waver and collapse; in addition to the active mastery over a previously passive event, it makes one feel stronger to know that there is somebody weaker—and towers, unlike little sister, can't cry and call, 'Mummy!'",
+    explanation: "The passage clearly explains that the child gains almost manic pleasure when he personally destroys the tower he built. He does not feel the same enjoyment if it falls accidentally or if someone else destroys it. This shows that the joy comes from actively participating in the destruction himself, not from someone else observing or helping."
+  },
+  {
+    question: "2. What other feeling does the child derive from the fall of his tower apart from pleasure?",
+    a: "Strength",
+    b: "Anxiety",
+    c: "Pity",
+    d: "Depression",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage mentions that when the child makes the tower collapse, he feels stronger because he has control over the situation. He experiences a sense of mastery over something that was previously unstable, which gives him a feeling of power or strength. The other options, such as anxiety, pity, or depression, are not supported by the passage."
+  },
+  {
+    question: "3. How does the author try to explain this ‘destructive stage’?",
+    a: "It is the last stage in child development",
+    b: "The child wants to displease his parents",
+    c: "It grows out of the child's recent experiences of sudden falls",
+    d: "The child is just going through a destructive stage",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage explains that the destructive play is linked to the child’s earlier experiences of suddenly falling while learning to stand and walk. This early experience of instability gives the child both a fascination with balance and a desire to master the collapse of towers he builds. Therefore, the 'destructive stage' is connected to these personal experiences, not to disliking parents or a random stage."
+  },
+  {
+    question: "4. The expression 'must kick it and make it collapse' in this context means:",
+    a: "is forced to kick it and demolish it",
+    b: "is obliged to kick it and make it collapse",
+    c: "cannot resist the urge to demolish it",
+    d: "ought to kick it and make it collapse",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage shows that the child has an irresistible desire to destroy his own tower. He does not merely feel obliged or forced by someone else. The word 'must' here implies an internal compulsion, meaning he cannot resist the urge to kick and collapse the tower himself. This distinguishes it from options a, b, or d, which suggest external pressure or suggestion."
+  },
+
+  // Section B: Lexis and Structure / Synonyms & Antonyms
+  {
+    question: "5. Choose the option opposite in meaning to the word 'severity':",
+    a: "Warmth",
+    b: "Mindless",
+    c: "Moderation",
+    d: "Leniency",
+    correct: "c",
+    section: "Lexis and Structure (Questions 5–10)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Severity' means harshness, strictness, or intensity. The opposite would mean moderation or leniency. Here, 'Moderation' fits best because it conveys balance and lack of harshness. 'Leniency' is also close in meaning, but moderation is the most neutral and clear opposite."
+  },
+  {
+    question: "6. Choose the option opposite in meaning to 'entitles':",
+    a: "Disqualifies",
+    b: "Discourages",
+    c: "Disenchants",
+    d: "Satisfies",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Entitles' means to give someone the right or claim to something. The opposite of giving a right is 'Disqualifies', which means removing the right or preventing entitlement. The other options, like 'Discourages' or 'Disenchants', do not specifically mean denying a right."
+  },
+  {
+    question: "7. Choose the option opposite in meaning to 'altruism':",
+    a: "Benevolence",
+    b: "Sincerity",
+    c: "Selfishness",
+    d: "Selflessness",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Altruism' means selfless concern for the well-being of others. The opposite would be concern only for oneself, which is 'Selfishness'. 'Benevolence' and 'Selflessness' are synonyms, and 'Sincerity' is unrelated."
+  },
+  {
+    question: "8. Choose the option that best explains: 'no love lost between the Principal and the Vice-principal':",
+    a: "They like each other",
+    b: "They work independently",
+    c: "They couldn't part company",
+    d: "They dislike each other",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The expression 'no love lost' is an idiom meaning strong dislike or mutual animosity. Therefore, the correct interpretation is 'They dislike each other'. Options a, b, and c misinterpret the idiom."
+  },
+  {
+    question: "9. Choose the option that best explains: 'If he were here, it could be more fun':",
+    a: "He did not show up and so the occasion lacked much fun",
+    b: "He was being expected to supply more fun",
+    c: "There was no fun because he was not present",
+    d: "He was expected but did not show up to liven up the occasion",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The sentence uses a hypothetical structure 'If he were here' to indicate that his presence would increase enjoyment. This implies that he was not there, and therefore the occasion had less fun. The correct interpretation is option a, which explains this in simple, clear terms. Other options either misstate the situation or overcomplicate it."
+  },
+
+  // Section C: Grammar & Structure
+  {
+    question: "10. The teacher insisted that the students ______ their assignments before the deadline.",
+    a: "submit",
+    b: "submitted",
+    c: "have submitted",
+    d: "submitting",
+    correct: "a",
+    section: "Grammar and Structure (Questions 10–20)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "In sentences expressing demands, suggestions, or insistence, we use the subjunctive form of the verb, which is the base form. 'Submit' is the correct base form. Therefore, 'The teacher insisted that the students submit their assignments' is correct. 'Submitted' is past tense and does not fit the subjunctive mood; 'have submitted' is present perfect and incorrect here; 'submitting' is a participle and does not fit."
+  },
+  {
+    question: "11. If the committee ______ earlier, the report would have been ready on time.",
+    a: "meets",
+    b: "had met",
+    c: "met",
+    d: "will meet",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "This is a third conditional sentence used to talk about past situations that did not happen. The structure is: 'If + past perfect, ... would have + past participle'. 'Had met' is the past perfect form and correctly completes the sentence: 'If the committee had met earlier, the report would have been ready on time.' The other options do not fit this conditional structure."
+  },
+  {
+    question: "12. The government has promised to invest ______ renewable energy projects across the country.",
+    a: "on",
+    b: "in",
+    c: "for",
+    d: "to",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The correct preposition with 'invest' when referring to projects is 'in'. We say 'invest in projects' to mean putting resources or money into them. Therefore, 'invest in renewable energy projects' is correct. 'On', 'for', and 'to' are not grammatically correct in this context."
+  },
+  {
+    question: "13. Neither the governor nor the senators ______ present at the meeting yesterday.",
+    a: "was",
+    b: "were",
+    c: "is",
+    d: "be",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "When 'neither...nor' connects two subjects, the verb agrees with the subject closer to it. Here, 'senators' is plural, so the correct verb is 'were'. Therefore, 'Neither the governor nor the senators were present' is correct. Using 'was' would incorrectly agree with 'governor', ignoring the closer plural noun."
+  },
+  {
+    question: "14. He said, “I will complete the work tomorrow.” (Indirect speech)",
+    a: "He said that he will complete the work tomorrow.",
+    b: "He said that he would complete the work the next day.",
+    c: "He said that he completes the work tomorrow.",
+    d: "He said that he had complete the work tomorrow.",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "When changing direct speech to indirect speech, the tense usually shifts back. 'Will' changes to 'would', and 'tomorrow' changes to 'the next day'. Therefore, the correct sentence is: 'He said that he would complete the work the next day.' Other options either keep the original tense or use incorrect grammar."
+  },
+  {
+    question: "15. She is fond ______ reading novels in her free time.",
+    a: "on",
+    b: "in",
+    c: "of",
+    d: "with",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'fond of' is a fixed expression in English used to show liking for something. Therefore, 'She is fond of reading novels' is correct. Using 'on', 'in', or 'with' in this context is grammatically incorrect."
+  },
+  {
+    question: "16. Choose the correct sentence:",
+    a: "The data indicates a significant trend.",
+    b: "The data indicate a significant trend.",
+    c: "The data indicates that it are significant.",
+    d: "The data indicating significant trend.",
+    correct: "b",
+    section: "Grammar and Vocabulary (Questions 16–30)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'data' is plural, so it should take a plural verb. Therefore, 'The data indicate a significant trend' is correct. Option a uses a singular verb incorrectly. Options c and d are grammatically incorrect because they mix verb forms or sentence structure incorrectly."
+  },
+  {
+    question: "17. Choose the antonym of 'convincing':",
+    a: "unpersuasive",
+    b: "persuasive",
+    c: "strong",
+    d: "coherent",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Convincing' means able to persuade or make someone believe something. The opposite meaning is 'unpersuasive', which means not able to persuade. The other options are synonyms or related words that do not mean the opposite."
+  },
+  {
+    question: "18. Choose the word nearest in meaning to 'abundant':",
+    a: "scarce",
+    b: "plentiful",
+    c: "limited",
+    d: "rare",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Abundant' means existing in large quantities or plenty. The word that has the closest meaning is 'plentiful'. 'Scarce', 'limited', and 'rare' have opposite or different meanings, indicating small quantity or shortage."
+  },
+  {
+    question: "19. Hardly ______ the meeting started when the fire alarm went off.",
+    a: "had",
+    b: "has",
+    c: "have",
+    d: "will",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "This is a sentence using 'hardly ... when', which is a construction for events happening immediately after another in the past. The correct past perfect form is 'had'. Therefore, 'Hardly had the meeting started when the fire alarm went off' is correct. Other options are incorrect tense forms."
+  },
+  {
+    question: "20. I would rather you ______ the truth to him now.",
+    a: "tell",
+    b: "told",
+    c: "have told",
+    d: "will tell",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "After 'would rather', the past simple tense is used to express a present or future preference. Therefore, 'told' is correct: 'I would rather you told the truth to him now.' Options 'tell', 'have told', and 'will tell' do not follow this grammar rule."
+  },
+  // Section D: Grammar, Vocabulary, and Sentence Completion (Questions 21–30)
+{
+    question: "21. Choose the word nearest in meaning to 'innovative':",
+    a: "original",
+    b: "traditional",
+    c: "ordinary",
+    d: "common",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Innovative' means introducing new ideas, methods, or original approaches. The word closest in meaning is 'original', which implies creativity and novelty. 'Traditional', 'ordinary', and 'common' suggest old, usual, or standard ways, which are not innovative."
+},
+{
+    question: "22. Choose the word opposite in meaning to 'scarce':",
+    a: "rare",
+    b: "plentiful",
+    c: "limited",
+    d: "insufficient",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation:"'Scarce' means something that is in very small quantity or hard to find. The opposite would be something in large quantity or easily available, which is 'plentiful'. Other options like 'rare', 'limited', or 'insufficient' also indicate small amounts, so they are not correct."
+},
+{
+    question: "23. Choose the word nearest in meaning to 'diligent':",
+    a: "lazy",
+    b: "hardworking",
+    c: "careless",
+    d: "indifferent",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Diligent' describes someone who works hard and pays careful attention to tasks. 'Hardworking' is the closest meaning. 'Lazy', 'careless', and 'indifferent' are all the opposite or unrelated in meaning."
+},
+{
+    question: "24. Select the antonym of 'hostile':",
+    a: "unfriendly",
+    b: "aggressive",
+    c: "friendly",
+    d: "antagonistic",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Hostile' means unfriendly, aggressive, or antagonistic. The opposite meaning is 'friendly', which indicates warmth and kindness toward others. The other options describe the same meaning or a related negative feeling."
+},
+{
+    question: "25. Choose the word nearest in meaning to 'resilient':",
+    a: "fragile",
+    b: "tough",
+    c: "weak",
+    d: "brittle",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Resilient' means able to recover quickly from difficulties, strong, and tough. 'Tough' best matches this meaning. 'Fragile', 'weak', and 'brittle' all imply inability to withstand pressure or difficulty, so they are opposites."
+},
+{
+    question: "26. The new policy was widely ______ by members of the community.",
+    a: "accepted",
+    b: "rejected",
+    c: "ignored",
+    d: "condemned",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The sentence suggests a general positive reception of the policy. 'Accepted' means approved or welcomed, which fits correctly. 'Rejected', 'ignored', and 'condemned' all indicate negative responses, which the sentence does not imply."
+},
+{
+    question: "27. Choose the word opposite in meaning to 'superficial':",
+    a: "deep",
+    b: "shallow",
+    c: "external",
+    d: "surface",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Superficial' refers to something shallow, on the surface, or lacking depth. The opposite is 'deep', which suggests thoroughness or seriousness. 'Shallow', 'external', and 'surface' are similar in meaning to 'superficial', so they are incorrect."
+},
+{
+    question: "28. Select the synonym of 'persevere':",
+    a: "give up",
+    b: "continue",
+    c: "abandon",
+    d: "halt",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Persevere' means to keep going despite difficulty or obstacles. 'Continue' is the closest synonym. 'Give up', 'abandon', and 'halt' are the opposite of persevering."
+},
+{
+    question: "29. The scientist’s findings were ______ to previous research in the field.",
+    a: "contrary",
+    b: "similar",
+    c: "unrelated",
+    d: "confusing",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'contrary' means opposite or in conflict with something. The sentence suggests the scientist’s findings were different from previous research, so 'contrary' is correct. 'Similar' would mean the same, 'unrelated' means no connection, and 'confusing' is about clarity, so they are incorrect."
+},
+{
+    question: "30. Choose the word nearest in meaning to 'meticulous':",
+    a: "careless",
+    b: "precise",
+    c: "sloppy",
+    d: "hurried",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Meticulous' means showing great attention to detail or being very careful. 'Precise' matches this meaning. 'Careless', 'sloppy', and 'hurried' all describe the opposite attitude toward careful work."
+},
+
+// Section E: Oral English / Pronunciation (Questions 31–40)
+{
+    question: "31. Which word rhymes with 'bough' (meaning 'a branch')?",
+    a: "cow",
+    b: "though",
+    c: "cough",
+    d: "rough",
+    correct: "a",
+    section: "Oral English / Pronunciation (Questions 31–40)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Bough' is pronounced /baʊ/, which rhymes with 'cow' (/kaʊ/). 'Though', 'cough', and 'rough' have different vowel sounds, so they do not rhyme."
+},
+{
+    question: "32. The consonant sound at the beginning of 'gem' is the same as in:",
+    a: "giant",
+    b: "game",
+    c: "gym",
+    d: "giraffe",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'gem' starts with the /dʒ/ sound, which is the same as in 'gym' (/dʒɪm/). 'Giant' is similar, but 'g' in 'giant' can sometimes vary in pronunciation, while 'game' and 'giraffe' start with /g/ and /dʒ/ differently."
+},
+{
+    question: "33. Which word contains the same vowel sound as the underlined part in 'book'?",
+    a: "boot",
+    b: "look",
+    c: "lake",
+    d: "luke",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The vowel sound in 'book' is /ʊ/ as in 'look'. 'Boot' and 'luke' have the /uː/ sound, 'lake' has /eɪ/, so 'look' is correct."
+},
+{
+    question: "34. In the word 'record' as a noun, the stress is on the:",
+    a: "first syllable",
+    b: "second syllable",
+    c: "third syllable",
+    d: "last syllable",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "As a noun, 'record' is pronounced /ˈrɛk.ɔːrd/ with stress on the first syllable. When used as a verb, the stress moves to the second syllable, but here it is a noun."
+},
+{
+    question: "35. Which of the following words has stress on the third syllable?",
+    a: "hospitality",
+    b: "hospital",
+    c: "hostile",
+    d: "hospitable",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Hospitality' has four syllables: hos-pi-TA-li-ty, with stress on the third syllable 'TA'. 'Hospital', 'hostile', and 'hospitable' have stress earlier in the word."
+},
+{
+    question: "36. Which word has the same vowel sound as the underlined part in 'cot'?",
+    a: "caught",
+    b: "cat",
+    c: "coat",
+    d: "cut",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The vowel in 'cot' is /ɒ/ as in British English or /ɑ/ in American English. 'Cut' (/ʌ/) is closest in American English, but if using British pronunciation, 'cut' also has a similar short vowel sound. 'Caught', 'cat', 'coat' have different vowel sounds."
+},
+{
+    question: "37. In which word is the stress on the second syllable?",
+    a: "photograph",
+    b: "photographer",
+    c: "photography",
+    d: "photo",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Photographer' has the stress on the second syllable: pho-TOG-ra-pher. 'Photograph' stresses the first syllable, 'photography' stresses the third, and 'photo' has only two syllables with stress on the first."
+},
+{
+    question: "38. Which pair rhymes perfectly?",
+    a: "hat / heat",
+    b: "come / gum",
+    c: "mean / seen",
+    d: "though / tough",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Mean' and 'seen' both have the /iːn/ sound at the end, creating a perfect rhyme. Other pairs have different vowel or consonant sounds."
+},
+{
+    question: "39. The initial sound in 'phone' is the same as in:",
+    a: "phase",
+    b: "photo",
+    c: "pity",
+    d: "few",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Phone' starts with the /f/ sound due to the 'ph' spelling. 'Phase' also starts with /f/, while 'photo' might start with /f/ too but in some accents, it differs. 'Pity' and 'few' start with different sounds."
+},
+{
+    question: "40. Which word contains the same vowel sound as the underlined part in 'fate'?",
+    a: "fat",
+    b: "fate",
+    c: "fit",
+    d: "foot",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'fate' has the long /eɪ/ vowel sound. The same word itself, 'fate', obviously contains the same sound. Other options like 'fat', 'fit', and 'foot' have short or different vowels."
+},
+// Section F: Passage II — Comprehension (Questions 41–45)
+{
+    question: "41. According to the passage, social media primarily functions to:",
+    a: "isolate people from society",
+    b: "facilitate communication and sharing of information",
+    c: "prevent online networking",
+    d: "discourage education",
+    correct: "b",
+    section: "Passage II — Comprehension (Questions 41–45)",
+    passage: "Social media has drastically changed the way people communicate and access information. Platforms such as Facebook, Twitter, and Instagram allow users to share news, ideas, and personal experiences in real time. While social media provides opportunities for education, networking, and social awareness, it also poses challenges. The rapid spread of misinformation, cyberbullying, and privacy breaches have raised ethical and legal concerns. Young people are particularly vulnerable to peer pressure and the influence of viral content, which can affect their behaviour and decision-making. Governments, educators, and parents must collaborate to promote digital literacy and responsible use of these platforms, balancing innovation with safety. Ultimately, social media is a tool; its value depends on how wisely it is used.",
+    sp: "Passage:",
+    p: "",
+    explanation: "The passage clearly states that social media allows users to share news, ideas, and personal experiences in real time. This means its primary function is to facilitate communication and the sharing of information. Options like 'isolate people', 'prevent networking', or 'discourage education' are not supported by the passage."
+},
+{
+    question: "42. Which of the following is highlighted as a risk of social media use?",
+    a: "Improved networking",
+    b: "Privacy breaches",
+    c: "Increased literacy",
+    d: "Cultural awareness",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage mentions that social media raises ethical and legal concerns due to rapid spread of misinformation, cyberbullying, and privacy breaches. Among these, 'privacy breaches' is explicitly a risk. The other options are benefits or neutral and not highlighted as risks."
+},
+{
+    question: "43. The writer implies that young people are:",
+    a: "immune to online influence",
+    b: "particularly vulnerable to peer pressure",
+    c: "always cautious online",
+    d: "experts in digital literacy",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage says young people are particularly vulnerable to peer pressure and viral content. This means they are easily influenced online. Options like 'immune', 'always cautious', or 'experts' contradict this statement."
+},
+{
+    question: "44. What is recommended to ensure responsible social media use?",
+    a: "Collaboration among governments, educators, and parents",
+    b: "Complete banning of social media",
+    c: "Ignoring cyber threats",
+    d: "Promoting viral content",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage states that governments, educators, and parents must collaborate to promote digital literacy and responsible use. This directly supports option 'a'. Options 'b', 'c', and 'd' are either extreme or harmful and not mentioned."
+},
+{
+    question: "45. The passage suggests that the value of social media depends on:",
+    a: "its popularity",
+    b: "responsible and wise use",
+    c: "peer pressure",
+    d: "advertising revenue",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage ends by saying, 'Ultimately, social media is a tool; its value depends on how wisely it is used.' This directly indicates that responsible and wise use determines its value, making 'b' correct."
+},
+
+// Section G: Cloze Test — Education (Questions 46–55)
+{
+    question: "46. Quality education primarily equips individuals with:",
+    a: "critical thinking and problem-solving skills",
+    b: "financial wealth only",
+    c: "physical strength",
+    d: "political influence",
+    correct: "a",
+    section: "Cloze Test — Education (Questions 46–55)",
+    passage: "Education is a cornerstone of personal and societal development. Quality education equips individuals with critical thinking, problem-solving, and communication skills, enabling them to contribute meaningfully to their communities.",
+    sp: "Passage:",
+    p: "",
+    explanation: "The passage explicitly says quality education equips individuals with critical thinking, problem-solving, and communication skills. It does not mention financial wealth, physical strength, or political influence."
+},
+{
+    question: "47. Which group is particularly affected by barriers to education?",
+    a: "Male children only",
+    b: "Female children",
+    c: "University professors",
+    d: "Retired workers",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage says that many children, especially girls, face barriers due to poverty, cultural norms, and inadequate infrastructure. This clearly indicates female children are particularly affected."
+},
+{
+    question: "48. Technology in education helps to:",
+    a: "limit learning opportunities",
+    b: "provide remote learning and access to resources",
+    c: "replace teachers completely",
+    d: "increase cultural barriers",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage mentions that technology provides remote learning opportunities and access to digital resources. It does not suggest limiting learning, replacing teachers entirely, or increasing cultural barriers."
+},
+{
+    question: "49. Persistent challenges in education include:",
+    a: "abundance of funding",
+    b: "underqualified teachers and overcrowded classrooms",
+    c: "excessive teacher training",
+    d: "lack of interest in technology",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage lists challenges such as underqualified teachers, overcrowded classrooms, and insufficient funding. Therefore, option 'b' is correct. Other options are either opposite or irrelevant."
+},
+{
+    question: "50. The passage suggests that achieving educational potential requires:",
+    a: "policy support, community engagement, and innovation",
+    b: "ignoring infrastructure needs",
+    c: "limiting access to digital resources",
+    d: "focusing on one single solution",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage states that 'for education to achieve its full potential, a combination of policy support, community engagement, and innovation is essential.' This exactly matches option 'a'."
+},
+{
+    question: "51. A key barrier to education identified in the passage is:",
+    a: "gender inequality",
+    b: "online learning",
+    c: "teacher training",
+    d: "school facilities",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage mentions that girls face barriers due to cultural norms and poverty. This points to gender inequality as a key barrier. Other options are either solutions or unrelated."
+},
+{
+    question: "52. The author’s tone is:",
+    a: "critical yet solution-focused",
+    b: "indifferent",
+    c: "humorous",
+    d: "alarmist",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage discusses challenges in education critically but also suggests solutions like technology, policy, and community engagement. Therefore, the tone is critical yet solution-focused. It is not indifferent, humorous, or alarmist."
+},
+{
+    question: "53. The passage implies that governments and NGOs are:",
+    a: "disinterested in education",
+    b: "actively investing in improving access and quality",
+    c: "creating more barriers",
+    d: "only concerned with politics",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage mentions governments and NGOs are investing in teacher training, learning materials, and school facilities. This shows they are actively working to improve access and quality of education."
+},
+{
+    question: "54. Which phrase best summarises the main idea of the passage?",
+    a: "Education is unnecessary in modern society",
+    b: "Quality education is vital but faces multiple challenges",
+    c: "Only technology matters in learning",
+    d: "Policy alone can solve all education problems",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage emphasizes that quality education is important but faces challenges like inequality, infrastructure, and funding. Therefore, 'Quality education is vital but faces multiple challenges' best summarizes it."
+},
+{
+    question: "55. The phrase “a combination of policy support, community engagement, and innovation” means:",
+    a: "relying on one solution only",
+    b: "using multiple strategies together",
+    c: "avoiding innovation",
+    d: "rejecting community involvement",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase indicates that more than one approach must be used together. 'Using multiple strategies together' correctly explains the phrase, while the other options misinterpret it."
+},
+
+// Section H: Passage III — Comprehension (Questions 56–60)
+{
+    question: "56. What is the primary theme explored in In Dependence?",
+    a: "The challenges of post-colonial identity",
+    b: "The history of Nigeria's independence",
+    c: "The development of Oxford University",
+    d: "The life of Nigerian students in England",
+    correct: "a",
+    section: "Passage III — Comprehension (Questions 56–60)",
+    passage: "In In Dependence, Tayo Ajayi, a Nigerian student, travels to England to pursue a scholarship at Oxford University. There, he encounters cultural differences and forms relationships that challenge his identity and beliefs. His relationship with Vanessa Richardson, an English student, becomes central to his experience, highlighting themes of love, race, and colonial legacy. As Tayo navigates his academic and personal life, he grapples with the complexities of post-colonial identity and the impact of historical events on contemporary relationships.",
+    sp: "Passage:",
+    p: "",
+    explanation: "The passage focuses on Tayo’s experiences that reflect the challenges of understanding his identity after colonialism. This shows the main theme is post-colonial identity."
+},
+{
+    question: "57. Tayo's relationship with Vanessa Richardson primarily symbolizes:",
+    a: "The fusion of Nigerian and British cultures",
+    b: "The tension between colonial history and modern identity",
+    c: "The academic achievements of African students abroad",
+    d: "The romantic ideals of university life",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage says the relationship highlights themes of love, race, and colonial legacy, reflecting tension between colonial history and modern identity. Therefore, 'b' is correct."
+},
+{
+    question: "58. The setting of the novel alternates between which two locations?",
+    a: "Nigeria and the United States",
+    b: "England and France",
+    c: "Nigeria and England",
+    d: "Senegal and Nigeria",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage mentions Tayo travels from Nigeria to England. Therefore, the settings alternate between Nigeria and England."
+},
+{
+    question: "59. What cultural challenge does Tayo face upon arriving in England?",
+    a: "Adapting to the cold climate",
+    b: "Understanding British slang",
+    c: "Adjusting to different academic standards",
+    d: "Navigating racial prejudices and expectations",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage highlights that Tayo encounters cultural differences and experiences that challenge his identity, including race and colonial legacy. This indicates the cultural challenge involves navigating racial prejudices and expectations."
+},
+{
+    question: "60. The novel's title, In Dependence, reflects the theme of:",
+    a: "Nigeria's journey towards independence from colonial rule",
+    b: "Tayo's dependence on his family for support",
+    c: "The interdependence of nations in a globalized world",
+    d: "The personal independence Tayo seeks in his identity",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The title 'In Dependence' refers to Tayo’s personal journey of seeking independence in his identity while navigating cultural and historical influences. It is not about Nigeria as a nation or family support."
+}
+
+
+];
+
+   
+   
+    
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

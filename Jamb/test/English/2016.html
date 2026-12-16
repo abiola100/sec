@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2016 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2016 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+   
+    const quizData = [
+  // Section A: Vocabulary
+  { question: "1. Choose the word closest in meaning to 'obsolete':", a: "Modern", b: "Outdated", c: "Useful", d: "Frequent", correct: "b",
+    section:"SECTION A: VOCABULARY (Questions 1–6)", passage:"", sp:"", p:"", 
+    explanation: "The word 'obsolete' means something that is no longer in use or out of date. 'Outdated' has the same meaning. 'Modern' is the opposite, 'Useful' and 'Frequent' are unrelated. Therefore, the correct answer is 'Outdated'."
+  },
+  { question: "2. Choose the word opposite in meaning to 'benevolent':", a: "Kind", b: "Cruel", c: "Friendly", d: "Generous", correct: "b",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The word 'benevolent' means kind, generous, and good-hearted. The opposite of 'benevolent' would be someone who is mean or cruel. 'Cruel' is the correct opposite, while 'Kind', 'Friendly', and 'Generous' are similar in meaning to 'benevolent'."
+  },
+  { question: "3. Fill in the blank: The scientist explained the phenomenon in __________ terms to make it understandable to the public.", a: "ambiguous", b: "lucid", c: "obscure", d: "vague", correct: "b",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The sentence asks for a word that means 'clear and easy to understand'. 'Lucid' means clear and easy to understand. 'Ambiguous', 'Obscure', and 'Vague' mean unclear or confusing. Therefore, the correct answer is 'lucid'."
+  },
+  { question: "4. Select the correct idiom meaning: 'To burn the midnight oil':", a: "To study or work late at night", b: "To waste resources", c: "To light a fire", d: "To make a quick decision", correct: "a",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The idiom 'to burn the midnight oil' means to stay up late at night working or studying. It comes from the time when oil lamps were used for light. So, the correct answer is 'To study or work late at night'. The other options are not correct meanings of this idiom."
+  },
+  { question: "5. Choose the correctly formed word from the root 'create':", a: "Creationist", b: "Creative", c: "Creativeness", d: "All of the above", correct: "d",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "From the root 'create', we can form multiple words: 'Creationist' (someone who believes in creation), 'Creative' (having the ability to create or invent), 'Creativeness' (the quality of being creative). Since all options are correct words formed from 'create', the correct answer is 'All of the above'."
+  },
+  { question: "6. Choose the word closest in meaning to 'mitigate':", a: "Worsen", b: "Lessen", c: "Ignore", d: "Encourage", correct: "b",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The word 'mitigate' means to make something less severe, serious, or painful. 'Lessen' has the same meaning. 'Worsen' is the opposite, while 'Ignore' and 'Encourage' do not match the meaning. Therefore, the correct answer is 'Lessen'."
+  },
+
+  // Section B: Grammar
+  { question: "7. Choose the correct sentence:", a: "He don’t like ice cream.", b: "He doesn’t likes ice cream.", c: "He doesn’t like ice cream.", d: "He do not likes ice cream.", correct: "c",
+    section:"SECTION B: GRAMMAR (Questions 7–12)", passage:"", sp:"", p:"", 
+    explanation: "For third person singular (he, she, it), we use 'does not' followed by the base form of the verb. 'He doesn’t like ice cream.' is correct. 'He don’t' is wrong because 'don’t' is for I, you, we, they. 'Doesn’t likes' is wrong because we do not add 's' after 'does not'."
+  },
+  { question: "8. Identify the correct use of tense: By the time she arrives, we __________ dinner.", a: "finish", b: "finished", c: "will have finished", d: "are finishing", correct: "c",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The sentence uses 'by the time', which indicates that the action will be completed before another future action. The correct future perfect tense is 'will have finished'. Other options are incorrect because they do not show completion before a future event."
+  },
+  { question: "9. Fill the blank with the correct preposition: She is afraid __________ snakes.", a: "for", b: "of", c: "with", d: "to", correct: "b",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The correct preposition to use after 'afraid' is 'of'. So we say 'afraid of something'. 'Afraid for' is used in a different context (someone's safety), and 'with' or 'to' are incorrect here."
+  },
+  { question: "10. Convert to indirect speech: He said, 'I am leaving tomorrow.'", a: "He said he was leaving tomorrow.", b: "He said he is leaving the next day.", c: "He said he was leaving the next day.", d: "He said he leaves tomorrow.", correct: "c",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "When converting direct speech to indirect speech, we usually shift the tense back one step. 'I am leaving' becomes 'he was leaving'. 'Tomorrow' changes to 'the next day'. So the correct answer is 'He said he was leaving the next day.'"
+  },
+  { question: "11. Choose the correct article: She adopted __________ cat from the shelter.", a: "a", b: "an", c: "the", d: "no article needed", correct: "a",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "We use the indefinite article 'a' before singular nouns that are not specific. 'Cat' starts with a consonant sound, so 'a cat' is correct. 'An' is for vowel sounds, 'the' is for specific nouns."
+  },
+  { question: "12. Fill the blank with the correct auxiliary verb: You __________ submit the assignment before the deadline.", a: "must", b: "can", c: "would", d: "might", correct: "a",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The sentence shows obligation or necessity. 'Must' expresses that you are required to submit the assignment. 'Can' expresses ability, 'would' expresses conditional, and 'might' expresses possibility, so they are incorrect here."
+  },
+
+  // Section C: Comprehension
+  { question: "13. What is the main idea of the passage?", a: "Social media is harmful", b: "Technology has transformed communication", c: "Emails are faster than letters", d: "Face-to-face interaction is obsolete", correct: "b",
+    section:"SECTION C: COMPREHENSION (Questions 13–18)", passage:"Read the following passage and answer the questions that follow.", sp:"Passage C:", p:"Technology has dramatically transformed human communication. In the past, letters and telegrams were the main ways to communicate, often slow and limited. The telephone allowed instant verbal communication over long distances. Later, emails revolutionized written correspondence. Social media now dominates communication, enabling real-time global connections. Despite the benefits, challenges arise. Excessive reliance on digital communication can reduce face-to-face interaction, strain relationships, and spread misinformation. Technology also affects education and work. Online learning has increased access but highlighted inequalities. Automation in the workforce improves efficiency but may increase unemployment. Balancing the advantages of technology with its drawbacks is crucial. People should maintain personal connections, verify information, and ensure equal access to digital tools. Technology, if used responsibly, can continue to improve life and society.", 
+    explanation: "The passage explains how technology has changed the way humans communicate. It shows the history from letters to social media, the advantages, and challenges. The main idea is not just one negative or positive effect, but the overall fact that 'Technology has transformed communication'. Other options are too narrow or incorrect."
+  },
+  { question: "14. Which word is closest to 'excessive'?", a: "Minimal", b: "Moderate", c: "Too much", d: "Insufficient", correct: "c",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "'Excessive' means more than necessary, too much. 'Minimal' means very little, 'Moderate' means average, 'Insufficient' means not enough. Therefore, 'Too much' is the correct answer."
+  },
+  { question: "15. What is a negative effect of technology?", a: "Faster communication", b: "Strained interpersonal relationships", c: "Increased knowledge", d: "More opportunities", correct: "b",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The passage mentions that excessive reliance on digital communication can strain personal relationships. Other options are positive effects. So the correct answer is 'Strained interpersonal relationships'."
+  },
+  { question: "16. The passage is written in which style?", a: "Narrative", b: "Expository", c: "Descriptive", d: "Persuasive", correct: "b",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "An expository passage explains facts and information clearly. This passage explains how technology affects communication with facts, so the style is 'Expository'. Narrative tells a story, descriptive gives vivid details, persuasive tries to convince."
+  },
+  { question: "17. The word 'revolutionized' most nearly means:", a: "Destroyed", b: "Changed drastically", c: "Ignored", d: "Slowed", correct: "b",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "'Revolutionized' means to change something completely in an important way. 'Changed drastically' is the correct meaning. 'Destroyed' or 'Slowed' are incorrect, and 'Ignored' is unrelated."
+  },
+  { question: "18. What is implied about technology?", a: "It only harms relationships", b: "It has both advantages and challenges", c: "It should be avoided", d: "It has no effect on society", correct: "b",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The passage explains both positive and negative effects of technology. Therefore, it is implied that 'It has both advantages and challenges'. Other options are one-sided or incorrect."
+  },
+  { question: "19. Fill the blank: It equips individuals with knowledge and skills to __________ in life.", a: "survive", b: "surviveable", c: "survival", d: "survived", correct: "a",
+    section:"SECTION D: CLOZE TEST (Questions 19–24)", passage:"Read the following passage and answer the questions that follow.", sp:"Passage D:", p:"Education is the backbone of society. It equips individuals with knowledge and skills to thrive in life. Governments invest heavily in schools to prepare citizens for challenges ahead. Inequalities exist between urban and rural schools, leading to disparities in learning opportunities. Teachers play a key role in guiding students’ academic and moral development. Overcrowded classrooms and insufficient resources hinder progress. Education shapes character, ethics, and critical thinking. A well-educated population drives societal progress and innovation. Addressing infrastructure, teacher training, and equitable access is crucial to ensure every student can achieve their full potential.",
+    explanation: "The blank asks for a verb that shows what education equips people to do. 'Survive' means to live or manage in life, which makes sense. 'Surviveable', 'survival', and 'survived' are incorrect forms grammatically. Therefore, 'survive' is correct."
+  },
+  { question: "20. Fill the blank: Prepare citizens for __________ ahead.", a: "challenges", b: "entertainments", c: "opportunities", d: "hurdles", correct: "a",
+    section:"", passage:"", sp:"", p:"", 
+    explanation: "The passage says education prepares citizens for difficulties and obstacles. The word 'challenges' fits the context. 'Entertainment' is unrelated, 'opportunities' is positive but not the intended meaning, 'hurdles' is similar but less general than 'challenges'. Therefore, 'challenges' is correct."
+  },
+
+  { question: "21. Fill the blank: Without proper resources, students may fall __________.", a: "falling", b: "flying", c: "behind", d: "jumping", correct: "c",
+    section:"SECTION D: CLOZE TEST (Questions 19–24)", passage:"", sp:"", p:"",
+    explanation: "The phrase 'fall behind' means to progress less quickly than others. In the context of education, if students do not have enough resources, they may lag in their studies. 'Falling', 'flying', and 'jumping' do not fit grammatically or contextually. Therefore, 'behind' is correct."
+  },
+  { question: "22. Choose the best word: Teachers play a key role in __________ students.", a: "guiding", b: "ignoring", c: "preventing", d: "hurting", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "Teachers are responsible for helping and leading students in their academic and moral development. 'Guiding' means showing the right direction, which is the correct meaning here. 'Ignoring', 'preventing', and 'hurting' are opposite or unrelated actions. Hence, 'guiding' is correct."
+  },
+  { question: "23. Fill the blank: Addressing infrastructure and teacher training is __________.", a: "optional", b: "crucial", c: "irrelevant", d: "unimportant", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The passage stresses the importance of proper school facilities and trained teachers. 'Crucial' means extremely important, which fits the context. 'Optional', 'irrelevant', and 'unimportant' contradict the meaning. Therefore, 'crucial' is correct."
+  },
+  { question: "24. What does 'equitable access' mean in the passage?", a: "Equal opportunity", b: "Privileged access", c: "Random selection", d: "Limited resources", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "'Equitable access' refers to giving everyone a fair chance or equal opportunity, regardless of their background. 'Privileged access' and 'Limited resources' are opposite in meaning. 'Random selection' does not match the idea. Therefore, 'Equal opportunity' is correct."
+  },
+
+  // Section E: Literary Appreciation / Prescribed Novel
+  { question: "25. Who is the main character in The Last Days at Forcados High School?", a: "Chike", b: "Emeka", c: "Sade", d: "Tunde", correct: "a",
+    section:"SECTION E: LITERARY APPRECIATION / PRESCRIBED NOVEL (Questions 25–29)", passage:"", sp:"", p:"",
+    explanation: "The main character of the novel is Chike. He is central to the story, and the events revolve around his experiences in school. The other characters are supporting roles. Therefore, 'Chike' is correct."
+  },
+  { question: "26. What is the primary theme?", a: "War and Peace", b: "Corruption and morality in school life", c: "Romance", d: "Science and Technology", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The novel explores moral issues and corruption within the school environment. It highlights problems like cheating, discipline, and moral decay. Therefore, the main theme is 'Corruption and morality in school life'."
+  },
+  { question: "27. Which best describes the author’s style?", a: "Descriptive and humorous", b: "Persuasive and aggressive", c: "Narrative and reflective", d: "Expository and factual", correct: "c",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The author tells the story in a narrative manner, focusing on events and reflections on school life. The style is thoughtful and reflective. Hence, 'Narrative and reflective' is correct."
+  },
+  { question: "28. The novel highlights which school issue?", a: "Overcrowding", b: "Discipline and moral decay", c: "Poverty", d: "Technology use", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The novel emphasizes ethical issues in schools, showing how students face moral challenges, cheating, and lack of discipline. While overcrowding may appear, the key issue is moral decay. Therefore, 'Discipline and moral decay' is correct."
+  },
+  { question: "29. The ending leaves the reader with:", a: "Joy", b: "Reflection and awareness", c: "Indifference", d: "Confusion", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The novel concludes in a way that makes readers think about moral and ethical lessons in school life. It is not simply joyful or confusing, but prompts reflection and awareness. Hence, 'Reflection and awareness' is correct."
+  },
+
+  // Section G: Oral English / Contextual English
+  { question: "30. Identify correct punctuation: Its time to go.", a: "Its time to go.", b: "It’s time to go.", c: "Its’ time to go.", d: "Its is time to go.", correct: "b",
+    section:"SECTION G: ORAL ENGLISH / CONTEXTUAL ENGLISH (Questions 31–36)", passage:"", sp:"", p:"",
+    explanation: "The contraction 'It’s' is short for 'It is'. Therefore, the correct sentence is 'It’s time to go.'. 'Its' without apostrophe is possessive, 'Its’' is incorrect, and 'Its is' is grammatically wrong."
+  },
+  { question: "31. Correct the expression: I have never __________ such an experience before.", a: "saw", b: "see", c: "seen", d: "seeing", correct: "c",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "After 'have never', we need the past participle form of the verb. The past participle of 'see' is 'seen'. Therefore, 'I have never seen such an experience before.' is correct."
+  },
+  { question: "32. Fill the blank: If I __________ harder, I would have passed.", a: "studied", b: "study", c: "had studied", d: "will study", correct: "c",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The sentence is a third conditional, used to talk about past events that did not happen. The structure is 'If + past perfect, would have + past participle'. 'Had studied' is the past perfect form. Hence, the correct answer is 'had studied'."
+  },
+  { question: "33. Choose correct sentence:", a: "He don’t like swimming.", b: "He doesn’t likes swimming.", c: "He doesn’t like swimming.", d: "He not like swimming.", correct: "c",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "For third person singular, we use 'does not' followed by the base verb. 'He doesn’t like swimming.' is correct. The other sentences are grammatically incorrect."
+  },
+  { question: "34. Reported speech: She said, 'I can help you.'", a: "She said she could help me.", b: "She said she can help me.", c: "She said I could help her.", d: "She said she may help me.", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "When converting to reported speech, 'can' changes to 'could' to match past tense. Pronouns are also adjusted. Therefore, 'She said she could help me.' is correct."
+  },
+  { question: "35. Fill the blank: The manager __________ the new policy after consultation.", a: "implement", b: "implemented", c: "implementing", d: "implements", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The past tense is required because the action has already happened ('after consultation'). 'Implemented' is the correct past tense form. 'Implement' and 'implements' are present tense, 'implementing' is continuous form."
+  },
+  { question: "36. Main idea of the passage?", a: "Education is unnecessary", b: "Teachers are only important", c: "Education is essential for personal and national development", d: "Overcrowding is beneficial", correct: "c",
+    section:"SECTION H: ADVANCED COMPREHENSION (Questions 37–43)", passage:"Read the following passage and answer the questions that follow.", sp:"Passage H:", p:"Education shapes the future of individuals and nations. Schools provide academic knowledge as well as social and moral development. Overcrowding and lack of resources often prevent students from achieving their potential. Disparities between rural and urban schools create inequality. Teachers play a vital role in guiding students intellectually and ethically. Schools also teach teamwork, responsibility, and honesty. A strong education system fosters societal progress, innovation, and reduces inequality. Governments must invest in infrastructure, teacher training, and equitable access to ensure every student can thrive. Education is essential for national development, social cohesion, and individual empowerment. Societies with educated populations enjoy greater innovation, better governance, and improved quality of life.",
+    explanation: "The passage emphasizes that education is very important for both individuals and the country. It highlights how it shapes knowledge, character, and societal progress. Therefore, the main idea is 'Education is essential for personal and national development'."
+  },
+  
+  
+  { question: "37. Meaning of 'guiding'?", a: "Leading", b: "Following", c: "Observing", d: "Ignoring", correct: "a",
+    section:"SECTION H: ADVANCED COMPREHENSION (Questions 37–43)", passage:"", sp:"", p:"",
+    explanation: "'Guiding' means leading or showing the right direction. Teachers guide students by helping them learn and make good decisions. 'Following' or 'observing' does not fit here. 'Ignoring' is the opposite. Therefore, 'Leading' is correct."
+  },
+  { question: "38. One problem in education?", a: "Overcrowding and lack of resources", b: "Teacher incompetence", c: "Student laziness", d: "High tuition fees", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The passage mentions that overcrowded classrooms and insufficient resources prevent students from achieving their potential. While teacher competence is important, the text highlights infrastructure and resources as the key problem. Hence, 'Overcrowding and lack of resources' is correct."
+  },
+  { question: "39. What is implied?", a: "Education has no effect on character", b: "Schools teach academics and morality", c: "Resources are unimportant", d: "Teachers are not needed", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The passage explains that schools provide both academic knowledge and moral development. Therefore, it implies that schools teach both subjects and ethics. 'Schools teach academics and morality' is correct."
+  },
+  { question: "40. Literary device: 'Education shapes the future'", a: "Simile", b: "Metaphor", c: "Personification", d: "Hyperbole", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The phrase 'Education shapes the future' compares education to a tool that forms or molds the future without using 'like' or 'as'. This is a metaphor. Simile uses 'like' or 'as', personification gives human traits to non-human things, and hyperbole is an exaggeration. Hence, 'Metaphor' is correct."
+  },
+
+  // Section H continued: Tone, Access, Grammar
+  { question: "41. Author’s tone?", a: "Critical", b: "Informative and advisory", c: "Humorous", d: "Sad", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The passage provides information about education and gives advice on what should be done. It is not humorous, sad, or overly critical. Therefore, 'Informative and advisory' is correct."
+  },
+  { question: "42. Which group benefits most from equitable access?", a: "Only urban students", b: "Only rural students", c: "All students", d: "Only private schools", correct: "c",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "'Equitable access' ensures fairness, giving every student, whether rural or urban, a chance to succeed. Hence, all students benefit. 'Only urban', 'only rural', and 'only private' are incorrect."
+  },
+  { question: "43. Fill the blank: Nigeria’s economy depends largely __________ oil.", a: "for", b: "on", c: "at", d: "by", correct: "b",
+    section:"SECTION I: CLOZE TEST / GRAMMAR ADVANCED (Questions 44–49)", passage:"", sp:"", p:"",
+    explanation: "The correct preposition is 'on' when something depends on something else. 'Depends on oil' is correct. 'For', 'at', and 'by' do not fit grammatically here."
+  },
+
+  // Section I: Cloze Test / Grammar Advanced
+  { question: "44. Diversification is __________ for growth.", a: "optional", b: "crucial", c: "irrelevant", d: "unimportant", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The passage emphasizes that relying only on oil is risky, so diversifying the economy is extremely important. 'Crucial' means very important. The other options are opposite in meaning."
+  },
+  { question: "45. Fill the blank: Sectors could __________ dependency on oil.", a: "increase", b: "reduce", c: "create", d: "maintain", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The passage discusses reducing reliance on oil. The correct word is 'reduce', meaning to make less. 'Increase', 'create', and 'maintain' would not fit the context."
+  },
+  { question: "46. Correct tense: Strategic planning and investment are vital.", a: "Past", b: "Present", c: "Future", d: "Past continuous", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The sentence uses 'are', which is present tense. Therefore, the correct tense is Present."
+  },
+  { question: "47. Correct the sentence: The government have invested in education.", a: "The government has invested in education.", b: "The government have investing in education.", c: "The government had invest in education.", d: "The government has investing in education.", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The subject 'government' is singular, so the correct verb is 'has' not 'have'. Also, 'invested' is the correct past participle. Therefore, 'The government has invested in education.' is correct."
+  },
+  { question: "48. What is 'equitable development'?", a: "Equal opportunity", b: "Random selection", c: "Privileged access", d: "Limited opportunities", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "'Equitable development' means everyone has fair chances to benefit. 'Equal opportunity' is the correct meaning. The other options do not convey fairness."
+  },
+  { question: "49. Meaning of 'resilient':", a: "Weak", b: "Flexible and strong", c: "Fragile", d: "Stubborn", correct: "b",
+    section:"SECTION J: VOCABULARY / CONTEXTUAL ENGLISH ADVANCED (Questions 50–55)", passage:"", sp:"", p:"",
+    explanation: "'Resilient' describes someone or something able to recover quickly or withstand difficulties. 'Flexible and strong' captures this meaning. 'Weak', 'Fragile', and 'Stubborn' are incorrect."
+  },
+
+  // Section J: Vocabulary / Contextual English
+  { question: "50. Choose correct word: The children were __________ after the trip.", a: "exhausted", b: "exciting", c: "excitingly", d: "exhausting", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "'Exhausted' means very tired, which fits the context. 'Exciting' and 'excitingly' describe emotions, not states of tiredness. 'Exhausting' describes something that causes tiredness, not the state itself."
+  },
+  { question: "51. Fill the blank: She was __________ with joy after the success.", a: "overwhelmed", b: "ignoring", c: "bored", d: "neglecting", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "'Overwhelmed' means deeply affected, usually positively, by something. In this context, she felt intense joy. 'Ignoring', 'bored', and 'neglecting' are unrelated."
+  },
+  { question: "52. Correct idiom: 'To hit the nail on the head'", a: "Make a mistake", b: "Do something perfectly", c: "Physically hit", d: "Waste time", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The idiom 'hit the nail on the head' means to do or say something exactly right. It is not literal. Therefore, 'Do something perfectly' is correct."
+  },
+  { question: "53. Choose correct word: The policy was implemented to __________ inequality.", a: "increase", b: "reduce", c: "ignore", d: "maintain", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "'Reduce' means to make less. The policy aims to lessen inequality. 'Increase', 'ignore', and 'maintain' are opposite or unrelated to the context."
+  },
+  { question: "54. Select correct sentence: He __________ the new rules yesterday.", a: "explained", b: "explain", c: "explains", d: "explaining", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The sentence is in the past tense ('yesterday'). The past tense of 'explain' is 'explained'. Therefore, 'He explained the new rules yesterday.' is correct."
+  },
+  { question: "55. Who maintains discipline?", a: "Students", b: "Principal and teachers", c: "Parents", d: "Government inspectors", correct: "b",
+    section:"SECTION K: PRESCRIBED NOVEL / LITERARY FOCUS (Questions 56–61)", passage:"", sp:"", p:"",
+    explanation: "In schools, discipline is maintained by the principal and teachers. Students follow rules, parents support, and inspectors monitor occasionally, but daily discipline is the responsibility of school authorities. Hence, 'Principal and teachers' is correct."
+  },
+
+  // Section K: Novel / Literary Focus
+  { question: "56. Event showing moral decay?", a: "Cheating in exams", b: "Winning a competition", c: "Debate", d: "Cleaning", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "Cheating is an example of moral decay because it shows unethical behavior. Winning a competition, debate, or cleaning are neutral or positive actions. Therefore, 'Cheating in exams' is correct."
+  },
+  { question: "57. Novel setting?", a: "Rural village", b: "Forcados High School", c: "College campus", d: "City market", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The novel takes place primarily in Forcados High School, which is the main setting. Other options are not the main location."
+  },
+  { question: "58. Character representing integrity?", a: "Tunde", b: "Chike", c: "Emeka", d: "Sade", correct: "a",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "Tunde demonstrates honesty and moral uprightness in the story. Therefore, he represents integrity. The other characters play different roles."
+  },
+  { question: "59. Main message of the novel?", a: "Academic success only", b: "Moral and ethical behavior important", c: "Abolish schools", d: "Students need no guidance", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The novel emphasizes that being morally and ethically good is as important as academic achievement. Hence, 'Moral and ethical behavior important' is correct."
+  },
+  { question: "60. Author’s tone?", a: "Humorous", b: "Reflective and narrative", c: "Aggressive", d: "Expository", correct: "b",
+    section:"", passage:"", sp:"", p:"",
+    explanation: "The author tells the story in a reflective way, looking back on events, and narrates experiences. Therefore, the tone is 'Reflective and narrative'."
+  }
+
+
+
+
+];
+
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

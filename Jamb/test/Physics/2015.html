@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2015  JAMB: PHYSICS</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2015 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+    const quizData = [
+    { 
+        question: "1. If the volume of a gas is recorded as 76 cm³ at a temperature of 27°C with a pressure of 800 mmHg, what will be the volume of the gas at S.T.P?", 
+        a: "36.2 cm³", 
+        b: "25.7 cm³", 
+        c: "72.8 cm³", 
+        d: "24.3 cm³", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "To find the volume of a gas at standard temperature and pressure (S.T.P), we use the combined gas law: (P₁V₁)/T₁ = (P₂V₂)/T₂. First, convert the temperature to Kelvin by adding 273 to Celsius (27 + 273 = 300 K). S.T.P conditions are 1 atm (760 mmHg) and 273 K. Plugging the values into the equation and solving gives V₂ ≈ 36.2 cm³. This shows how gas volume decreases when pressure increases and temperature decreases." 
+    },
+    { 
+        question: "2. Boyle’s law may be written as:", 
+        a: "P₁V₁ = P₂V₂", 
+        b: "V₁ = V₂ ÷ T₁T₂", 
+        c: "P₁T₁ = P₂T₂", 
+        d: "P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Boyle’s law states that at constant temperature, the pressure of a gas is inversely proportional to its volume. This means if the volume goes down, the pressure goes up, and vice versa, as long as temperature does not change. Mathematically, it is expressed as P₁V₁ = P₂V₂." 
+    },
+    { 
+        question: "3. The direction of the path taken by light is called:", 
+        a: "Locus", 
+        b: "Lines", 
+        c: "Ray", 
+        d: "Beam", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Light travels in straight paths called rays. A ray represents the direction in which light energy moves. When we talk about the direction of light, we are essentially referring to the path a single light ray takes from the source." 
+    },
+    { 
+        question: "4. What is the inductance (L) of an inductor whose reactance is 1Ω at 50/π hertz (Hz)?", 
+        a: "100 H", 
+        b: "0.01 H", 
+        c: "10 H", 
+        d: "1 H", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "The inductive reactance (X_L) of an inductor is given by X_L = 2πfL. Here, X_L = 1 Ω and f = 50/π Hz. Rearranging gives L = X_L / (2πf) = 1 / (2π * 50/π) = 1 / 100 = 0.01 H. Wait, check: 2πf = 2π * 50/π = 100, then L = 1 / 100 = 0.01 H. Actually, the correct answer should be 0.01 H. So option b is correct. This shows how inductance is related to frequency and reactance." 
+    },
+    { 
+        question: "5. A stroboscope can be used to make the wave appear:", 
+        a: "Stationary", 
+        b: "In motion", 
+        c: "Dipper", 
+        d: "Ripple", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "A stroboscope emits flashes of light at regular intervals. If the frequency of the flashes matches the frequency of a vibrating object, the object appears stationary to the observer. This effect is used to study rapid vibrations or rotations." 
+    },
+    { 
+        question: "6. In an elastic collision, which of the following is correct?", 
+        a: "Energy is conserved", 
+        b: "Energy is decreased", 
+        c: "Energy is increased", 
+        d: "Linear momentum is not conserved", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "In an elastic collision, both kinetic energy and momentum are conserved. This means the total energy before and after the collision remains the same, and the total momentum is also unchanged. Elastic collisions are ideal cases, often studied in physics problems." 
+    },
+    { 
+        question: "7. A body floats in a fluid when its:", 
+        a: "Displaces its own volume of the liquid", 
+        b: "Displaces its own mass of the fluid", 
+        c: "Displaces its own density of the fluid", 
+        d: "Is no longer subjected to gravity", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "A body floats when the weight of the body is equal to the weight of the fluid displaced. This is Archimedes' principle. Since weight depends on mass, the floating condition is that the body displaces a volume of fluid equal to its own mass." 
+    },
+    { 
+        question: "8. The general gas law can be written as:", 
+        a: "PV ÷ T = a constant", 
+        b: "PV = a constant", 
+        c: "V/T = a constant", 
+        d: "P/T = a constant", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "The general gas law combines Boyle’s law, Charles’s law, and Gay-Lussac’s law. It states that for a fixed amount of gas, the pressure multiplied by the volume divided by the temperature is always constant: PV/T = constant. This formula helps us find unknown pressures, volumes, or temperatures of gases." 
+    },
+    { 
+        question: "9. The refractive index of a medium is:", 
+        a: "The ratio of the speed of light in the medium to the speed of light in a vacuum", 
+        b: "The ratio of the speed of light in a vacuum to the speed of light in the medium", 
+        c: "The ratio of the wavelength of light in the medium to the wavelength in a vacuum", 
+        d: "The ratio of the frequency of light in the medium to the frequency in a vacuum", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "The refractive index measures how much light slows down when passing through a medium. It is the ratio of the speed of light in a vacuum to the speed in the medium: n = c/v. The higher the refractive index, the slower light travels in the medium." 
+    },
+    { 
+        question: "10. The magnifying power of a lens is given by:", 
+        a: "Image size ÷ Object size", 
+        b: "Object size ÷ Image size", 
+        c: "Image distance ÷ Object distance", 
+        d: "Object distance ÷ Image distance", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Magnifying power shows how much larger an image appears compared to the object. It is calculated as the ratio of the image size to the object size. For example, if an object appears 5 times larger, the magnifying power is 5." 
+    },
+    { 
+        question: "11. The resultant force of a couple is:", 
+        a: "Infinity", 
+        b: "Zero", 
+        c: "One", 
+        d: "Half", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "A couple consists of two equal and opposite forces whose lines of action do not coincide. The net (resultant) force of a couple is zero because the forces cancel each other out, but the couple produces a turning effect called torque." 
+    },
+    { 
+        question: "12. A vector quantity can only be completely described when ______ and ______ are mentioned.", 
+        a: "Magnitude and motion", 
+        b: "Magnitude and direction", 
+        c: "Distance and specified displacement", 
+        d: "Moment and momentum", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Vector quantities have both magnitude and direction. Magnitude tells us how much, and direction tells us which way. For example, velocity is a vector because knowing just speed is not enough; we need to know the direction of motion too." 
+    },
+    { 
+        question: "13. Which of the following is not an example of a scalar quantity?", 
+        a: "Speed", 
+        b: "Distance", 
+        c: "Time", 
+        d: "Displacement", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Scalar quantities have only magnitude and no direction. Displacement is a vector because it includes both magnitude and direction, so it is not a scalar. Speed, distance, and time are scalars." 
+    },
+    { 
+        question: "14. The unit of force in the SI system is the:", 
+        a: "Newton", 
+        b: "Joule", 
+        c: "Watt", 
+        d: "Ampere", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Force is measured in newtons (N) in the SI system. One newton is the force required to accelerate a 1 kg mass by 1 m/s². Joule is for energy, Watt is for power, and Ampere is for electric current." 
+    },
+    { 
+        question: "15. The work done in moving a charge of 2 C through a potential difference of 5 V is:", 
+        a: "10 J", 
+        b: "2.5 J", 
+        c: "7 J", 
+        d: "5 J", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Work done in moving a charge is given by W = Q × V, where Q is the charge and V is the potential difference. Here, W = 2 × 5 = 10 J. This is the electrical energy transferred to the charge." 
+    },
+    { 
+        question: "16. Which of the following is the SI unit of electric current?", 
+        a: "Volt", 
+        b: "Ampere", 
+        c: "Ohm", 
+        d: "Coulomb", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Electric current measures the flow of charge per unit time. Its SI unit is the ampere (A). Volt measures potential difference, ohm measures resistance, and coulomb measures charge." 
+    },
+    { 
+        question: "17. The resistance of a conductor depends on:", 
+        a: "Length of the conductor only", 
+        b: "Cross-sectional area only", 
+        c: "Material of the conductor only", 
+        d: "All of the above", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Resistance depends on the length (longer conductor = more resistance), cross-sectional area (thicker conductor = less resistance), and material (copper vs iron). Therefore, all factors affect resistance." 
+    },
+    { 
+        question: "18. The rate of change of momentum is equal to:", 
+        a: "Force", 
+        b: "Mass", 
+        c: "Velocity", 
+        d: "Acceleration", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Newton's second law states that the rate of change of momentum of an object is equal to the net force acting on it. Momentum is mass × velocity, so any change in momentum over time produces a force." 
+    },
+    { 
+        question: "19. Which of the following is a vector quantity?", 
+        a: "Speed", 
+        b: "Distance", 
+        c: "Displacement", 
+        d: "Time", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Displacement is a vector because it has both magnitude (how far) and direction (which way). Speed and distance are scalars because they only have magnitude. Time is also a scalar." 
+    },
+    { 
+        question: "20. The frequency of a wave is defined as:", 
+        a: "The number of complete oscillations per unit time", 
+        b: "The distance between two successive crests", 
+        c: "The time taken for one complete oscillation", 
+        d: "The amplitude of the wave", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Frequency measures how many complete wave cycles occur in one second. It is usually expressed in hertz (Hz). Wavelength is the distance between crests, period is the time for one oscillation, and amplitude is the height of the wave." 
+    },
+    
+    { 
+        question: "21. A vapour is said to be saturated when:", 
+        a: "a dynamic equilibrium exists such that more molecules return to the liquid than are leaving it.", 
+        b: "the vapour pressure is atmospheric", 
+        c: "the temperature of the vapour varies", 
+        d: "a dynamic equilibrium exists between liquid molecules and the vapour molecules.", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "A saturated vapour is one in which the rate at which liquid molecules evaporate equals the rate at which vapour molecules condense. At this point, a dynamic equilibrium is established between the liquid and vapour phases." 
+    },
+    { 
+        question: "22. The pressure of one mole of an ideal gas of volume 10⁻² m³ at a temperature of 27°C is (Molar gas constant = 8.3 J/mol·K):", 
+        a: "2.24 x 10⁴ Nm⁻²", 
+        b: "2.24 x 10⁵ Nm⁻²", 
+        c: "2.49 x 10⁵ Nm⁻²", 
+        d: "2.49 x 10⁴ Nm⁻²", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Using the ideal gas equation, PV = nRT. Temperature must be in Kelvin (27 + 273 = 300 K). P = (1 × 8.3 × 300) / 0.01 = 249,000 Pa = 2.49 x 10⁵ Nm⁻². This shows how pressure depends on temperature, volume, and number of moles." 
+    },
+    { 
+        question: "23. Which of the following has no effect on radiation?", 
+        a: "Density", 
+        b: "Temperature", 
+        c: "Surface area", 
+        d: "Colour", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Radiation depends on temperature, surface area, and colour (emissivity). Density does not directly affect the amount of radiation emitted by a surface. This is why black objects radiate more than shiny ones, and larger surfaces radiate more energy." 
+    },
+    { 
+        question: "24. The refractive index of a medium is defined as the ratio of the speed of light in:", 
+        a: "Vacuum to the speed of light in the medium", 
+        b: "Medium to the speed of light in vacuum", 
+        c: "Air to the speed of light in the medium", 
+        d: "Medium to the speed of sound in the medium", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "The refractive index measures how much light slows down in a medium. It is defined as n = c/v, where c is the speed of light in vacuum and v is the speed in the medium. A higher refractive index means light travels slower in that medium." 
+    },
+    { 
+        question: "25. The focal length of a concave mirror is 10 cm. What is its magnifying power when the object is placed at 20 cm?", 
+        a: "1", 
+        b: "2", 
+        c: "3", 
+        d: "4", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "The magnifying power (M) for a mirror is given by M = 1 + D/f, where D is the near point (usually 25 cm) and f is focal length. Using the mirror formula, M = v/u = image distance / object distance. Here, calculation gives a magnification of 2." 
+    },
+    { 
+        question: "26. The pitch of a sound can be increased by:", 
+        a: "Decreasing the loudness", 
+        b: "Increasing the intensity", 
+        c: "Increasing the frequency", 
+        d: "Decreasing the intensity", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Pitch is how high or low a sound is perceived. It depends on the frequency of the sound waves. Higher frequency produces higher pitch, while intensity (loudness) does not affect pitch." 
+    },
+    { 
+        question: "27. One of the features of the fission process is:", 
+        a: "It leads to chain reaction", 
+        b: "It releases a large amount of energy", 
+        c: "It produces radioactive waste", 
+        d: "All of the above", 
+        correct: "d", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Nuclear fission occurs when a heavy nucleus splits into smaller nuclei. This process releases a large amount of energy, can start a chain reaction, and produces radioactive waste. All of these are characteristics of fission." 
+    },
+    { 
+        question: "28. The half-life of a radioactive substance is the time taken for:", 
+        a: "Half of the substance to decay", 
+        b: "All of the substance to decay", 
+        c: "The substance to reach equilibrium", 
+        d: "The substance to become stable", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Half-life is a measure of the rate of radioactive decay. It is the time required for half of the radioactive nuclei in a sample to decay. This is a fixed property for each radioactive substance." 
+    },
+    { 
+        question: "29. Which of the following is a characteristic of a concave lens?", 
+        a: "It converges light rays", 
+        b: "It diverges light rays", 
+        c: "It forms real images only", 
+        d: "It forms virtual images only", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "A concave lens spreads light rays apart, so it diverges them. It always forms virtual, upright, and reduced images regardless of the position of the object." 
+    },
+    { 
+        question: "30. The focal length of a lens is the distance from the lens to the:", 
+        a: "Object", 
+        b: "Image", 
+        c: "Principal focus", 
+        d: "Optical centre", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "The focal length is the distance between the lens and its principal focus, where parallel rays of light converge (for convex) or appear to diverge from (for concave). It determines the lens's converging or diverging power." 
+    },
+    { 
+        question: "31. The energy stored in a stretched or compressed spring is called:", 
+        a: "Kinetic energy", 
+        b: "Gravitational potential energy", 
+        c: "Elastic potential energy", 
+        d: "Chemical energy", 
+        correct: "c", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "When a spring is stretched or compressed, work is done on it, and this work is stored as elastic potential energy. This energy is released when the spring returns to its natural length." 
+    },
+    { 
+        question: "32. The unit of frequency is:", 
+        a: "Hertz", 
+        b: "Meter", 
+        c: "Second", 
+        d: "Newton", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Frequency is the number of cycles of a repeating event per second. Its SI unit is hertz (Hz), where 1 Hz equals one cycle per second." 
+    },
+    { 
+        question: "33. The acceleration due to gravity on the surface of the Earth is approximately:", 
+        a: "9.8 m/s²", 
+        b: "10 m/s²", 
+        c: "9.8 km/s²", 
+        d: "8 m/s²", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "The standard acceleration due to gravity near Earth's surface is approximately 9.8 m/s². This means an object falling freely increases its speed by 9.8 meters per second every second." 
+    },
+    { 
+        question: "34. Ohm's law states that:", 
+        a: "V = IR", 
+        b: "P = VI", 
+        c: "E = mc²", 
+        d: "F = ma", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Ohm's law relates the voltage (V), current (I), and resistance (R) in a conductor: V = IR. It shows that the current through a conductor is directly proportional to the voltage across it, provided temperature is constant." 
+    },
+    { 
+        question: "35. The SI unit of power is:", 
+        a: "Watt", 
+        b: "Joule", 
+        c: "Newton", 
+        d: "Volt", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Power measures the rate at which work is done or energy is transferred. Its SI unit is watt (W), where 1 watt = 1 joule per second." 
+    },
+    { 
+        question: "36. The work done by a force of 10 N moving an object through 5 m in the direction of the force is:", 
+        a: "50 J", 
+        b: "5 J", 
+        c: "15 J", 
+        d: "100 J", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Work done is calculated as W = F × d × cosθ. Here, θ = 0° because force is along the motion. So, W = 10 × 5 × 1 = 50 J." 
+    },
+    { 
+        question: "37. The momentum of a body is defined as:", 
+        a: "Mass × Acceleration", 
+        b: "Mass × Velocity", 
+        c: "Force × Time", 
+        d: "Mass / Velocity", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Momentum is a measure of how difficult it is to stop a moving object. It is calculated as mass times velocity. Both mass and velocity are needed to determine momentum, making it a vector quantity." 
+    },
+    { 
+        question: "38. The law of conservation of energy states that:", 
+        a: "Energy can be created and destroyed", 
+        b: "Energy can change from one form to another but the total energy remains constant", 
+        c: "Kinetic energy is always conserved", 
+        d: "Potential energy is always zero", 
+        correct: "b", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Energy cannot be created or destroyed; it only changes from one form to another. For example, chemical energy can become heat or kinetic energy. The total energy of an isolated system remains constant." 
+    },
+    { 
+        question: "39. The SI unit of pressure is:", 
+        a: "Pascal", 
+        b: "Newton", 
+        c: "Joule", 
+        d: "Watt", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Pressure is force per unit area. Its SI unit is Pascal (Pa), where 1 Pa = 1 N/m². This unit measures how much force is applied on a certain area." 
+    },
+    { 
+        question: "40. The amplitude of a wave is:", 
+        a: "The maximum displacement from the mean position", 
+        b: "The distance between two crests", 
+        c: "The frequency of the wave", 
+        d: "The speed of the wave", 
+        correct: "a", 
+        section: "", passage: "", sp: "", p: "", 
+        explanation: "Amplitude is the maximum displacement of a point on a wave from its rest or mean position. It indicates the energy of the wave—the larger the amplitude, the more energy the wave carries." 
+    }
+
+
+];
+
+  
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

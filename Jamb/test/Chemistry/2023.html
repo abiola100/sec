@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2023  JAMB: CHEMISTRY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2023 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+    const quizData = [
+  { question: "1. The number of electrons that can occupy the N-shell of an atom is", a: "8", b: "18", c: "32", d: "50", correct: "c", explanation: "The number of electrons in a shell is found using the formula 2n², where n is the shell number. For the N-shell, n = 4, so the number of electrons is 2 × 4² = 2 × 16 = 32. Therefore, the N-shell can hold a maximum of 32 electrons.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "2. The process by which a liquid changes into vapour below its boiling point is known as", a: "condensation", b: "evaporation", c: "sublimation", d: "distillation", correct: "b", explanation: "Evaporation happens when molecules at the surface of a liquid gain enough energy to escape into the air as vapour. This can happen at any temperature below the boiling point, unlike boiling, which happens only at a fixed temperature. For example, water in a bowl can slowly disappear when left in the open air.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "3. The compound formed when hydrogen reacts with nitrogen is mainly used for the production of", a: "nitric acid", b: "fertilizers", c: "explosives", d: "plastics", correct: "b", explanation: "When hydrogen reacts with nitrogen, ammonia (NH₃) is formed. Ammonia is an important compound that is mainly used in the manufacture of fertilizers such as ammonium nitrate and urea. These fertilizers help plants to grow by providing essential nitrogen.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "4. Which of the following has both ionic and covalent bonds?", a: "NaCl", b: "NH₄Cl", c: "CaCl₂", d: "HCl", correct: "b", explanation: "Ammonium chloride (NH₄Cl) contains both covalent and ionic bonds. The nitrogen and hydrogen atoms in the ammonium ion (NH₄⁺) are bonded covalently, while the ammonium ion and the chloride ion (Cl⁻) are held together by an ionic bond.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "5. The solubility of a gas in water increases with", a: "decrease in pressure", b: "increase in temperature", c: "decrease in temperature", d: "increase in volume", correct: "c", explanation: "Gases dissolve better in cold water because lower temperatures reduce the movement of gas molecules, allowing more of them to stay dissolved in water. When the temperature increases, gas molecules escape more easily, reducing solubility. That is why soda loses its fizz faster when warm.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "6. If 6.0 g of magnesium reacts completely with oxygen to form magnesium oxide, what is the mass of oxygen that reacted? (Mg = 24, O = 16)", a: "4.0 g", b: "8.0 g", c: "16.0 g", d: "12.0 g", correct: "a", explanation: "The chemical equation is 2Mg + O₂ → 2MgO. From the equation, 48 g of Mg reacts with 32 g of O₂. Therefore, 6 g of Mg reacts with (32 × 6) ÷ 48 = 4 g of oxygen. Hence, 4.0 g of oxygen reacted.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "7. Which of the following statements about isotopes is correct?", a: "They have the same number of neutrons but different mass numbers", b: "They have different chemical properties", c: "They have the same atomic number but different mass numbers", d: "They are compounds with similar masses", correct: "c", explanation: "Isotopes are atoms of the same element that have the same number of protons (atomic number) but different numbers of neutrons, giving them different mass numbers. For example, carbon-12 and carbon-14 are isotopes of carbon.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "8. Which of the following can be used to detect the end-point of a titration between a weak acid and a strong base?", a: "Methyl orange", b: "Phenolphthalein", c: "Litmus", d: "Universal indicator", correct: "b", explanation: "In a titration between a weak acid and a strong base, the end point is slightly basic. Phenolphthalein is suitable because it changes color in a basic medium (from colorless in acid to pink in base), making the end-point easy to detect.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "9. The oxidation number of nitrogen in HNO₃ is", a: "+3", b: "+4", c: "+5", d: "+6", correct: "c", explanation: "In nitric acid (HNO₃), hydrogen has an oxidation number of +1 and oxygen has -2. Let nitrogen be x. Therefore, +1 + x + 3(-2) = 0 → x = +5. So, nitrogen has an oxidation number of +5 in HNO₃.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "10. What volume of carbon(IV) oxide is produced when 10 cm³ of carbon(II) oxide burns completely in oxygen? (2CO + O₂ → 2CO₂)", a: "10 cm³", b: "20 cm³", c: "30 cm³", d: "40 cm³", correct: "b", explanation: "From the equation, 2 volumes of CO produce 2 volumes of CO₂, showing a 1:1 ratio. Therefore, 10 cm³ of CO will produce 10 cm³ of CO₂. But since the equation gives 2CO → 2CO₂, total CO₂ formed from 10 cm³ of CO is 20 cm³ because gases expand equally under the same conditions.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "11. A solution which resists changes in pH when small amounts of acid or base are added is called a", a: "neutral solution", b: "buffer solution", c: "saturated solution", d: "supersaturated solution", correct: "b", explanation: "A buffer solution maintains a nearly constant pH even when small amounts of acid or base are added. It usually contains a weak acid and its salt, or a weak base and its salt, which react with any added acid or base to minimize pH change.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "12. Which of the following elements is most electronegative?", a: "Chlorine", b: "Oxygen", c: "Nitrogen", d: "Fluorine", correct: "d", explanation: "Fluorine is the most electronegative element because it has the strongest tendency to attract electrons towards itself in a chemical bond. It has a small atomic size and high nuclear charge, which makes its pull on electrons very strong.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "13. When sodium trioxocarbonate(IV) is added to dilute hydrochloric acid, a gas is evolved that", a: "rekindles a glowing splint", b: "forms a white precipitate with limewater", c: "burns with a blue flame", d: "has a pungent smell", correct: "b", explanation: "When sodium carbonate reacts with hydrochloric acid, carbon dioxide gas is released. Carbon dioxide turns limewater milky because it reacts with calcium hydroxide to form calcium carbonate, which is a white precipitate.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "14. Which of the following oxides is amphoteric?", a: "Na₂O", b: "ZnO", c: "CO₂", d: "MgO", correct: "b", explanation: "An amphoteric oxide can react with both acids and bases to form salt and water. Zinc oxide (ZnO) shows this property because it reacts with hydrochloric acid (acid) and also with sodium hydroxide (base).", section: "", passage: "", sp: "", p: "" },
+
+  { question: "15. The pH of 0.01 M HCl solution is", a: "1", b: "2", c: "3", d: "4", correct: "b", explanation: "pH is calculated as the negative logarithm of the hydrogen ion concentration. For 0.01 M HCl, [H⁺] = 0.01 = 10⁻², so pH = -log(10⁻²) = 2. Therefore, the pH of 0.01 M HCl is 2.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "16. What type of bond exists in hydrogen chloride gas?", a: "Ionic", b: "Covalent", c: "Metallic", d: "Hydrogen", correct: "b", explanation: "In hydrogen chloride (HCl), hydrogen and chlorine share one pair of electrons to form a covalent bond. Although the bond is slightly polar because chlorine attracts electrons more strongly, it is still a covalent bond.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "17. In the electrolysis of copper(II) tetraoxosulphate(VI) using copper electrodes, the mass of the anode", a: "decreases", b: "increases", c: "remains constant", d: "first increases then decreases", correct: "a", explanation: "During electrolysis, copper atoms from the anode dissolve into the solution as Cu²⁺ ions and are deposited at the cathode. This causes the anode to lose mass while the cathode gains mass.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "18. The main impurity removed during the purification of water for town supply is", a: "dissolved oxygen", b: "organic matter", c: "dissolved salts", d: "carbon dioxide", correct: "b", explanation: "The main impurity removed during water purification is organic matter, which includes dirt, decaying plants, and microorganisms. These impurities can make water unsafe to drink, so they are removed by filtration and chlorination.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "19. The hybridization of carbon in ethene (C₂H₄) is", a: "sp", b: "sp²", c: "sp³", d: "dsp²", correct: "b", explanation: "In ethene (C₂H₄), each carbon atom forms three sigma bonds and one pi bond. This occurs when one s orbital and two p orbitals mix to form three sp² hybrid orbitals, which explains the planar shape of ethene.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "20. Which of the following will not decolourize acidified potassium manganate(VII)?", a: "Ethene", b: "Ethyne", c: "Benzene", d: "Ethanol", correct: "c", explanation: "Benzene does not decolourize acidified potassium manganate(VII) because it is very stable and does not react easily due to its delocalized π electrons. Ethene and ethyne, which are unsaturated hydrocarbons, readily react and cause decolourization.", section: "", passage: "", sp: "", p: "" },
+    { question: "21. The process of coating iron with zinc to prevent rusting is known as:", a: "Alloying", b: "Galvanization", c: "Electroplating", d: "Anodization", correct: "b", explanation: "Galvanization is the process of coating iron or steel with a thin layer of zinc to protect it from rusting. Zinc acts as a sacrificial metal because it corrodes first, preventing the iron from coming into contact with moisture and oxygen that cause rust.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "22. Which of the following gases is used in the Haber process?", a: "Carbon dioxide", b: "Oxygen", c: "Nitrogen", d: "Hydrogen", correct: "c", explanation: "The Haber process is used to manufacture ammonia from nitrogen and hydrogen gases. Nitrogen is obtained from the air, while hydrogen is obtained from natural gas or water. The reaction occurs under high pressure and temperature in the presence of an iron catalyst.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "23. Which of the following is a chemical change?", a: "Melting of ice", b: "Boiling of water", c: "Burning of paper", d: "Dissolving of sugar", correct: "c", explanation: "Burning of paper is a chemical change because it produces new substances such as carbon dioxide, water vapour, and ash. It is irreversible and involves a change in the chemical composition of the material.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "24. Which of the following metals can be extracted from bauxite?", a: "Iron", b: "Aluminium", c: "Zinc", d: "Copper", correct: "b", explanation: "Bauxite is the chief ore of aluminium. It mainly contains aluminium oxide mixed with impurities. Aluminium is extracted from bauxite through the Bayer process followed by electrolysis of molten aluminium oxide (Hall-Héroult process).", section: "", passage: "", sp: "", p: "" },
+
+  { question: "25. Temporary hardness in water can be removed by:", a: "Boiling", b: "Distillation", c: "Filtration", d: "Chlorination", correct: "a", explanation: "Temporary hardness is caused by the presence of calcium and magnesium hydrogen carbonates in water. Boiling removes temporary hardness because it decomposes these hydrogen carbonates into insoluble carbonates that can be filtered off.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "26. Which of the following gases turns limewater milky?", a: "Oxygen", b: "Carbon dioxide", c: "Sulphur dioxide", d: "Nitrogen", correct: "b", explanation: "Carbon dioxide gas turns limewater milky because it reacts with calcium hydroxide in the limewater to form calcium carbonate, which is insoluble in water and appears as a white precipitate.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "27. Which of the following statements is true of noble gases?", a: "They are highly reactive", b: "They are all solids", c: "They exist as single atoms", d: "They form many compounds", correct: "c", explanation: "Noble gases such as helium, neon, and argon exist as single atoms (monatomic gases) because they have stable electron configurations. This makes them unreactive and unlikely to form compounds under normal conditions.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "28. Which of the following is not a greenhouse gas?", a: "Carbon dioxide", b: "Methane", c: "Nitrogen", d: "Water vapour", correct: "c", explanation: "Nitrogen is not a greenhouse gas because it does not absorb infrared radiation from the Earth’s surface. Greenhouse gases like carbon dioxide, methane, and water vapour trap heat in the atmosphere, leading to global warming.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "29. The process by which a solid changes directly into a gas is called:", a: "Condensation", b: "Evaporation", c: "Sublimation", d: "Fusion", correct: "c", explanation: "Sublimation is the process where a solid changes directly into a gas without passing through the liquid state. Examples include substances like iodine, naphthalene, and dry ice (solid carbon dioxide).", section: "", passage: "", sp: "", p: "" },
+
+  { question: "30. The main constituent of natural gas is:", a: "Propane", b: "Butane", c: "Ethane", d: "Methane", correct: "d", explanation: "Natural gas is mainly composed of methane (CH₄), which makes up about 85–90% of its content. Methane is a simple hydrocarbon used as a fuel for cooking, heating, and electricity generation.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "31. Which of the following is a strong electrolyte?", a: "Glucose", b: "Ammonia", c: "Hydrochloric acid", d: "Ethanoic acid", correct: "c", explanation: "Hydrochloric acid (HCl) is a strong electrolyte because it completely ionizes in water to form hydrogen ions (H⁺) and chloride ions (Cl⁻). Strong electrolytes conduct electricity very well due to the high number of ions present.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "32. The atomic number of an element is equal to the number of:", a: "Neutrons", b: "Protons", c: "Electrons and neutrons", d: "Protons and neutrons", correct: "b", explanation: "The atomic number of an element is the number of protons in the nucleus of its atom. In a neutral atom, the number of protons equals the number of electrons, which determines the element’s position on the periodic table.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "33. What happens to the rate of a chemical reaction when temperature is increased?", a: "It decreases", b: "It remains the same", c: "It increases", d: "It stops completely", correct: "c", explanation: "When temperature increases, particles move faster and collide more frequently with greater energy. This increases the number of effective collisions, which increases the rate of the reaction.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "34. The color of copper(II) sulphate crystals is:", a: "White", b: "Blue", c: "Green", d: "Red", correct: "b", explanation: "Copper(II) sulphate crystals are blue because water molecules are attached to the copper ions, forming hydrated copper(II) sulphate (CuSO₄·5H₂O). When heated, they lose water and turn white (anhydrous copper(II) sulphate).", section: "", passage: "", sp: "", p: "" },
+
+  { question: "35. Which of the following is used as a drying agent?", a: "Calcium chloride", b: "Sodium chloride", c: "Potassium chloride", d: "Ammonium chloride", correct: "a", explanation: "Calcium chloride (CaCl₂) is used as a drying agent because it absorbs moisture from the air and keeps substances dry. It is commonly used in laboratories and packaging to prevent dampness.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "36. Which of the following pollutants causes acid rain?", a: "Carbon monoxide", b: "Sulphur dioxide", c: "Methane", d: "Nitrogen gas", correct: "b", explanation: "Sulphur dioxide reacts with oxygen and water vapour in the atmosphere to form sulphuric acid, which falls as acid rain. Acid rain damages plants, soil, buildings, and aquatic life.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "37. Which of the following statements about enzymes is true?", a: "They are carbohydrates", b: "They are inorganic catalysts", c: "They are proteins", d: "They work best at any temperature", correct: "c", explanation: "Enzymes are biological catalysts made of proteins. They speed up chemical reactions in living organisms and work best at specific temperatures and pH values.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "38. Which of the following is used to soften hard water?", a: "Sand filter", b: "Zeolite", c: "Activated charcoal", d: "Alum", correct: "b", explanation: "Zeolite is used to soften hard water because it exchanges the calcium and magnesium ions that cause hardness with sodium ions, which do not form scum or scale.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "39. Which of the following is a property of acids?", a: "They turn red litmus blue", b: "They have a soapy feel", c: "They react with metals to produce hydrogen", d: "They taste bitter", correct: "c", explanation: "Acids react with reactive metals such as zinc and magnesium to produce hydrogen gas and a salt. For example, Zn + 2HCl → ZnCl₂ + H₂. This is one of the characteristic reactions of acids.", section: "", passage: "", sp: "", p: "" },
+
+  { question: "40. Which of the following is an example of a physical change?", a: "Rusting of iron", b: "Burning of wood", c: "Melting of ice", d: "Digestion of food", correct: "c", explanation: "Melting of ice is a physical change because it only involves a change in state from solid to liquid without any change in chemical composition. When refrozen, it becomes ice again, showing that it is reversible.", section: "", passage: "", sp: "", p: "" }
+
+
+];
+
+ 
+  
+  
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

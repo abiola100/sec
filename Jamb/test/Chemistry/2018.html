@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2018  JAMB: CHEMISTRY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2018 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+ 
+  
+    const quizData = [
+  { question: "1. Which of the following is an example of a chemical change?", a: "Dissolution of salt in water", b: "Rusting of iron", c: "Melting of ice", d: "Separating a mixture by distillation", correct: "b", explanation: "Rusting of iron is a chemical change because iron reacts with oxygen and moisture to form a new substance, iron oxide, which cannot be easily reversed." },
+
+  { question: "2. To what temperature must a gas at 273 K be heated in order to double both its volume and pressure?", a: "298 K", b: "546 K", c: "819 K", d: "1092 K", correct: "b", explanation: "Using the combined gas law P₁V₁/T₁ = P₂V₂/T₂, where P and V both double, T₂ = 2 × 273 K = 546 K." },
+
+  { question: "3. The type of bonding in [Cu(NH₃)₄]²⁺ is:", a: "Coordinate", b: "Electrovalent", c: "Metallic", d: "Covalent", correct: "a", explanation: "In [Cu(NH₃)₄]²⁺, the nitrogen atoms of NH₃ donate a lone pair of electrons to the copper ion, forming coordinate covalent (dative) bonds." },
+
+  { question: "4. Which of the following produces relatively few ions in solution?", a: "NaOH", b: "Ca(OH)₂", c: "KOH", d: "Al(OH)₃", correct: "d", explanation: "Al(OH)₃ is sparingly soluble in water and therefore produces relatively few ions compared to strong bases like NaOH, KOH, or Ca(OH)₂." },
+
+  { question: "5. In the reaction between sodium hydroxide and sulfuric acid solutions, what volume of 0.5 molar sodium hydroxide would exactly neutralize 10 cm³ of 1.25 molar sulfuric acid?", a: "5 cm³", b: "10 cm³", c: "20 cm³", d: "50 cm³", correct: "d", explanation: "M₁V₁/n₁ = M₂V₂/n₂; sulfuric acid is diprotic (n₁=2), so V₂ = (1.25 × 10 × 2)/0.5 = 50 cm³ of NaOH is required." },
+
+  { question: "6. Which of the following compounds is an ester?", a: "CH₃COOH", b: "CH₃CH₂OH", c: "CH₃COOCH₃", d: "CH₃NH₂", correct: "c", explanation: "Esters have the functional group –COO–. CH₃COOCH₃ is an ester formed from acetic acid and methanol." },
+
+  { question: "7. Which of the following gases causes acid rain?", a: "Nitrogen", b: "Carbon monoxide", c: "Sulfur dioxide", d: "Methane", correct: "c", explanation: "Sulfur dioxide (SO₂) reacts with water in the atmosphere to form sulfurous or sulfuric acid, contributing to acid rain." },
+
+  { question: "8. Which of these metals reacts with cold water to liberate hydrogen gas?", a: "Calcium", b: "Magnesium", c: "Zinc", d: "Copper", correct: "a", explanation: "Calcium reacts with cold water to form calcium hydroxide and hydrogen gas: Ca + 2H₂O → Ca(OH)₂ + H₂." },
+
+  { question: "9. The IUPAC name for CH₃CH₂CH₂OH is:", a: "Butanol", b: "Ethanol", c: "Propanol", d: "Methanol", correct: "c", explanation: "The compound has three carbon atoms and an –OH group. Its IUPAC name is propanol." },
+
+  { question: "10. Which of the following oxides is acidic?", a: "CaO", b: "CO₂", c: "Na₂O", d: "MgO", correct: "b", explanation: "CO₂ reacts with water to form carbonic acid (H₂CO₃), making it an acidic oxide." },
+
+  { question: "11. The bond formed between two atoms of the same element is:", a: "Ionic", b: "Covalent", c: "Coordinate covalent", d: "Electrovalent", correct: "b", explanation: "When two identical atoms share electrons, they form a covalent bond, as in H₂ or O₂ molecules." },
+
+  { question: "12. The knowledge of half-life can be used to:", a: "Create an element", b: "Detect an element", c: "Split an element", d: "Irradiate an element", correct: "b", explanation: "The half-life of a radioactive element helps in detecting and measuring the quantity of the element, as its decay rate is predictable." },
+
+  { question: "13. The shape of CO₂, H₂O, and CH₄ respectively are:", a: "Linear, angular, tetrahedral", b: "Linear, linear, tetrahedral", c: "Angular, linear, tetrahedral", d: "Tetrahedral, angular, linear", correct: "a", explanation: "CO₂ is linear, H₂O is angular (bent) due to lone pairs, and CH₄ is tetrahedral because of sp³ hybridization." },
+
+  { question: "14. Which of the following types of bonding does not involve the formation of a new substance?", a: "Metallic", b: "Covalent", c: "Co-ordinate", d: "Electrovalent", correct: "a", explanation: "Metallic bonding involves the sharing of delocalized electrons in a lattice of metal atoms and does not result in a new chemical substance." },
+
+  { question: "15. The electron configuration of 22X²⁺ ion is:", a: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d²", b: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹", c: "1s² 2s² 2p⁶ 3s² 3p⁶", d: "1s² 2s² 2p⁶ 3s² 3p⁶ 4p²", correct: "c", explanation: "The 22X²⁺ ion has lost two electrons from its neutral atom (Ti). Neutral Ti: [Ar]4s²3d². Removing 2 electrons from the 4s orbital gives [Ar]3d². But the configuration given in option c corresponds to a Ti⁴⁺ ion, which has lost all 4 valence electrons: 3d⁰4s⁰ → [Ar]." },
+
+  { question: "16. The reaction between an acid and a base produces:", a: "A salt and water", b: "An acid and a gas", c: "A base and salt", d: "A salt and hydrogen", correct: "a", explanation: "An acid reacts with a base in a neutralization reaction: Acid + Base → Salt + Water." },
+
+  { question: "17. Which of the following pollutants will lead to the depletion of the ozone layer?", a: "Chlorofluorocarbon", b: "Carbon (II) oxide", c: "Hydrogen sulphide", d: "Sulphur (IV) oxide", correct: "a", explanation: "Chlorofluorocarbons (CFCs) release chlorine atoms in the stratosphere, which catalyze the breakdown of ozone molecules, leading to ozone layer depletion." },
+
+  { question: "18. Which of the following describes the chemical property of acids?", a: "None of the above", b: "Acid + XCO₃ → Salt + H₂O + NH₃", c: "Acid + NaOH → Normal salt + CO₂", d: "Acid + XnCO₃ → Salt + H₂O + CO₂", correct: "d", explanation: "Acids react with carbonates (XnCO₃) to produce a salt, water, and carbon dioxide gas: Acid + Carbonate → Salt + H₂O + CO₂." },
+
+  { question: "19. Which of the following pairs cannot be represented with a chemical formula?", a: "Air and bronze", b: "Bronze and sodium chloride", c: "Copper and sodium chloride", d: "Caustic soda and washing soda", correct: "a", explanation: "Air and bronze are mixtures, not pure substances, so they cannot be represented by a single chemical formula." },
+
+  { question: "20. Consider the equation Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O. The oxidation number of chromium changes from:", a: "+5 to +3", b: "+6 to +3", c: "-2 to +3", d: "+7 to +3", correct: "b", explanation: "In Cr₂O₇²⁻, Cr has an oxidation number of +6. In Cr³⁺, Cr is +3. Therefore, chromium is reduced from +6 to +3." },
+
+  { question: "21. The IUPAC name for CH₃CH₂COOCH₂CH₃ is:", a: "Methylpropanoate", b: "Ethylethanoate", c: "Ethylpropanoate", d: "Methylethanoate", correct: "c", explanation: "The compound is an ester with a propanoate part (CH₃CH₂COO–) and an ethyl alcohol part (–CH₂CH₃). The correct IUPAC name is ethyl propanoate." },
+
+  { question: "22. The oxidation number of sulfur in H₂SO₄ is:", a: "+2", b: "+4", c: "+6", d: "+8", correct: "c", explanation: "Using the rule: 2(H) + S + 4(O) = 0 → 2(+1) + S + 4(–2) = 0 → S = +6." },
+
+  { question: "23. Which of the following statements is NOT correct?", a: "The average kinetic energy of a gas is directly proportional to its temperature", b: "At constant temperature, the volume of a gas increases as the pressure increases", c: "The pressure of a gas is inversely proportional to its volume", d: "The temperature of a gas is directly proportional to its volume", correct: "b", explanation: "Boyle’s law states that at constant temperature, the volume of a gas decreases as the pressure increases. Therefore, option b is incorrect." },
+
+  { question: "24. Which of the following gases can be collected by the upward displacement of air?", a: "NO", b: "H₂", c: "NH₃", d: "Cl₂", correct: "b", explanation: "Hydrogen is lighter than air, so it can be collected by upward displacement of air." },
+
+  { question: "25. The process of coating iron with zinc to prevent rusting is known as:", a: "Alloying", b: "Electroplating", c: "Galvanization", d: "Anodization", correct: "c", explanation: "Galvanization involves coating iron with zinc to protect it from corrosion. Zinc acts as a sacrificial metal." },
+
+  { question: "26. Which of the following is a chemical change?", a: "Evaporation of water", b: "Melting of wax", c: "Burning of wood", d: "Dissolving salt in water", correct: "c", explanation: "Burning wood is a chemical change because it produces new substances such as carbon dioxide, water, and ash, and it is irreversible." },
+
+  { question: "27. What is the pH of a solution whose [H⁺] is 1 × 10⁻³ mol/dm³?", a: "3", b: "7", c: "10", d: "11", correct: "a", explanation: "pH is calculated using pH = –log[H⁺]. Therefore, pH = –log(1 × 10⁻³) = 3." },
+
+  { question: "28. The ratio of hydrogen to oxygen by volume in water is:", a: "1:1", b: "1:2", c: "2:1", d: "3:1", correct: "c", explanation: "Water (H₂O) has 2 hydrogen atoms for every 1 oxygen atom. By volume, hydrogen to oxygen is 2:1." },
+
+  { question: "29. The major raw material for the production of cement is:", a: "Calcium carbonate", b: "Sodium carbonate", c: "Potassium nitrate", d: "Ammonium chloride", correct: "a", explanation: "Calcium carbonate (limestone) is the primary raw material used in the production of cement." },
+
+  { question: "30. Which of these is used as an anti-knock compound in petrol?", a: "Tetraethyl lead", b: "Ethanol", c: "Methane", d: "Octane", correct: "a", explanation: "Tetraethyl lead (TEL) is added to petrol to prevent knocking (premature combustion) in engines." },
+
+  { question: "31. The element that forms both acidic and basic oxides is:", a: "Sulfur", b: "Phosphorus", c: "Aluminium", d: "Carbon", correct: "c", explanation: "Aluminium forms amphoteric oxides such as Al₂O₃, which react with both acids and bases." },
+
+  { question: "32. The bleaching action of chlorine is due to:", a: "Oxidation", b: "Reduction", c: "Dehydration", d: "Hydrolysis", correct: "a", explanation: "Chlorine bleaches by oxidizing the colored substances into colorless ones." },
+
+  { question: "33. The reaction between an acid and a base produces:", a: "A salt and water", b: "An acid and a gas", c: "A base and salt", d: "A salt and hydrogen", correct: "a", explanation: "Acid + Base → Salt + Water. This is the classic neutralization reaction." },
+
+  { question: "34. Which of the following compounds is an ester?", a: "CH₃COOH", b: "CH₃CH₂OH", c: "CH₃COOCH₃", d: "CH₃NH₂", correct: "c", explanation: "Esters have the functional group –COO–. CH₃COOCH₃ is an ester formed from acetic acid and methanol." },
+
+  { question: "35. Which of the following gases causes acid rain?", a: "Nitrogen", b: "Carbon monoxide", c: "Sulfur dioxide", d: "Methane", correct: "c", explanation: "Sulfur dioxide reacts with water in the atmosphere to form sulfuric acid, which causes acid rain." },
+
+  { question: "36. Which two gases can be used for the demonstration of the fountain experiment?", a: "SO₄ and NH₃", b: "SO₃ and NH₃", c: "HCl and NH₃", d: "SO₂ and CO", correct: "c", explanation: "Ammonia (NH₃) and hydrogen chloride (HCl) gases react to form solid ammonium chloride, demonstrating the fountain effect." },
+
+  { question: "37. Which of the following pollutants will lead to the depletion of the ozone layer?", a: "Chlorofluorocarbon", b: "Carbon (II) oxide", c: "Hydrogen sulphide", d: "Sulphur (IV) oxide", correct: "a", explanation: "CFCs release chlorine radicals in the stratosphere, which catalyze the destruction of ozone molecules." },
+
+  { question: "38. Which of the following describes the chemical property of acids?", a: "None of the above", b: "Acid + XCO₃ → Salt + H₂O + NH₃", c: "Acid + NaOH → Normal salt + CO₂", d: "Acid + XnCO₃ → Salt + H₂O + CO₂", correct: "d", explanation: "Acids react with carbonates (XnCO₃) to produce a salt, water, and carbon dioxide gas." },
+
+  { question: "39. Which of the following pairs cannot be represented with a chemical formula?", a: "Air and bronze", b: "Bronze and sodium chloride", c: "Copper and sodium chloride", d: "Caustic soda and washing soda", correct: "a", explanation: "Air and bronze are mixtures, not pure chemical substances, so they cannot be represented by a chemical formula." },
+
+  { question: "40. Consider the equation Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O. The oxidation number of chromium changes from:", a: "+5 to +3", b: "+6 to +3", c: "-2 to +3", d: "+7 to +3", correct: "b", explanation: "In dichromate (Cr₂O₇²⁻), chromium has an oxidation number of +6. It is reduced to Cr³⁺, so the change is from +6 to +3." }
+
+
+];
+
+
+ 
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Mathematics.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2017 JAMB: MATHEMATICS</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2017 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+   
+    const quizData = [
+  // (1–5)
+  { 
+    question: "1. Simplify: (2/3) − (1/4) + (5/6).", 
+    a: "1", 
+    b: "13/12", 
+    c: "5/4", 
+    d: "11/12", 
+    correct: "c", 
+    explanation: "First, find the least common denominator (LCD) for 3, 4, and 6, which is 12. Convert each fraction: (2/3) = 8/12, (1/4) = 3/12, (5/6) = 10/12. Then perform the operations: 8/12 − 3/12 + 10/12 = 15/12, which simplifies to 5/4. Therefore, the answer is 5/4."
+  },
+  { 
+    question: "2. Evaluate (4.2 × 10³) ÷ (7 × 10²).", 
+    a: "0.6", 
+    b: "6", 
+    c: "60", 
+    d: "0.06", 
+    correct: "b", 
+    explanation: "Divide the numbers first: 4.2 ÷ 7 = 0.6. Then divide the powers of ten: 10³ ÷ 10² = 10^(3−2) = 10. Multiply 0.6 × 10 = 6. Therefore, the final answer is 6."
+  },
+  { 
+    question: "3. If x : y = 3 : 4 and y : z = 2 : 5, find x : y : z.", 
+    a: "3 : 4 : 5", 
+    b: "3 : 8 : 20", 
+    c: "3 : 4 : 10", 
+    d: "6 : 8 : 20", 
+    correct: "c", 
+    explanation: "We know x : y = 3 : 4 and y : z = 2 : 5. First, make the y terms equal by finding LCM of 4 and 2, which is 4. Adjust x : y = 3 : 4 (no change), and y : z = 2 : 5 becomes 4 : 10. Now combine as x : y : z = 3 : 4 : 10."
+  },
+  { 
+    question: "4. Express 0.00042 in standard form.", 
+    a: "4.2 × 10⁻⁴", 
+    b: "4.2 × 10⁻⁵", 
+    c: "4.2 × 10⁻³", 
+    d: "42 × 10⁻⁶", 
+    correct: "a", 
+    explanation: "To write in standard form, move the decimal to get a number between 1 and 10. 0.00042 = 4.2 × 0.0001 = 4.2 × 10⁻⁴. Therefore, the answer is 4.2 × 10⁻⁴."
+  },
+  { 
+    question: "5. Find x if 9^(x−1) = 27.", 
+    a: "1", 
+    b: "2", 
+    c: "5/2", 
+    d: "3", 
+    correct: "c", 
+    explanation: "Express 9 and 27 as powers of 3: 9 = 3² and 27 = 3³. So, (3²)^(x−1) = 3³ → 3^(2(x−1)) = 3³ → 2(x−1) = 3 → 2x − 2 = 3 → 2x = 5 → x = 5/2."
+  },
+
+  // (6–10)
+  { 
+    question: "6. Simplify completely: (2x − y)² − (x + y)².", 
+    a: "3x² − 4xy", 
+    b: "x² − 2xy + y²", 
+    c: "3x² − 6xy", 
+    d: "x² − 4xy − y²", 
+    correct: "c", 
+    explanation: "Expand both squares: (2x−y)² = 4x² − 4xy + y², (x+y)² = x² + 2xy + y². Subtract: (4x² − 4xy + y²) − (x² + 2xy + y²) = 4x² − 4xy + y² − x² − 2xy − y² = 3x² − 6xy."
+  },
+  { 
+    question: "7. Factorize: 2x² − 18x.", 
+    a: "2x(x − 9)", 
+    b: "2(x − 9)", 
+    c: "x(2x − 9)", 
+    d: "2x(x + 9)", 
+    correct: "a", 
+    explanation: "Take out the common factor 2x: 2x² − 18x = 2x(x − 9)."
+  },
+  { 
+    question: "8. If 5x − 7 = 13, find x.", 
+    a: "2", 
+    b: "3", 
+    c: "4", 
+    d: "5", 
+    correct: "c", 
+    explanation: "Add 7 to both sides: 5x = 20. Divide both sides by 5: x = 4."
+  },
+  { 
+    question: "9. Solve x² − 8x + 15 = 0.", 
+    a: "x = 3, 5", 
+    b: "x = 2, 6", 
+    c: "x = 5, 8", 
+    d: "x = 3, 8", 
+    correct: "a", 
+    explanation: "Factorize x² − 8x + 15 = (x−3)(x−5) = 0 → x = 3 or x = 5."
+  },
+  { 
+    question: "10. Evaluate (3x − y) / (2x + y) when x = 2 and y = 1.", 
+    a: "1", 
+    b: "5/7", 
+    c: "4/5", 
+    d: "2/3", 
+    correct: "a", 
+    explanation: "Substitute x = 2, y = 1: numerator = 3*2 − 1 = 6−1=5, denominator = 2*2 +1 =4+1=5 → fraction = 5/5 = 1."
+  },
+  // (11–15)
+{ 
+  question: "11. Solve simultaneously: x + y = 5 and x − y = 1.", 
+  a: "x = 2, y = 3", 
+  b: "x = 1, y = 4", 
+  c: "x = 3, y = 2", 
+  d: "x = 4, y = 1", 
+  correct: "c", 
+  explanation: "Add the two equations: (x + y) + (x − y) = 5 + 1 → 2x = 6 → x = 3. Substitute x = 3 into x + y = 5 → 3 + y = 5 → y = 2."
+},
+{ 
+  question: "12. Solve 3x² − 5x − 2 = 0.", 
+  a: "x = 2 or x = −1/3", 
+  b: "x = 1 or x = −2", 
+  c: "x = 5/3 or x = −2/3", 
+  d: "x = 2 or x = −1", 
+  correct: "a", 
+  explanation: "Use factorization: 3x² − 6x + x − 2 = (3x² − 6x) + (x − 2) = 3x(x−2) + 1(x−2) = (3x+1)(x−2). Set each factor to 0: 3x+1=0 → x=−1/3, x−2=0 → x=2."
+},
+{ 
+  question: "13. If x² + px + 8 = 0 has roots −2 and −4, find p.", 
+  a: "8", 
+  b: "6", 
+  c: "2", 
+  d: "4", 
+  correct: "b", 
+  explanation: "Sum of roots = −b/a = −p → Sum = −2 + (−4) = −6 → −p = −6 → p = 6."
+},
+{ 
+  question: "14. Find the sum and product of the roots of 2x² − 5x + 3 = 0.", 
+  a: "Sum = 5/2, Product = 3/2", 
+  b: "Sum = 5, Product = 6", 
+  c: "Sum = 2, Product = 3", 
+  d: "Sum = 5/3, Product = 2", 
+  correct: "a", 
+  explanation: "For ax²+bx+c=0, sum = −b/a, product = c/a. Here a=2, b=−5, c=3. Sum = −(−5)/2=5/2, product = 3/2."
+},
+{ 
+  question: "15. Make x the subject of y = (3x − 2)/(x + 1).", 
+  a: "x = (y + 2)/(3 − y)", 
+  b: "x = (y − 2)/(3 + y)", 
+  c: "x = (3 + y)/(2 + y)", 
+  d: "x = (y + 2)/(y − 3)", 
+  correct: "a", 
+  explanation: "Multiply both sides by (x+1): y(x+1) = 3x−2 → yx + y = 3x − 2 → yx−3x = −2−y → x(y−3) = −(y+2) → x = (y+2)/(3−y)."
+},
+
+// (16–20)
+{ 
+  question: "16. Solve 4x − 3 > 5x − 6.", 
+  a: "x < 3", 
+  b: "x > 3", 
+  c: "x < −3", 
+  d: "x > −3", 
+  correct: "a", 
+  explanation: "Subtract 5x from both sides: 4x−5x−3 > −6 → −x−3 > −6 → Add 3: −x > −3 → Multiply both sides by −1 (reverse inequality): x < 3."
+},
+{ 
+  question: "17. If y varies inversely as x and y = 6 when x = 8, find y when x = 12.", 
+  a: "2", 
+  b: "3", 
+  c: "4", 
+  d: "6", 
+  correct: "c", 
+  explanation: "Inverse variation: y = k/x. When x=8, y=6 → 6=k/8 → k=48. Then y=k/12=48/12=4."
+},
+{ 
+  question: "18. If A varies jointly as B and C², and A = 72 when B = 3 and C = 4, find A when B = 2 and C = 6.", 
+  a: "96", 
+  b: "108", 
+  c: "144", 
+  d: "128", 
+  correct: "b", 
+  explanation: "Joint variation: A = k * B * C². First find k: 72 = k * 3 * 16 → 72 = 48k → k=3/2. Then A = (3/2)*2*36 = 108."
+},
+{ 
+  question: "19. Find the range of x such that 2x − 5 ≤ 9.", 
+  a: "x ≤ 7", 
+  b: "x ≥ 7", 
+  c: "x ≤ 2", 
+  d: "x ≥ 2", 
+  correct: "a", 
+  explanation: "Add 5: 2x ≤ 14 → Divide by 2: x ≤ 7."
+},
+{ 
+  question: "20. If 4 men complete a job in 6 days, how many days will 8 men take (same rate)?", 
+  a: "2 days", 
+  b: "3 days", 
+  c: "4 days", 
+  d: "6 days", 
+  correct: "b", 
+  explanation: "Work × men × days is constant. Let total work = 4*6=24 man-days. With 8 men: 24 ÷ 8 = 3 days."
+},
+
+// (21–25)
+{ 
+  question: "21. Find the 10th term of the AP: 5, 9, 13, 17, …", 
+  a: "41", 
+  b: "45", 
+  c: "49", 
+  d: "53", 
+  correct: "a", 
+  explanation: "AP formula: nth term = a + (n−1)d, a=5, d=4, n=10 → 5 + 9*4 = 5 + 36 = 41."
+},
+{ 
+  question: "22. The 2nd and 5th terms of a GP are 6 and 162 respectively. Find the common ratio.", 
+  a: "2", 
+  b: "3", 
+  c: "4", 
+  d: "5", 
+  correct: "b", 
+  explanation: "GP formula: nth term = ar^(n−1). 2nd term: ar =6, 5th term: ar⁴ =162. Divide: (ar⁴)/(ar)= r³=162/6=27 → r=3."
+},
+{ 
+  question: "23. Find the sum of the first 12 terms of the AP: 2, 5, 8, …", 
+  a: "222", 
+  b: "240", 
+  c: "252", 
+  d: "270", 
+  correct: "a", 
+  explanation: "Sum of n terms: S_n = n/2 * (2a + (n−1)d), a=2, d=3, n=12 → 12/2*(4+33)=6*37=222."
+},
+{ 
+  question: "24. If the first term of a GP is 3 and the ratio is 2, find the 6th term.", 
+  a: "48", 
+  b: "60", 
+  c: "96", 
+  d: "192", 
+  correct: "c", 
+  explanation: "nth term of GP: ar^(n−1)=3*2^(6−1)=3*32=96."
+},
+{ 
+  question: "25. Find the sum to infinity of the GP 24 + 12 + 6 + …", 
+  a: "48", 
+  b: "36", 
+  c: "24", 
+  d: "12", 
+  correct: "a", 
+  explanation: "Sum to infinity S = a/(1−r), a=24, r=12/24=1/2 → S=24/(1−1/2)=24/(1/2)=48."
+},
+// (26–30)
+{ 
+  question: "26. Find the area of a trapezium with parallel sides 8 cm and 12 cm and height 5 cm.", 
+  a: "25 cm²", 
+  b: "40 cm²", 
+  c: "50 cm²", 
+  d: "60 cm²", 
+  correct: "c", 
+  explanation: "Area of a trapezium = 1/2 * (sum of parallel sides) * height = 1/2 * (8+12) * 5 = 1/2 * 20 * 5 = 50 cm²."
+},
+{ 
+  question: "27. Find the volume of a cylinder of radius 7 cm and height 10 cm (π = 22/7).", 
+  a: "1540 cm³", 
+  b: "3080 cm³", 
+  c: "4400 cm³", 
+  d: "700 cm³", 
+  correct: "a", 
+  explanation: "Volume of cylinder = πr²h = (22/7)*7²*10 = 22*7*10 = 1540 cm³."
+},
+{ 
+  question: "28. Find the perimeter of a semicircle of radius 14 cm (π = 22/7).", 
+  a: "22 cm", 
+  b: "36 cm", 
+  c: "58 cm", 
+  d: "72 cm", 
+  correct: "d", 
+  explanation: "Perimeter of semicircle = πr + 2r (curved + diameter) → 22/7 *14 + 2*14 = 44 + 28 = 72 cm."
+},
+{ 
+  question: "29. The diagonals of a rhombus are 8 cm and 6 cm. Find its area.", 
+  a: "12 cm²", 
+  b: "24 cm²", 
+  c: "48 cm²", 
+  d: "96 cm²", 
+  correct: "b", 
+  explanation: "Area of rhombus = 1/2 * (product of diagonals) = 1/2 * 8 * 6 = 24 cm²."
+},
+{ 
+  question: "30. Find the area of a sector of a circle of radius 7 cm and central angle 90° (π = 3.142).", 
+  a: "38.5 cm²", 
+  b: "49 cm²", 
+  c: "77 cm²", 
+  d: "154 cm²", 
+  correct: "a", 
+  explanation: "Area of sector = (θ/360) * πr² = (90/360)*3.142*7² = 1/4 *3.142*49 ≈ 38.4845 ≈ 38.5 cm²."
+},
+
+// (31–35)
+{ 
+  question: "31. Find sin 30° + cos 60°.", 
+  a: "0.5", 
+  b: "1.0", 
+  c: "1.5", 
+  d: "2.0", 
+  correct: "b", 
+  explanation: "sin 30° = 0.5, cos 60° = 0.5 → sum = 0.5 + 0.5 = 1.0."
+},
+{ 
+  question: "32. If tan θ = 3/4, find sin θ.", 
+  a: "3/4", 
+  b: "4/5", 
+  c: "3/5", 
+  d: "5/3", 
+  correct: "c", 
+  explanation: "tan θ = opposite/adjacent = 3/4. Hypotenuse = √(3²+4²)=√25=5. sin θ = opposite/hypotenuse = 3/5."
+},
+{ 
+  question: "33. Find θ if cos θ = 0.5 and 0° ≤ θ ≤ 180°.", 
+  a: "30°", 
+  b: "45°", 
+  c: "60°", 
+  d: "120°", 
+  correct: "c", 
+  explanation: "cos θ = 0.5 → θ = 60° or 300°. Since 0° ≤ θ ≤ 180°, θ = 60°."
+},
+{ 
+  question: "34. Evaluate (sin 60°)/(cos 30°).", 
+  a: "0.5", 
+  b: "1.0", 
+  c: "1.5", 
+  d: "1", 
+  correct: "b", 
+  explanation: "sin 60° = √3/2, cos 30° = √3/2 → (√3/2)/(√3/2)=1.0."
+},
+{ 
+  question: "35. The angle of elevation of the top of a tower from a point 50 m from its base is 30°. Find the height of the tower (tan30° = 1/√3).", 
+  a: "25 m", 
+  b: "50/√3 m", 
+  c: "50√3 m", 
+  d: "28.9 m", 
+  correct: "b", 
+  explanation: "tan θ = height/base → tan 30° = h/50 → 1/√3 = h/50 → h = 50/√3 m."
+},
+
+// (36–40)
+{ 
+  question: "36. The mean of 6 numbers is 12. If one number is 18, find the mean of the remaining 5 numbers.", 
+  a: "10.8", 
+  b: "11", 
+  c: "12", 
+  d: "9", 
+  correct: "a", 
+  explanation: "Total sum = mean*n = 12*6=72. Remove 18 → sum of remaining 5 = 72−18=54. Mean = 54/5 = 10.8."
+},
+{ 
+  question: "37. Find the median of 2, 4, 7, 8, 10, 12, 14.", 
+  a: "8", 
+  b: "9", 
+  c: "10", 
+  d: "7", 
+  correct: "a", 
+  explanation: "Arrange numbers in order: 2,4,7,8,10,12,14. Number of terms = 7 (odd). Median = middle term = 8."
+},
+{ 
+  question: "38. A bag contains 3 red, 4 blue and 5 green balls. If one ball is drawn, find the probability that it is blue.", 
+  a: "1/3", 
+  b: "1/4", 
+  c: "1/2", 
+  d: "1/12", 
+  correct: "a", 
+  explanation: "Total balls = 3+4+5=12. Probability of blue = 4/12=1/3."
+},
+{ 
+  question: "39. The mode of the scores 2, 5, 7, 5, 8, 5, 9 is", 
+  a: "5", 
+  b: "7", 
+  c: "8", 
+  d: "9", 
+  correct: "a", 
+  explanation: "Mode = number that occurs most frequently. 5 appears 3 times, others less → mode = 5."
+},
+{ 
+  question: "40. If the probability of passing is 0.7, find the probability of failing.", 
+  a: "0.2", 
+  b: "0.3", 
+  c: "0.5", 
+  d: "0.7", 
+  correct: "b", 
+  explanation: "Probability of failing = 1 − probability of passing = 1 − 0.7 = 0.3."
+}
+
+
+];
+
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

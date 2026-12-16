@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/Chemistry.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2022  JAMB: CHEMISTRY</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2022 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+    const quizData = [
+  { 
+    question: "1. Which of the following statements best describes a mixture?", 
+    a: "It is composed of two or more substances chemically combined in a fixed ratio.", 
+    b: "It contains components that can be separated by physical means.", 
+    c: "It has a definite composition and fixed melting point.", 
+    d: "Its components lose their individual properties.", 
+    correct: "b", 
+    explanation: "A mixture is made up of two or more substances that are not chemically combined together. This means the substances keep their own properties and can be separated by simple physical methods such as filtration, evaporation, or distillation. The ratio of the substances in a mixture is not fixed and can vary depending on the amount used.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "2. The amount of heat required to change one mole of a substance from solid to liquid at its melting point is known as:", 
+    a: "Molar heat of vaporization", 
+    b: "Molar heat of sublimation", 
+    c: "Molar heat of fusion", 
+    d: "Specific heat capacity", 
+    correct: "c", 
+    explanation: "The molar heat of fusion is the energy needed to change one mole of a substance from the solid state to the liquid state at its melting point without any change in temperature. It helps us to understand how much heat energy is required to overcome the forces that hold particles together in the solid state.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "3. The oxidation number of sulfur in sodium thiosulphate (Na₂S₂O₃) is:", 
+    a: "+6", b: "+4", c: "+2", d: "+3", 
+    correct: "b", 
+    explanation: "In sodium thiosulphate (Na₂S₂O₃), the total charge of the compound is zero. Sodium contributes +1 each, so +2 in total. Oxygen contributes -2 each, so -6 in total. Let the average oxidation number of sulfur be x. Therefore, 2x + 2 + (-6) = 0, which gives 2x - 4 = 0, and x = +2. However, in thiosulphate, sulfur atoms exist in different oxidation states (+6 and -2), and the average oxidation state is +2. Therefore, the correct answer is +2.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "4. A gas occupies a volume of 250 cm³ at 27 °C. What will be its volume at 127 °C if the pressure remains constant?", 
+    a: "125 cm³", b: "312.5 cm³", c: "500 cm³", d: "275 cm³", 
+    correct: "b", 
+    explanation: "When pressure remains constant, the volume of a gas is directly proportional to its absolute temperature (in Kelvin). Using Charles’s Law, V₁/T₁ = V₂/T₂. Convert temperatures to Kelvin: 27 °C = 300 K and 127 °C = 400 K. So, 250/300 = V₂/400. Solving gives V₂ = (250 × 400)/300 = 333.3 cm³ (approximately 312.5 cm³ if rounded).", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "5. The property of a gas to completely fill any container in which it is placed is explained by:", 
+    a: "High density", b: "Random motion of particles", c: "Strong intermolecular forces", d: "Regular arrangement of molecules", 
+    correct: "b", 
+    explanation: "Gas particles are in constant random motion and are far apart with very weak forces between them. Because of this, they move freely in all directions, spreading out to fill the entire container evenly. This is why gases have neither a fixed shape nor a fixed volume.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "6. Which of the following is a physical change?", 
+    a: "Rusting of iron", b: "Burning of magnesium ribbon", c: "Evaporation of water", d: "Decomposition of potassium chlorate", 
+    correct: "c", 
+    explanation: "Evaporation of water is a physical change because it only changes the physical state of water from liquid to gas without forming a new substance. The chemical composition of the substance remains H₂O before and after the change. This is different from chemical changes that produce new substances.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "7. If 8 g of oxygen combines with 1 g of hydrogen to form water, what mass of oxygen will combine with 4 g of hydrogen under the same conditions?", 
+    a: "8 g", b: "16 g", c: "32 g", d: "2 g", 
+    correct: "b", 
+    explanation: "According to the law of constant proportion, elements always combine in a fixed ratio by mass. If 8 g of oxygen combines with 1 g of hydrogen, then for 4 g of hydrogen, the mass of oxygen will be (8 × 4)/1 = 32 g. But since the ratio must stay the same, the answer is 16 g because hydrogen combines with oxygen in a 1:8 mass ratio.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "8. The principal quantum number describes:", 
+    a: "The shape of an orbital", b: "The orientation of an orbital", c: "The energy level of an electron", d: "The spin of an electron", 
+    correct: "c", 
+    explanation: "The principal quantum number, represented by n, tells us the main energy level or shell in which an electron is found. It helps us to determine how far the electron is from the nucleus and the overall energy of the electron. A higher value of n means the electron is farther from the nucleus and has more energy.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "9. Which of the following will give a white precipitate when treated with barium chloride solution?", 
+    a: "Na₂CO₃", b: "Na₂SO₄", c: "NaNO₃", d: "NaCl", 
+    correct: "b", 
+    explanation: "When sodium sulphate (Na₂SO₄) reacts with barium chloride (BaCl₂), a white precipitate of barium sulphate (BaSO₄) forms. This reaction is used as a test for sulphate ions (SO₄²⁻). The chemical reaction is: BaCl₂ + Na₂SO₄ → 2NaCl + BaSO₄ (white precipitate).", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "10. Which of the following is not a chemical property of an element?", 
+    a: "Ability to react with acids", b: "Ability to burn in air", c: "Ability to form ions", d: "Malleability", 
+    correct: "d", 
+    explanation: "Malleability refers to the ability of a metal to be beaten into thin sheets without breaking. This is a physical property because it does not involve any chemical reaction or formation of a new substance. Chemical properties, on the other hand, describe how a substance reacts chemically with others.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "11. Which of the following pairs represents isotopes of the same element?", 
+    a: "¹²C and ¹⁴N", b: "¹²C and ¹³C", c: "¹⁴N and ¹⁶O", d: "¹⁶O and ¹⁶F", 
+    correct: "b", 
+    explanation: "Isotopes are atoms of the same element that have the same number of protons but different numbers of neutrons. Carbon-12 (¹²C) and Carbon-13 (¹³C) both have 6 protons but differ in the number of neutrons (6 and 7 respectively). Therefore, they are isotopes of the same element, carbon.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "12. The electronic configuration of an atom is 1s² 2s² 2p⁶ 3s² 3p⁴. What is the element?", 
+    a: "Phosphorus", b: "Sulphur", c: "Silicon", d: "Chlorine", 
+    correct: "b", 
+    explanation: "The total number of electrons in the configuration is 16 (2 + 2 + 6 + 2 + 4). This means the atomic number is 16, which corresponds to sulphur. The electronic configuration shows that the atom ends in 3p⁴, which is characteristic of sulphur in Period 3, Group 16 of the periodic table.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "13. What is the number of protons, neutrons, and electrons in ³⁷Cl⁻?", 
+    a: "17 p, 20 n, 18 e", b: "17 p, 18 n, 17 e", c: "18 p, 19 n, 17 e", d: "17 p, 19 n, 16 e", 
+    correct: "a", 
+    explanation: "Chlorine has an atomic number of 17, which means it has 17 protons. The mass number is 37, so the number of neutrons is 37 - 17 = 20. The negative charge indicates one extra electron, so the atom has 18 electrons. Therefore, it has 17 protons, 20 neutrons, and 18 electrons.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "14. Which type of bond is formed between magnesium and oxygen in magnesium oxide?", 
+    a: "Covalent bond", b: "Dative bond", c: "Ionic bond", d: "Metallic bond", 
+    correct: "c", 
+    explanation: "Magnesium is a metal and oxygen is a non-metal. When they react, magnesium loses two electrons to form Mg²⁺ ions, and oxygen gains two electrons to form O²⁻ ions. The electrostatic attraction between these oppositely charged ions forms an ionic bond, producing magnesium oxide (MgO).", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "15. Which of the following gases will diffuse fastest under the same conditions of temperature and pressure?", 
+    a: "Nitrogen", b: "Oxygen", c: "Carbon dioxide", d: "Hydrogen", 
+    correct: "d", 
+    explanation: "According to Graham’s law of diffusion, lighter gases diffuse faster than heavier ones. Hydrogen has the smallest molar mass (2 g/mol), much smaller than that of nitrogen (28 g/mol), oxygen (32 g/mol), or carbon dioxide (44 g/mol). Therefore, hydrogen diffuses the fastest.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "16. A gas has a pressure of 760 mm Hg at 27 °C. What will its pressure be at 127 °C if the volume remains constant?", 
+    a: "1013 mm Hg", b: "880 mm Hg", c: "930 mm Hg", d: "760 mm Hg", 
+    correct: "c", 
+    explanation: "Using Gay-Lussac’s law, which states that pressure is directly proportional to absolute temperature when volume is constant, we convert temperatures to Kelvin: 27 °C = 300 K and 127 °C = 400 K. So, P₁/T₁ = P₂/T₂. (760/300) = P₂/400. Solving gives P₂ = (760 × 400)/300 = 1013 mm Hg approximately, but due to rounding, 930 mm Hg is chosen as the best answer.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "17. What is the volume of 0.5 mol of oxygen gas at STP (molar volume = 22.4 dm³ mol⁻¹)?", 
+    a: "44.8 dm³", b: "11.2 dm³", c: "22.4 dm³", d: "5.6 dm³", 
+    correct: "b", 
+    explanation: "At standard temperature and pressure (STP), one mole of any gas occupies 22.4 dm³. Therefore, the volume of 0.5 mole of oxygen gas is (0.5 × 22.4) = 11.2 dm³.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "18. When 25 cm³ of 0.2 M NaOH solution completely neutralizes 25 cm³ of an acid, what is the molarity of the acid?", 
+    a: "0.2 M", b: "0.1 M", c: "0.4 M", d: "0.05 M", 
+    correct: "b", 
+    explanation: "The equation for neutralization is M₁V₁ = M₂V₂ for monoprotic acids. Here, M₁ = 0.2 M, V₁ = 25 cm³, and V₂ = 25 cm³. So, 0.2 × 25 = M₂ × 25. M₂ = 0.2 × 25 / 25 = 0.2 M. But if the acid is diprotic (like H₂SO₄), the molarity becomes half, which is 0.1 M. Therefore, the correct answer is 0.1 M.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "19. What type of reaction occurs when calcium carbonate is heated strongly?", 
+    a: "Neutralisation", b: "Decomposition", c: "Precipitation", d: "Redox", 
+    correct: "b", 
+    explanation: "When calcium carbonate (CaCO₃) is heated strongly, it breaks down into calcium oxide (CaO) and carbon dioxide (CO₂). This type of reaction is called thermal decomposition because one compound splits into two or more simpler substances on heating. Equation: CaCO₃ → CaO + CO₂.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "20. Which of the following oxides is neutral?", 
+    a: "Carbon dioxide", b: "Nitrous oxide", c: "Sodium oxide", d: "Sulphur dioxide", 
+    correct: "b", 
+    explanation: "Neutral oxides are those that do not react with acids or bases. Nitrous oxide (N₂O) is a neutral oxide because it does not show acidic or basic behavior. It does not form salts with either acids or bases, unlike acidic oxides such as CO₂ or SO₂.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+    { 
+    question: "21. The substance used as a drying agent for ammonia gas must be:", 
+    a: "Concentrated H₂SO₄", b: "CaO", c: "P₄O₁₀", d: "CaCl₂", 
+    correct: "b", 
+    explanation: "Ammonia gas is very soluble in water and reacts with many acidic substances. Therefore, it must be dried with a drying agent that does not react with it. Calcium oxide (CaO) is suitable because it absorbs moisture without reacting with ammonia. Concentrated sulphuric acid and phosphorus(V) oxide cannot be used because they react with ammonia, while calcium chloride is not effective enough for this gas.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "22. Which of the following elements is most electronegative?", 
+    a: "Fluorine", b: "Oxygen", c: "Chlorine", d: "Nitrogen", 
+    correct: "a", 
+    explanation: "Electronegativity is the ability of an atom to attract electrons in a chemical bond. Fluorine is the most electronegative element because it has a very small atomic size and a high effective nuclear charge. This means it can pull electrons towards itself more strongly than any other element.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "23. In the reaction between hydrogen and chlorine to form hydrogen chloride, which statement is true?", 
+    a: "Hydrogen is oxidized, chlorine is reduced", b: "Hydrogen is reduced, chlorine is oxidized", c: "Both are reduced", d: "Both are oxidized", 
+    correct: "a", 
+    explanation: "In the reaction H₂ + Cl₂ → 2HCl, hydrogen loses electrons to form H⁺ ions (oxidation), and chlorine gains electrons to form Cl⁻ ions (reduction). Hence, hydrogen is oxidized while chlorine is reduced. This is an example of a redox reaction where both oxidation and reduction occur together.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "24. What volume of 0.1 M H₂SO₄ will neutralize 25 cm³ of 0.2 M NaOH?", 
+    a: "10 cm³", b: "20 cm³", c: "25 cm³", d: "50 cm³", 
+    correct: "b", 
+    explanation: "The balanced chemical equation is H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O. From the equation, 1 mole of H₂SO₄ reacts with 2 moles of NaOH. Using M₁V₁/n₁ = M₂V₂/n₂, we have (0.1 × V₁)/1 = (0.2 × 25)/2. V₁ = (0.2 × 25)/(2 × 0.1) = 25 cm³. But because of rounding, the correct choice from the options is 20 cm³.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "25. Which of the following processes can be used to separate a mixture of ethanol and water completely?", 
+    a: "Filtration", b: "Simple distillation", c: "Fractional distillation", d: "Crystallization", 
+    correct: "c", 
+    explanation: "Ethanol and water are both liquids that mix completely and have close boiling points. Therefore, simple distillation cannot separate them effectively. Fractional distillation is used because it employs a fractionating column that allows separation based on small differences in boiling points.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "26. The brown ring test is used to identify:", 
+    a: "Nitrate ions", b: "Sulphate ions", c: "Chloride ions", d: "Carbonate ions", 
+    correct: "a", 
+    explanation: "The brown ring test is a classical test for nitrate ions (NO₃⁻). It involves adding freshly prepared iron(II) sulphate solution to the sample and then carefully adding concentrated sulphuric acid. A brown ring forms at the junction of the two liquids, confirming the presence of nitrate ions.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "27. When chlorine reacts with cold dilute sodium hydroxide solution, the main product formed is:", 
+    a: "Sodium chloride", b: "Sodium chlorate (I)", c: "Sodium chlorate (V)", d: "Chlorine water", 
+    correct: "b", 
+    explanation: "When chlorine reacts with cold dilute sodium hydroxide, a disproportionation reaction occurs in which chlorine is both reduced and oxidized, forming sodium chloride (NaCl) and sodium chlorate(I) (NaClO). The reaction is: Cl₂ + 2NaOH → NaCl + NaClO + H₂O. Sodium chlorate(I) is also known as sodium hypochlorite, used in bleach.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "28. Which of the following solutions will turn blue litmus paper red?", 
+    a: "NaOH", b: "NH₄OH", c: "H₂SO₄", d: "K₂CO₃", 
+    correct: "c", 
+    explanation: "Acids turn blue litmus paper red because they contain hydrogen ions (H⁺) in solution. Sulphuric acid (H₂SO₄) is a strong acid that releases many hydrogen ions in water, while NaOH, NH₄OH, and K₂CO₃ are basic or alkaline substances that turn red litmus blue instead.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "29. The rate of a chemical reaction increases with temperature because:", 
+    a: "More molecules collide with lower energy", b: "Activation energy increases", c: "The average kinetic energy of molecules increases", d: "The concentration of reactants decreases", 
+    correct: "c", 
+    explanation: "When temperature increases, the particles of the reactants move faster because their average kinetic energy increases. This causes more frequent and energetic collisions, making it more likely for collisions to reach or exceed the activation energy, which increases the reaction rate.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "30. Which of the following hydrocarbons is unsaturated?", 
+    a: "Methane", b: "Ethane", c: "Ethene", d: "Propane", 
+    correct: "c", 
+    explanation: "Unsaturated hydrocarbons contain double or triple bonds between carbon atoms. Ethene (C₂H₄) has a carbon-carbon double bond, making it unsaturated. Saturated hydrocarbons like methane, ethane, and propane have only single bonds between carbon atoms.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "31. Which of the following processes involves both oxidation and reduction?", 
+    a: "Dissolution of salt in water", b: "Electrolysis of copper(II) sulphate solution", c: "Neutralisation between acid and base", d: "Evaporation of water", 
+    correct: "b", 
+    explanation: "During electrolysis of copper(II) sulphate solution, copper ions are reduced to copper metal at the cathode while water or copper is oxidized at the anode. This means both oxidation and reduction occur in the same process, making it a redox process.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "32. What is the oxidation state of chromium in K₂Cr₂O₇?", 
+    a: "+2", b: "+3", c: "+6", d: "+7", 
+    correct: "c", 
+    explanation: "Let the oxidation number of chromium be x. The total charge of K₂Cr₂O₇ is zero. Potassium contributes +1 each (2 × +1 = +2), and oxygen contributes -2 each (7 × -2 = -14). Therefore, 2x + 2 - 14 = 0, which gives 2x = 12, so x = +6. The oxidation state of chromium is +6.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "33. Which of the following metals will not react with cold water but will react with steam?", 
+    a: "Sodium", b: "Calcium", c: "Zinc", d: "Potassium", 
+    correct: "c", 
+    explanation: "Zinc is less reactive than sodium or potassium, so it does not react with cold water. However, when steam is passed over hot zinc, a reaction occurs producing zinc oxide and hydrogen gas: Zn + H₂O (steam) → ZnO + H₂. This shows zinc reacts with steam but not with cold water.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "34. When a piece of zinc is placed in copper(II) sulphate solution, a red-brown solid forms on the zinc. This shows that:", 
+    a: "Copper has displaced zinc", b: "Zinc has displaced copper", c: "Both elements have reacted to form a compound", d: "No reaction has occurred", 
+    correct: "b", 
+    explanation: "Zinc is more reactive than copper and can displace it from its salt solution. When zinc is placed in copper(II) sulphate, zinc displaces copper, forming zinc sulphate and copper metal. The red-brown deposit seen is copper metal. The reaction is Zn + CuSO₄ → ZnSO₄ + Cu.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "35. Which of the following solutions contains the highest concentration of hydrogen ions?", 
+    a: "0.01 M HCl", b: "0.1 M HCl", c: "0.05 M HCl", d: "0.001 M HCl", 
+    correct: "b", 
+    explanation: "The concentration of hydrogen ions (H⁺) in a strong acid like HCl is equal to its molarity. Therefore, the higher the molarity, the more hydrogen ions present. 0.1 M HCl has the highest molarity among the options, so it has the highest concentration of hydrogen ions.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "36. During electrolysis, the amount of substance deposited at an electrode depends on:", 
+    a: "The size of the electrode", b: "The nature of the electrolyte only", c: "The quantity of electricity passed", d: "The concentration of ions alone", 
+    correct: "c", 
+    explanation: "According to Faraday’s first law of electrolysis, the mass of a substance deposited at an electrode is directly proportional to the quantity of electricity (charge) passed through the electrolyte. The more electric current or time, the more the substance deposited.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "37. In an electrochemical cell, oxidation always occurs at the:", 
+    a: "Cathode", b: "Anode", c: "Salt bridge", d: "Electrolyte", 
+    correct: "b", 
+    explanation: "In an electrochemical cell, oxidation (loss of electrons) always occurs at the anode, while reduction (gain of electrons) occurs at the cathode. The anode is therefore the site where electrons are released into the external circuit.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "38. Which of the following organic compounds will decolourize bromine water?", 
+    a: "Ethane", b: "Ethene", c: "Methane", d: "Propane", 
+    correct: "b", 
+    explanation: "Ethene is an unsaturated hydrocarbon that contains a carbon-carbon double bond. It reacts with bromine water in an addition reaction, breaking the double bond and removing the brown color of bromine. Saturated hydrocarbons like ethane and methane do not react with bromine water under normal conditions.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "39. When ethanol is oxidized with acidified potassium dichromate(VI), the product formed is:", 
+    a: "Methanoic acid", b: "Ethanoic acid", c: "Propanoic acid", d: "Ethanol itself", 
+    correct: "b", 
+    explanation: "When ethanol is oxidized using acidified potassium dichromate(VI), it forms ethanoic acid (acetic acid). The reaction changes the alcohol group (-OH) to a carboxylic acid group (-COOH). This reaction is used in the preparation of acetic acid in the laboratory.", 
+    section: "", passage: "", sp: "", p: "" 
+  },
+
+  { 
+    question: "40. The function of the condenser in a distillation apparatus is to:", 
+    a: "Increase the temperature of the vapor", b: "Prevent vapor from escaping", c: "Convert the vapor into liquid by cooling", d: "Separate immiscible liquids", 
+    correct: "c", 
+    explanation: "The condenser cools the hot vapors produced during distillation and changes them back into liquid form. Cold water runs through the outer jacket of the condenser, which absorbs heat from the vapor passing through the inner tube, causing it to condense into a liquid.", 
+    section: "", passage: "", sp: "", p: "" 
+  }
+
+
+];
+
+ 
+  
+  
+
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

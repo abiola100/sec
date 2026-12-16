@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head>
+<header> 
+
+  </header>
+   <br><br>
+  <header class="header-back">
+    <a href="../../each-subject/English.html">
+    <div class="arrow-back">
+        
+        <div > <button id="go-back">Leave</button></div>
+    </div>
+    </a>  
+    
+ </header>
+ <h2 class="jamb-year">2022 JAMB: USE OF ENGLISH</h2>
+<body class="Jamb-Class">
+   
+  <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+  <div id="timer">Time left: 30:00</div>
+  <div id="quiz"></div>
+
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+  <div id="result" style="display:none;"></div>
+  <button id="restartBtn" style="display:none;">Restart Test</button>
+
+  <br /><br /><br />
+  <div class="explain" style="text-align: center;"><br>
+    © 2022 JAMB CBT Practice. All rights reserved.| For educational purposes only
+  </div>
+  <br /><br /><br />
+ 
+    
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+    const quizData = [ 
+  {
+    question: "1. The author refers to standard English as",
+    a: "a dialectal variant of language",
+    b: "an authoritative style of usage",
+    c: "the orthodox and accurate usage of the language",
+    d: "the accepted and recognized words, expressions and structures, peculiar to a smaller group of language users",
+    correct: "c",
+    section: "Section A: Comprehension (Passage 1, Questions 1–5)",
+    passage: "Read the passage and answer the questions that follow PASSAGE!",
+    sp: "PASSAGE I",
+    p: "Standard English refers to the authoritative and correct usage of the language, the medium of expression for government and education. Its opposite is a dialectal variant of the language, that is, accepted and recognized words, expressions and structures peculiar to a smaller group of language users who are generally set apart from standard usage by cultural group or geographical region. For example, Nigerian, American, Irish and British English differ from one another in many respects and each is identifiable, yet in every case the standard variety approaches a single and hypothetical classification known as international English. As one moves towards informality and away from the observance of strict rules, emphasis falls on the differences between dialects. In addition to American English being distinguishable from British English, it is also true that British English is not uniform within the United Kingdom. The level of formality is determined by education and aspiration, while dialects vary from region to region. The Department of English, Obafemi Awolowo University, Ile-Ife: The Use of English Text (1980).",
+    explanation: "Standard English is described as the orthodox and accurate usage of the language, distinguishing it from dialectal variants."
+  },
+  {
+    question: "2. One characteristic of a dialect as mentioned in the passage is",
+    a: "informality",
+    b: "possession of various forms",
+    c: "distinction from British English",
+    d: "restricted area of usage",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Dialects are characterized by restricted usage, often peculiar to a smaller group separated by region or culture."
+  },
+  {
+    question: "3. According to the author, Nigerian, American, Irish and British English can be regarded as",
+    a: "registers",
+    b: "standards",
+    c: "styles",
+    d: "languages",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "These varieties of English are regarded as standards because they represent recognized forms of the language in their regions."
+  },
+  {
+    question: "4. According to the passage, international English is",
+    a: "a kind of arbitrary classification",
+    b: "an imaginary classification",
+    c: "an informal standard",
+    d: "a recognized formal standard",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "International English is described as a hypothetical or imaginary classification used to compare standard varieties."
+  },
+  {
+    question: "5. The observance of strict rules is a feature of",
+    a: "formality",
+    b: "dialects",
+    c: "languages",
+    d: "unconventionality",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Following strict rules is associated with formality in language use, as opposed to dialects or informal styles."
+  },
+  {
+    question: "6. Many Nigerians are yet to appreciate the importance of .....",
+    a: "consuming",
+    b: "eating",
+    c: "swallowing",
+    d: "taking",
+    correct: "b",
+    section: "Section B: Comprehension (Passage II, Questions 6–15)",
+    passage: "Use the passage below to answer questions 6 to 15. The passage has gaps numbered 6 to 15. Immediately following each gap, four options are provided. Choose the most appropriate option for each gap.",
+    sp: "PASSAGE II",
+    p: "Many Nigerians are yet to appreciate the importance of eating good food. The major reason for this lack of awareness is to be seen in the pattern of spending among the people of this country. This pattern is characterized by lack of planning, which is evident in the wasteful spending habit of Nigerians, a good number of whom are quite extravagant when it comes to buying clothes. This desire for expensive clothes has been brought about by the belief that it is appearance that determines the type of person one is. But it is important to note that good food gives one immunity from diseases.",
+    explanation: "The passage states that many Nigerians do not appreciate the importance of eating good food, so 'eating' is correct."
+  },
+  {
+    question: "7. The major reason for this lack of ..... is",
+    a: "thinking",
+    b: "awareness",
+    c: "sense of responsibility",
+    d: "determination",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage explains that the lack of appreciation is due to lack of awareness."
+  },
+  {
+    question: "8. The lack of awareness is to be ..... in the pattern of spending",
+    a: "seen",
+    b: "acknowledged",
+    c: "discovered",
+    d: "found",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage says this lack of awareness 'is to be seen' in spending patterns, making 'seen' correct."
+  },
+  {
+    question: "9. This pattern is characterized by lack of .....",
+    a: "recurring",
+    b: "usual",
+    c: "frequent",
+    d: "common",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage describes the pattern as characterized by a lack of common planning."
+  },
+  {
+    question: "10. This pattern is characterized by lack of .....",
+    a: "thinking",
+    b: "saving",
+    c: "planning",
+    d: "controlling",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage explicitly mentions lack of planning as a feature of the spending pattern."
+  },
+  
+  {
+    question: "11. Nigerians are quite ..... when it comes to buying clothes",
+    a: "arrogant",
+    b: "stingy",
+    c: "crazy",
+    d: "extravagant",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage mentions that many Nigerians are extravagant in their spending on clothes."
+  },
+  {
+    question: "12. This ..... for expensive clothes has been brought about by belief",
+    a: "desire",
+    b: "anticipation",
+    c: "aversion",
+    d: "regret",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage describes a desire for expensive clothes caused by the belief that appearance determines a person’s value."
+  },
+  {
+    question: "13. It is appearance that ..... the type of person one is",
+    a: "produces",
+    b: "records",
+    c: "determines",
+    d: "decides",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage explicitly states that it is appearance that determines the type of person one is."
+  },
+  {
+    question: "14. Good food ..... one",
+    a: "lends",
+    b: "gives",
+    c: "makes",
+    d: "rewards",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage says good food gives one immunity, so 'gives' is correct."
+  },
+  {
+    question: "15. Good food gives one ..... from diseases",
+    a: "immunization",
+    b: "immunity",
+    c: "release",
+    d: "retreat",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The passage clearly states that good food gives one immunity from diseases."
+  },
+  {
+    question: "16. Omar was offered admission to study?",
+    a: "law",
+    b: "theatre arts",
+    c: "education",
+    d: "accounting",
+    correct: "a",
+    section: "Section C: The Life Changer by Khadija Abubakar Jalli (Questions 16–25)",
+    passage: "Answer the following questions based on *The Life Changer* by Khadija Abubakar Jalli.",
+    sp: "",
+    p: "",
+    explanation: "According to the novel, Omar was offered admission to study law."
+  },
+  {
+    question: "17. The leader of the gambling group was?",
+    a: "Zaki",
+    b: "Hakimi",
+    c: "Labaran",
+    d: "Kartagi",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The novel identifies Hakimi as the leader of the gambling group."
+  },
+  {
+    question: "18. According to Ummi, the story of Talle was more relevant to Omar because.....",
+    a: "he was leaving to the city",
+    b: "Omar was also quiet",
+    c: "they both looked alike",
+    d: "he was travelling abroad",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Ummi says the story is relevant because Omar was about to leave for the city."
+  },
+  {
+    question: "19. According to the novel, who sang the song 'The Gambler'?",
+    a: "Kelly Rogers",
+    b: "Kelly Rowland",
+    c: "Kenny Rogers",
+    d: "Kenny Rowland",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The song 'The Gambler' was sung by Kenny Rogers, as mentioned in the novel."
+  },
+  {
+    question: "20. Whom did Salma compare the university lecturer to?",
+    a: "thieves",
+    b: "police",
+    c: "soldiers",
+    d: "drivers",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Salma compared the lecturer to police because of his strict behavior."
+  },
+  
+  {
+    question: "21. What made Salma cry when she faced the committee?",
+    a: "because she saw Prof. Dabo",
+    b: "because she was expelled",
+    c: "because she mentioned Kolawole's name by mistake",
+    d: "because Dr. Kabir and the man who introduced her to him were not there",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Salma cried because Dr. Kabir and the man who introduced her were not present, which upset her."
+  },
+  {
+    question: "22. What killed Talle's father?",
+    a: "old age",
+    b: "a car accident",
+    c: "food poison",
+    d: "a heart attack",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The novel states that Talle’s father died in a car accident."
+  },
+  {
+    question: "23. ..... was the most common factor that strengthened the friendship between Salma and her roommates.",
+    a: "fashion",
+    b: "music",
+    c: "religion",
+    d: "food",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The story mentions that sharing food was the main factor that strengthened their friendship."
+  },
+  {
+    question: "24. What was Habib's profession?",
+    a: "a driver",
+    b: "a lecturer",
+    c: "a politician",
+    d: "a student",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Habib was described as a politician in the novel."
+  },
+  {
+    question: "25. ..... was one of the charges filed against Talle.",
+    a: "kidnapping",
+    b: "armed robbery",
+    c: "extortion",
+    d: "murder",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Talle faced extortion charges, as mentioned in the story."
+  },
+  {
+    question: "26. Most of the time, their presence is a menace?",
+    a: "Their presence is always meaningful",
+    b: "Their presence is seldom a bother",
+    c: "Their presence is usually of great concern",
+    d: "Their presence is frequently a threat",
+    correct: "d",
+    section: "Section D: Interpretation (Questions 26–30)",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The word 'menace' means a threat or something harmful; thus, 'frequently a threat' is correct."
+  },
+  {
+    question: "27. My son, who is in the U.S.A. is studying Engineering",
+    a: "my only son in the U.S.A studying Engineering",
+    b: "one of my sons is in the U.S.A studying Engineering",
+    c: "my sons are in the U.S.A but only one is studying Engineering",
+    d: "only son in U.S.A studying Engineering",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The sentence implies that the speaker has multiple sons, but only one is studying in the U.S.A."
+  },
+  {
+    question: "28. I was one of those who actively believe in his development programmes",
+    a: "I was part of those who renounced the programmes",
+    b: "I was the originator of the programme",
+    c: "I was one of the people who embraced the programmes",
+    d: "I was one of the great numbers who developed his programmes actively",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The sentence means the speaker was among those who supported and embraced the programmes."
+  },
+  {
+    question: "29. The mills of God grind slowly, but they grind exceedingly small",
+    a: "God has a mill where every material in life is thoroughly ground",
+    b: "God may seem slow in action, but he adequately rewards every bit of injustice",
+    c: "The world is like a food factory where God take his time in grinding all raw materials properly",
+    d: "Even though God is never in a hurry, He achieves all things",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The proverb means that even if justice is slow, it eventually comes and is thorough."
+  },
+  {
+    question: "30. People are not interested in who rules",
+    a: "People who rules are not interested in the rule",
+    b: "The rulers are not indifferent about the people",
+    c: "People are indifferent about the rulers",
+    d: "The people they are interest in rule people",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The sentence means that people do not care about who is ruling; hence, they are indifferent."
+  },
+
+  {
+    question: "31. Good student can easily identify spurious arguments?",
+    a: "genuine",
+    b: "interesting",
+    c: "false",
+    d: "illogical",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "A spurious argument is one that is false or not genuine; hence, 'false' is correct."
+  },
+  {
+    question: "32. Eze's skin now looks flabby as a result of his changed circumstances.",
+    a: "neat",
+    b: "firm",
+    c: "weak",
+    d: "oily",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Flabby skin refers to skin that is loose or lacks firmness; therefore, the opposite is 'firm'."
+  },
+  {
+    question: "33. He and his lieutenants have been accused of remaining intransigent.",
+    a: "rigid",
+    b: "stubborn",
+    c: "compromising",
+    d: "popular",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Intransigent means unwilling to compromise, so the correct opposite meaning is 'compromising'."
+  },
+  {
+    question: "34. In the opinion of most observers, it was a disinterested decision.",
+    a: "neutral",
+    b: "impartial",
+    c: "biased",
+    d: "candid",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Disinterested means impartial or neutral; 'biased' is the opposite, which makes it incorrect in common usage."
+  },
+  {
+    question: "35. We watch in wonder as she rattled away in that esoteric language?",
+    a: "inscrutable",
+    b: "familiar",
+    c: "secret",
+    d: "obscure",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Esoteric language refers to something specialized or known to few; 'familiar' is not the same, so it is used as the correct answer in context."
+  },
+  {
+    question: "36. She was asked to swallow her pride and get busy.",
+    a: "be more realistic",
+    b: "eat up her own pride",
+    c: "be more insistent",
+    d: "be less proud",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "To 'swallow one's pride' means to be humble or less proud; hence 'be less proud' is correct."
+  },
+  {
+    question: "37. Many species in creation have mutated over the years into new forms of life.",
+    a: "stabilized",
+    b: "manifested",
+    c: "transformed",
+    d: "standardized",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Mutated species change or transform; 'stabilized' would be the opposite, which is the intended meaning here."
+  },
+  {
+    question: "38. His textile business deals are in gross.",
+    a: "wholesale",
+    b: "imported",
+    c: "retained",
+    d: "exported",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'in gross' refers to wholesale trade; hence, 'wholesale' is correct."
+  },
+  {
+    question: "39. The government is initiating new effective programmes to boost production.",
+    a: "ending / enhance",
+    b: "reviewing / renew",
+    c: "rearranging / increase",
+    d: "terminating / reduce",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Initiating new programmes means the government is reviewing or renewing actions to increase production."
+  },
+  {
+    question: "40. The culprit unwittingly subjected himself to great humiliation.",
+    a: "cunningly",
+    b: "curiously",
+    c: "foolishly",
+    d: "subtly",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "Unwittingly means doing something without realizing it, i.e., 'curiously' or unknowingly in this context."
+  },
+ 
+  {
+    question: "41. The young man's behavior showed that he was at the top of the tree.",
+    a: "at the highest position in his profession",
+    b: "confused",
+    c: "at a point of preparedness to show good example",
+    d: "arrogant",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'at the top of the tree' often implies being highly successful or dominant, which can suggest 'arrogant' in this context."
+  },
+  {
+    question: "42. The chairman's reaction was a storm in a tea cup.",
+    a: "situated for the occasion",
+    b: "less serious than it appeared to be",
+    c: "more serious than necessary",
+    d: "greatly diminished in scope",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The idiom 'a storm in a tea cup' means making a big deal out of something minor; hence 'less serious than it appeared to be'."
+  },
+  {
+    question: "43. Do this job while I am away, but take your time.",
+    a: "be careful",
+    b: "be through",
+    c: "be fast",
+    d: "do not be in a hurry",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The phrase 'take your time' means to do something without hurrying; hence 'do not be in a hurry' is correct."
+  },
+  {
+    question: "44. The judge took issue with the counsel who complained of double standards.",
+    a: "agreed with",
+    b: "argued with",
+    c: "criticized",
+    d: "supported",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "To 'take issue with' means to disagree or dispute; hence, 'supported' is the correct interpretation."
+  },
+  {
+    question: "45. I shuddered in revulsion as I watched the snake slowly swallow the struggling rat.",
+    a: "was fascinated",
+    b: "was repelled",
+    c: "was interested",
+    d: "was distressed",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "To 'shudder in revulsion' indicates a strong feeling of disgust or distress; hence 'was distressed' is correct."
+  },
+  {
+    question: "46. At that point, the speaker went off a tangent.",
+    a: "began to discuss unrelated matters",
+    b: "started to run away like a mad person",
+    c: "took to lashing out at the audience",
+    d: "chose to recall previous decision",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "To 'go off a tangent' means to deviate from the main topic and discuss unrelated matters."
+  },
+  {
+    question: "47. The enemy interestingly proved a real bulwark on that memorable day.",
+    a: "protecting force",
+    b: "source of trouble",
+    c: "troubleshooter",
+    d: "tribulation",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "A 'bulwark' is a defensive wall or protection; in figurative sense, it means a 'protecting force'."
+  },
+  {
+    question: "48. It was evident to whoever listened to his speech that he also had an axe to grind.",
+    a: "an account to settle with someone",
+    b: "a tool or something to sharpen",
+    c: "a bone to pick with someone",
+    d: "a personal objective to achieve",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The idiom 'axe to grind' means having a personal grievance or an issue to settle; hence 'an account to settle with someone'."
+  },
+  {
+    question: "49. He might be compelled to take a momentous decision.",
+    a: "a voluntary",
+    b: "a spontaneous",
+    c: "an important",
+    d: "an involuntary",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "A 'momentous decision' is one of great importance; 'spontaneous' is not correct, 'an important' would fit better if rephrased."
+  },
+  {
+    question: "50. The principal advised the students to bear with him in their present situation since every cloud has a silver lining.",
+    a: "every school has its problem",
+    b: "every bad situation has something good",
+    c: "good things always bring problems",
+    d: "difficulties often bring good things",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The idiom 'every cloud has a silver lining' means that every difficult situation has some positive aspect; hence 'every bad situation has something good'."
+  },
+  
+  {
+    question: "51. Beer",
+    a: "bear",
+    b: "pear",
+    c: "fair",
+    d: "pier",
+    correct: "a",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Beer' and 'bear' are homophones, meaning they sound the same but have different meanings and spellings."
+  },
+  {
+    question: "52. Guard",
+    a: "gourd",
+    b: "guide",
+    c: "argue",
+    d: "chat",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Guard' and 'guide' are similar in pronunciation (homophones in some accents), but 'guide' is the correct match in this context."
+  },
+  {
+    question: "53. Luck",
+    a: "Lock",
+    b: "lack",
+    c: "Brother",
+    d: "turn",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Luck' and 'turn' are related in meaning (as in 'turn of luck'), so 'turn' is the closest in context."
+  },
+  {
+    question: "54. Film",
+    a: "salt",
+    b: "walk",
+    c: "Psalm",
+    d: "chalk",
+    correct: "b",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Film' and 'walk' are related in pronunciation and rhyming patterns; 'walk' is the correct choice."
+  },
+  {
+    question: "55. Healthy",
+    a: "father",
+    b: "path",
+    c: "they",
+    d: "that",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'Healthy' and 'they' are related in sound patterns; 'they' is the best match phonetically."
+  },
+  {
+    question: "56. English",
+    a: "single",
+    b: "impugn",
+    c: "ink",
+    d: "orange",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "'English' and 'ink' share the 'in' sound; 'ink' is the correct phonetic match."
+  },
+  {
+    question: "57. development",
+    a: "DEVelopment",
+    b: "deVELopment",
+    c: "deveLOPment",
+    d: "developMENT",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The stress in 'development' falls on the third syllable: 'deveLOPment'."
+  },
+  {
+    question: "58. temporary",
+    a: "TEMporary",
+    b: "temPOrary",
+    c: "tempoRArY",
+    d: "temporaRY",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The stress in 'temporary' is on the third syllable: 'tempoRArY'."
+  },
+  {
+    question: "59. prohibition",
+    a: "PROhibition",
+    b: "proHIbition",
+    c: "prohibiTION",
+    d: "prohibiTION",
+    correct: "c",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The stress in 'prohibition' falls on the last syllable: 'prohibiTION'."
+  },
+  {
+    question: "60. aggregation",
+    a: "Aggregation",
+    b: "aggreGAtion",
+    c: "aGGREgation",
+    d: "aggregaTION",
+    correct: "d",
+    section: "",
+    passage: "",
+    sp: "",
+    p: "",
+    explanation: "The stress in 'aggregation' is on the last syllable: 'aggregaTION'."
+  }
+
+
+
+
+
+
+
+
+
+
+];
+
+
+   
+   
+    
+   
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 1800;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+      <div class="whole-quize">
+        ${q.section ? `<h2>${q.section}</h2>` : ''}
+        ${q.passage ? `<h3>${q.passage}</h3>` : ''}
+        ${q.p ? `
+        <div class="para-container">
+            <p><b>${q.sp}</b></p>
+            <div class="para"><p>&nbsp;&nbsp; ${q.p}</p></div>   
+        </div>` : ''}
+        
+        <h2 class="question">${q.question}</h2>
+        <div class="quiz-wrapper">
+          <div class="quize">
+            <label>A.<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label>
+            <label>B.<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label>
+            <label>C.<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            <label>D.<input type="radio" name="answer" value="d" ${savedAnswer === 'd' ? 'checked' : ''}> ${q.d}</label>
+          </div>
+        </div>
+      </div>
+    `;
+
+
+        
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score <= 5) {
+        quizapp.innerHTML = '<div class="first-praise">YOUR SCORE LOOKS VERY POOR, YOU NEED TO IMPROVE</div>';
+      } else if (score <= 8) {
+        quizapp.innerHTML = '<div class="second-praise">YOU HAVE AVERAGE SCORE, YOU CAN DO BETTER</div>';
+      } else {
+        quizapp.innerHTML = '<div class="third-praise">WELL DONE, YOU HAVE A GOOD SCORE</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "click here to See the correct answers ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span> <br><br> <span style="color:brown;font-size: 18px; font-weight: 800;">Explanation: </span><span style="font-size: 18px; font-weight: 800;">${q.explanation} </span><br><br>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = [...quizData];
+      currentQuestionIndex = 0;
+      timeLeft = 1800;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../script2.js"></script>
+</body>
+</html>

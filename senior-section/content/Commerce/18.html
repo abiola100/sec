@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../../style2.css">
+    <link rel="icon" href="../../../../images/place.png" type="image/png"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <title>CBT PRACTICE</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7577634796844199" data-overlays="bottom"
+    crossorigin="anonymous"></script>
+    
+</head><br><br><br>
+
+  
+    
+  
+    <body class="quiz-Class" style="background-color: tan;">
+        <div class="Leave-senior" >
+        <a href="../../All-subject/commerce.html">
+        <div >
+            
+            <div  class="leave-gangan"> <button id="go-back">Leave</button></div>
+        </div>
+        </a>  
+        
+    </div>
+    
+    <div class="major-quiz-senior">
+        <div class="major-quiz-senior-main">
+    <h1 id="quiz-app">SELECT THE CORRECT ANSWER</h1>
+    <div id="timer" style="border-radius: 10px; border: solid 3px darkcyan;">Time left: 60:00</div>
+    <div id="quiz"></div>
+
+    
+
+    <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+    <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+      </div>
+
+    </div>
+
+    <div id="result" style="display:none;"></div>
+    <button id="restartBtn" style="display:none;">Restart Test</button>
+
+    <br>
+
+    
+  <script>
+    const STORAGE_KEY = 'cbt_quiz_state';
+
+
+    const quizData = [
+        { 
+            question: "Which of the following activities involves the process of buying, selling, and distributing goods and services?", 
+            a: "Industry", 
+            b: "Commerce", 
+            c: "Production", 
+            d: "Occupation", 
+            correct: "b" 
+        },
+        { 
+            question: "The scope of commerce can be broadly categorized into:", 
+            a: "Trade and aids to trade", 
+            b: "Industry and trade", 
+            c: "Wholesale and retail", 
+            d: "Import and export", 
+            correct: "a" 
+        },
+        { 
+            question: "A barber or a teacher provides a direct service to the public. In the classification of occupation, they belong to:", 
+            a: "Industrial occupation", 
+            b: "Commercial occupation", 
+            c: "Direct service occupation", 
+            d: "Extractive occupation", 
+            correct: "c" 
+        },
+        { 
+            question: "One of the major barriers to the evolution of commerce during the early stages of human history was:", 
+            a: "Excessive use of paper money", 
+            b: "The system of trade by barter", 
+            c: "The availability of internet banking", 
+            d: "Rapid transportation systems", 
+            correct: "b" 
+        },
+        { 
+            question: "Which of the following best describes the relationship between Industry and Commerce?", 
+            a: "Industry is concerned with distribution, while commerce is concerned with production", 
+            b: "Industry and commerce are independent and have no relationship", 
+            c: "Industry creates the goods while commerce ensures they reach the final consumer", 
+            d: "Commerce must happen before industry can begin", 
+            correct: "c" 
+        },
+        { 
+            question: "In the classification of occupation, a person working in a textile mill to turn cotton into fabric is engaged in:", 
+            a: "Extractive occupation", 
+            b: "Constructive occupation", 
+            c: "Manufacturing occupation", 
+            d: "Commercial occupation", 
+            correct: "c" 
+        },
+
+        { 
+            question: "Which type of production is concerned with the extraction of raw materials from nature, such as farming and mining?", 
+            a: "Secondary Production", 
+            b: "Primary Production", 
+            c: "Tertiary Production", 
+            d: "Industrial Production", 
+            correct: "b" 
+        },
+        { 
+            question: "The factor of production that is described as a 'free gift of nature' and is fixed in supply is:", 
+            a: "Labour", 
+            b: "Capital", 
+            c: "Land", 
+            d: "Entrepreneur", 
+            correct: "c" 
+        },
+        { 
+            question: "Which of the following belongs to the tertiary sector of production?", 
+            a: "A car manufacturing factory", 
+            b: "A cocoa plantation", 
+            c: "A commercial bank providing financial services", 
+            d: "A construction company building a bridge", 
+            correct: "c" 
+        },
+        { 
+            question: "What is a major disadvantage of the division of labour for the individual worker?", 
+            a: "It increases the cost of production", 
+            b: "It leads to monotony and boredom", 
+            c: "It reduces the speed of production", 
+            d: "It makes goods more expensive", 
+            correct: "b" 
+        },
+        { 
+            question: "The reward for the factor of production known as 'Capital' is:", 
+            a: "Rent", 
+            b: "Wages", 
+            c: "Profit", 
+            d: "Interest", 
+            correct: "d" 
+        },
+        { 
+            question: "Secondary production is best defined as the process of:", 
+            a: "Harvesting natural resources", 
+            b: "Transforming raw materials into finished or semi-finished goods", 
+            c: "Providing direct personal services to people", 
+            d: "Transporting goods from the wholesaler to the retailer", 
+            correct: "b" 
+        },
+
+        
+        { 
+            question: "Which type of trade involves buying and selling goods and services between people living within the same country?", 
+            a: "Foreign Trade", 
+            b: "Entrepot Trade", 
+            c: "Home Trade", 
+            d: "External Trade", 
+            correct: "c" 
+        },
+        { 
+            question: "A retailer who moves from one place to another to sell their goods, often carrying them on their head or in a small cart, is known as an:", 
+            a: "Itinerant retailer", 
+            b: "Independent retailer", 
+            c: "Large-scale retailer", 
+            d: "Entrepot retailer", 
+            correct: "a" 
+        },
+        { 
+            question: "Wholesalers provide a 'breaking of bulk' service. This means they:", 
+            a: "Destroy damaged goods in the warehouse", 
+            b: "Buy in large quantities and sell in smaller units to retailers", 
+            c: "Increase the price of goods for the final consumer", 
+            d: "Manufacture goods from raw materials", 
+            correct: "b" 
+        },
+        { 
+            question: "When a country imports goods specifically for the purpose of re-exporting them to another country, this is called:", 
+            a: "Export trade", 
+            b: "Import trade", 
+            c: "Entrepot trade", 
+            d: "Bilateral trade", 
+            correct: "c" 
+        },
+        { 
+            question: "The difference between the total value of a country's visible exports and its visible imports is referred to as the:", 
+            a: "Balance of Payments", 
+            b: "Balance of Trade", 
+            c: "Terms of Trade", 
+            d: "Trade Deficit", 
+            correct: "b" 
+        },
+        { 
+            question: "Which of the following is a major barrier to international trade?", 
+            a: "The use of a single global currency", 
+            b: "Free trade zones", 
+            c: "Language differences and tariffs", 
+            d: "Uniform weights and measures", 
+            correct: "c" 
+        },
+
+
+        { 
+            question: "Which of the following is a function of the Central Bank of Nigeria (CBN) but NOT a function of commercial banks?", 
+            a: "Accepting deposits from the public", 
+            b: "Acting as a lender of last resort to other banks", 
+            c: "Providing loans and overdrafts to individuals", 
+            d: "Issuing credit cards and debit cards", 
+            correct: "b" 
+        },
+        { 
+            question: "The principle of insurance which states that an insured person should not make a profit from a loss, but only be restored to their previous financial position, is:", 
+            a: "Insurable Interest", 
+            b: "Subrogation", 
+            c: "Indemnity", 
+            d: "Utmost Good Faith", 
+            correct: "c" 
+        },
+        { 
+            question: "Which mode of transportation is most suitable for moving large volumes of heavy and bulky goods over very long international distances?", 
+            a: "Air transport", 
+            b: "Road transport", 
+            c: "Rail transport", 
+            d: "Sea (Water) transport", 
+            correct: "d" 
+        },
+        { 
+            question: "A company that wants to persuade the public to buy a new product by highlighting its unique features is engaging in:", 
+            a: "Informative advertising", 
+            b: "Persuasive advertising", 
+            c: "Mass communication", 
+            d: "Direct mailing", 
+            correct: "b" 
+        },
+        { 
+            question: "Which type of warehouse is used specifically for storing goods on which import duties have not yet been paid?", 
+            a: "State warehouse", 
+            b: "Bonded warehouse", 
+            c: "Wholesale warehouse", 
+            d: "Private warehouse", 
+            correct: "b" 
+        },
+        { 
+            question: "In banking, a written order to a bank to pay a stated sum from the drawer's account to a named person is a:", 
+            a: "Promissory note", 
+            b: "Bill of exchange", 
+            c: "Cheque", 
+            d: "Credit note", 
+            correct: "c" 
+        },
+
+
+        
+        { 
+            question: "A major disadvantage of a sole proprietorship is that the owner has:", 
+            a: "Limited liability", 
+            b: "Unlimited liability", 
+            c: "Access to large capital", 
+            d: "Shared decision-making power", 
+            correct: "b" 
+        },
+        { 
+            question: "The document that regulates the internal management and the rights of members within a limited liability company is the:", 
+            a: "Memorandum of Association", 
+            b: "Certificate of Incorporation", 
+            c: "Articles of Association", 
+            d: "Partnership Deed", 
+            correct: "c" 
+        },
+        { 
+            question: "Which type of partner contributes only his name to a business to improve its reputation but does not contribute capital or take part in management?", 
+            a: "Sleeping partner", 
+            b: "Active partner", 
+            c: "Nominal partner", 
+            d: "Limited partner", 
+            correct: "c" 
+        },
+        { 
+            question: "One of the fundamental principles of a co-operative society is:", 
+            a: "Voting by number of shares held", 
+            b: "One man, one vote", 
+            c: "Strictly for-profit operation", 
+            d: "Government ownership", 
+            correct: "b" 
+        },
+        { 
+            question: "A public limited company can be distinguished from a private limited company because it:", 
+            a: "Has a minimum of two directors", 
+            b: "Can invite the public to subscribe for shares", 
+            c: "Does not need to be incorporated", 
+            d: "Has unlimited liability", 
+            correct: "b" 
+        },
+        { 
+            question: "The process of making a state-owned enterprise profit-oriented without necessarily selling it to private individuals is known as:", 
+            a: "Privatization", 
+            b: "Nationalization", 
+            c: "Commercialization", 
+            d: "Indigenization", 
+            correct: "c" 
+        },
+
+        { 
+            question: "Which source of finance involves a business obtaining goods now and paying for them at a later date?", 
+            a: "Leasing", 
+            b: "Trade Credit", 
+            c: "Personal Savings", 
+            d: "Debentures", 
+            correct: "b" 
+        },
+        { 
+            question: "A long-term loan certificate issued by a company, where the holder receives a fixed rate of interest, is known as a:", 
+            a: "Share", 
+            b: "Dividend", 
+            c: "Debenture", 
+            d: "Stock", 
+            correct: "c" 
+        },
+        { 
+            question: "In the stock exchange, an operator who buys securities in the hope that their prices will rise so they can sell them at a profit is called a:", 
+            a: "Bear", 
+            b: "Broker", 
+            c: "Bull", 
+            d: "Stag", 
+            correct: "c" 
+        },
+        { 
+            question: "The primary regulatory body for the Nigerian capital market, responsible for protecting investors, is the:", 
+            a: "Nigerian Exchange Group (NGX)", 
+            b: "Central Bank of Nigeria (CBN)", 
+            c: "Securities and Exchange Commission (SEC)", 
+            d: "Ministry of Finance", 
+            correct: "c" 
+        },
+        { 
+            question: "Which of the following is a major difference between the Money Market and the Capital Market?", 
+            a: "The money market deals with long-term funds, while the capital market is for short-term funds", 
+            b: "The money market deals with short-term funds, while the capital market is for long-term funds", 
+            c: "Only the government can use the money market", 
+            d: "There is no difference between the two markets", 
+            correct: "b" 
+        },
+        { 
+            question: "What is the main function of a Stock Broker?", 
+            a: "To buy and sell securities on behalf of the public for a commission", 
+            b: "To print new money for the government", 
+            c: "To provide insurance policies to companies", 
+            d: "To manage the daily operations of the Central Bank", 
+            correct: "a" 
+        },
+        { 
+            question: "Which document is sent by a seller to a buyer to correct an undercharge in a previous invoice?", 
+            a: "Credit Note", 
+            b: "Debit Note", 
+            c: "Delivery Note", 
+            d: "Receipt", 
+            correct: "b" 
+        },
+        { 
+            question: "A document of title to goods being carried by sea, which acts as a contract of carriage and a receipt for the goods, is the:", 
+            a: "Shipping Note", 
+            b: "Indent", 
+            c: "Bill of Lading", 
+            d: "Certificate of Origin", 
+            correct: "c" 
+        },
+        { 
+            question: "In foreign trade, a document issued by a bank at the request of an importer, guaranteeing payment to the exporter, is a:", 
+            a: "Bill of Exchange", 
+            b: "Letter of Credit", 
+            c: "Promissory Note", 
+            d: "Consular Invoice", 
+            correct: "b" 
+        },
+        { 
+            question: "Which document is issued by a seller when goods are returned by the buyer or when there is an overcharge?", 
+            a: "Debit Note", 
+            b: "Invoice", 
+            c: "Credit Note", 
+            d: "Pro-forma Invoice", 
+            correct: "c" 
+        },
+        { 
+            question: "The document that specifies the country where the goods were manufactured to help determine the correct customs duty is the:", 
+            a: "Bill of Lading", 
+            b: "Indent", 
+            c: "Certificate of Origin", 
+            d: "Shipping Note", 
+            correct: "c" 
+        },
+        { 
+            question: "An order for goods sent by an importer to an agent or exporter abroad is known as an:", 
+            a: "Invoice", 
+            b: "Indent", 
+            c: "Advice Note", 
+            d: "Airway Bill", 
+            correct: "b" 
+        },
+
+        { 
+            question: "Which of the following is the first step an importer usually takes when they want to buy goods from abroad?", 
+            a: "Paying customs duties", 
+            b: "Obtaining a Letter of Credit", 
+            c: "Sending an inquiry to the exporter", 
+            d: "Clearing goods at the port", 
+            correct: "c" 
+        },
+        { 
+            question: "The government agency responsible for collecting duties on imported goods and preventing the entry of prohibited items is the:", 
+            a: "Nigerian Ports Authority (NPA)", 
+            b: "Nigeria Customs Service (NCS)", 
+            c: "Standards Organisation of Nigeria (SON)", 
+            d: "Central Bank of Nigeria (CBN)", 
+            correct: "b" 
+        },
+        { 
+            question: "Which international trade organization was established to promote economic integration and free trade specifically among West African countries?", 
+            a: "WTO", 
+            b: "AfCFTA", 
+            c: "ECOWAS", 
+            d: "IMF", 
+            correct: "c" 
+        },
+        { 
+            question: "What is the primary function of the World Trade Organization (WTO)?", 
+            a: "To provide loans for infrastructure projects", 
+            b: "To set rules for international trade and settle trade disputes between nations", 
+            c: "To manage the seaports of member countries", 
+            d: "To print currency for international transactions", 
+            correct: "b" 
+        },
+        { 
+            question: "The African Continental Free Trade Area (AfCFTA) was primarily created to:", 
+            a: "Increase trade between Africa and Europe", 
+            b: "Create a single market for goods and services across Africa", 
+            c: "Regulate the price of oil in the global market", 
+            d: "Limit the number of imports coming into Africa", 
+            correct: "b" 
+        },
+        { 
+            question: "Which document must an exporter obtain to prove that they have the permission of the government to sell specific goods to other countries?", 
+            a: "Bill of Lading", 
+            b: "Export License", 
+            c: "Consular Invoice", 
+            d: "Certificate of Origin", 
+            correct: "b" 
+        },
+
+
+        { 
+            question: "Which function of management involves setting goals and determining the best course of action to achieve them?", 
+            a: "Organizing", 
+            b: "Planning", 
+            c: "Controlling", 
+            d: "Staffing", 
+            correct: "b" 
+        },
+        { 
+            question: "The management function that ensures that actual organizational performance conforms to the planned performance is:", 
+            a: "Directing", 
+            b: "Coordinating", 
+            c: "Controlling", 
+            d: "Organizing", 
+            correct: "c" 
+        },
+        { 
+            question: "The Board of Directors and the Managing Director of a company belong to which level of management?", 
+            a: "Top-level management", 
+            b: "Middle-level management", 
+            c: "Lower-level management", 
+            d: "Supervisory management", 
+            correct: "a" 
+        },
+        { 
+            question: "The process of keeping and storing business records in a systematic way so they can be easily retrieved is called:", 
+            a: "Correspondence", 
+            b: "Indexing", 
+            c: "Filing", 
+            d: "Stamping", 
+            correct: "c" 
+        },
+        { 
+            question: "Which of the following office equipment is used to produce multiple copies of a document from a master copy?", 
+            a: "Typewriter", 
+            b: "Duplicating machine", 
+            c: "Perforator", 
+            d: "Adding machine", 
+            correct: "b" 
+        },
+        
+        { 
+            question: "The '4Ps' of marketing, which represent the marketing mix, consist of Product, Price, Place and:", 
+            a: "Positioning", 
+            b: "Promotion", 
+            c: "Packaging", 
+            d: "Profit", 
+            correct: "b" 
+        },
+        { 
+            question: "Which stage of the Product Life Cycle is characterized by a rapid increase in sales and the emergence of competitors?", 
+            a: "Introduction", 
+            b: "Maturity", 
+            c: "Growth", 
+            d: "Decline", 
+            correct: "c" 
+        },
+        { 
+            question: "The path or route through which goods move from the manufacturer to the final consumer is known as the:", 
+            a: "Marketing Mix", 
+            b: "Channel of Distribution", 
+            c: "Promotion Mix", 
+            d: "Product Line", 
+            correct: "b" 
+        },
+        { 
+            question: "Which pricing strategy involves setting a very low price for a new product to attract a large number of buyers and win a large market share?", 
+            a: "Price Skimming", 
+            b: "Penetration Pricing", 
+            c: "Premium Pricing", 
+            d: "Competition-based Pricing", 
+            correct: "b" 
+        },
+        { 
+            question: "Which government agency in Nigeria is primarily responsible for ensuring that food, drugs, and chemicals are safe for public consumption?", 
+            a: "SON", 
+            b: "CPC", 
+            c: "NAFDAC", 
+            d: "NDLEA", 
+            correct: "c" 
+        },
+
+        
+        { 
+            question: "Which type of e-commerce involves a transaction between two businesses, such as a manufacturer selling to a wholesaler?", 
+            a: "B2C (Business-to-Consumer)", 
+            b: "C2C (Consumer-to-Consumer)", 
+            c: "B2B (Business-to-Business)", 
+            d: "G2B (Government-to-Business)", 
+            correct: "c" 
+        },
+        { 
+            question: "A major advantage of e-commerce for a small business is that it:", 
+            a: "Eliminates the need for any internet connection", 
+            b: "Provides a global market reach without a physical storefront", 
+            c: "Guarantees that no fraud can ever occur", 
+            d: "Requires no packaging or delivery costs", 
+            correct: "b" 
+        },
+        { 
+            question: "Which of the following is a common method of digital payment used in Nigeria through platforms like Opay or PalmPay?", 
+            a: "Trade by Barter", 
+            b: "Mobile Money Transfer", 
+            c: "Commodity Money", 
+            d: "Postal Orders", 
+            correct: "b" 
+        },
+        { 
+            question: "The fraudulent practice of sending emails or messages appearing to be from reputable companies to induce individuals to reveal personal information is known as:", 
+            a: "Branding", 
+            b: "Phishing", 
+            c: "Market Research", 
+            d: "Telemarketing", 
+            correct: "b" 
+        },
+        { 
+            question: "Which of the following serves as a popular e-commerce platform (marketplace) in Nigeria?", 
+            a: "NEXIM", 
+            b: "Jumia", 
+            c: "Nipost", 
+            d: "CBN", 
+            correct: "b" 
+        },
+        { 
+            question: "The legal framework in Nigeria that provides for the prohibition, prevention, and detection of computer-related crimes is the:", 
+            a: "Companies and Allied Matters Act", 
+            b: "Cybercrime Act", 
+            c: "Consumer Protection Act", 
+            d: "Sale of Goods Act", 
+            correct: "b" 
+        },
+
+
+        { 
+            question: "A professional whose job is to evaluate risks, calculate insurance premiums, and determine the probability of future events is known as an:", 
+            a: "Underwriter", 
+            b: "Actuary", 
+            c: "Insurance Broker", 
+            d: "Accountant", 
+            correct: "b" 
+        },
+        { 
+            question: "Which career in commerce focuses on the systematic recording, reporting, and analysis of financial transactions of a business?", 
+            a: "Secretarial Studies", 
+            b: "Accounting", 
+            c: "Marketing", 
+            d: "Public Relations", 
+            correct: "b" 
+        },
+        { 
+            question: "In the field of marketing, a professional responsible for creating the visual and verbal content of advertisements is known as a:", 
+            a: "Sales Manager", 
+            b: "Market Researcher", 
+            c: "Copywriter", 
+            d: "Brand Ambassador", 
+            correct: "c" 
+        },
+        { 
+            question: "A person who identifies a business opportunity, organizes resources, and takes the risk to start and manage a new enterprise is an:", 
+            a: "Employee", 
+            b: "Entrepreneur", 
+            c: "Administrator", 
+            d: "Accountant", 
+            correct: "b" 
+        },
+        { 
+            question: "Which professional in a bank is primarily responsible for analyzing the creditworthiness of customers applying for loans?", 
+            a: "Cashier", 
+            b: "Loan Officer", 
+            c: "Teller", 
+            d: "Security Officer", 
+            correct: "b" 
+        },
+        { 
+            question: "A professional who manages office information, organizes meetings, and handles official correspondence for an organization is typically in the field of:", 
+            a: "Marketing", 
+            b: "Accounting", 
+            c: "Secretarial Studies", 
+            d: "Insurance", 
+            correct: "c" 
+        },
+
+
+        { 
+            question: "Which of the following agencies is responsible for the registration and incorporation of companies in Nigeria?", 
+            a: "Standard Organisation of Nigeria (SON)", 
+            b: "Corporate Affairs Commission (CAC)", 
+            c: "Nigerian Investment Promotion Commission (NIPC)", 
+            d: "Central Bank of Nigeria (CBN)", 
+            correct: "b" 
+        },
+        { 
+            question: "A tax that is levied on the value added to a product at each stage of its production and distribution is known as:", 
+            a: "Personal Income Tax", 
+            b: "Value Added Tax (VAT)", 
+            c: "Company Income Tax", 
+            d: "Capital Gains Tax", 
+            correct: "b" 
+        },
+        { 
+            question: "Which agency was established primarily to promote the development of small and medium scale enterprises in Nigeria?", 
+            a: "NEPC", 
+            b: "SMEDAN", 
+            c: "NAFDAC", 
+            d: "NCC", 
+            correct: "b" 
+        },
+        { 
+            question: "The role of government in business that involves providing subsidies, grants, and favorable policies to encourage industry growth is called:", 
+            a: "Regulation", 
+            b: "Participation", 
+            c: "Promotion", 
+            d: "Legislation", 
+            correct: "c" 
+        },
+        { 
+            question: "Which regulatory body is responsible for overseeing the telecommunications industry in Nigeria?", 
+            a: "Nigerian Communications Commission (NCC)", 
+            b: "Consumer Protection Council (CPC)", 
+            c: "Bank of Industry (BOI)", 
+            d: "Corporate Affairs Commission (CAC)", 
+            correct: "a" 
+        },
+        { 
+            question: "Taxes such as customs duties and excise duties, which are levied on goods rather than on people's income, are classified as:", 
+            a: "Direct taxes", 
+            b: "Indirect taxes", 
+            c: "Poll taxes", 
+            d: "Proportional taxes", 
+            correct: "b" 
+        },
+
+        
+        { 
+            question: "The integration of national economies into a single global market through trade, technology, and investment is known as:", 
+            a: "Nationalization", 
+            b: "Globalization", 
+            c: "Commercialization", 
+            d: "Indigenization", 
+            correct: "b" 
+        },
+        { 
+            question: "A company that voluntarily contributes to the development of its host community through scholarships or healthcare is practicing:", 
+            a: "Green Marketing", 
+            b: "Corporate Social Responsibility (CSR)", 
+            c: "Sustainable Business", 
+            d: "Public Relations", 
+            correct: "b" 
+        },
+        { 
+            question: "Marketing activities that promote products as being environmentally friendly or safe for the ecosystem are referred to as:", 
+            a: "Digital Marketing", 
+            b: "Green Marketing", 
+            c: "Mass Marketing", 
+            d: "Niche Marketing", 
+            correct: "b" 
+        },
+        { 
+            question: "Which of the following is a major infrastructure-related challenge facing businesses in Nigeria?", 
+            a: "Lack of social media presence", 
+            b: "Inconsistent power supply", 
+            c: "Excessive internet speed", 
+            d: "High population growth", 
+            correct: "b" 
+        },
+        { 
+            question: "When a business is forced to pay similar taxes on the same income or product to different levels of government, it is facing:", 
+            a: "Value Added Tax", 
+            b: "Multiple Taxation", 
+            c: "Direct Taxation", 
+            d: "Tax Evasion", 
+            correct: "b" 
+        },
+        { 
+            question: "Which term describes the rapid change in the value of the Naira compared to other foreign currencies, creating uncertainty for importers?", 
+            a: "Exchange Rate Volatility", 
+            b: "Balance of Payments", 
+            c: "Terms of Trade", 
+            d: "Devaluation", 
+            correct: "a" 
+        },
+
+
+        { 
+            question: "A legally binding agreement between two or more parties which is enforceable by a court of law is known as a:", 
+            a: "Social agreement", 
+            b: "Contract", 
+            c: "Gentleman's agreement", 
+            d: "Memorandum", 
+            correct: "b" 
+        },
+        { 
+            question: "According to the Law of Agency, the person who is authorized to act on behalf of another to create a legal relationship with a third party is the:", 
+            a: "Principal", 
+            b: "Agent", 
+            c: "Trustee", 
+            d: "Beneficiary", 
+            correct: "b" 
+        },
+        { 
+            question: "Under the Sale of Goods Act, there is an implied condition that the goods sold must be of:", 
+            a: "The most expensive quality", 
+            b: "Merchantable quality", 
+            c: "Unlimited durability", 
+            d: "Foreign origin", 
+            correct: "b" 
+        },
+        { 
+            question: "A system of purchase where the buyer takes possession of the goods but ownership only passes after the final installment is paid is governed by the:", 
+            a: "Sale of Goods Act", 
+            b: "Hire Purchase Act", 
+            c: "Companies Act", 
+            d: "Consumer Protection Act", 
+            correct: "b" 
+        },
+        { 
+            question: "The moral principles and values that govern the behavior of individuals and companies in the world of commerce are known as:", 
+            a: "Business Law", 
+            b: "Business Ethics", 
+            c: "Business Promotion", 
+            d: "Business Policy", 
+            correct: "b" 
+        },
+        { 
+            question: "A contract is considered 'void' if it:", 
+            a: "Is written in pencil", 
+            b: "Involves an illegal activity", 
+            c: "Is not signed in a bank", 
+            d: "Is made between two friends", 
+            correct: "b" 
+        },
+
+
+
+        { 
+            question: "A document that outlines the goals of a new business and the strategy for achieving them, often used to attract investors, is a:", 
+            a: "Feasibility Study", 
+            b: "Business Plan", 
+            c: "Balance Sheet", 
+            d: "Partnership Deed", 
+            correct: "b" 
+        },
+        { 
+            question: "The process of identifying, assessing, and preparing for potential threats to a company's earning power or assets is known as:", 
+            a: "Customer Service", 
+            b: "Risk Management", 
+            c: "Market Research", 
+            d: "Bookkeeping", 
+            correct: "b" 
+        },
+        { 
+            question: "Which of the following is the most important factor to consider when choosing a business location for a retail shop?", 
+            a: "Proximity to a warehouse", 
+            b: "Accessibility and visibility to customers", 
+            c: "Closeness to raw materials", 
+            d: "The cost of office equipment", 
+            correct: "b" 
+        },
+        { 
+            question: "The systematic recording of the daily financial transactions of a business in the appropriate books is called:", 
+            a: "Accounting", 
+            b: "Bookkeeping", 
+            c: "Auditing", 
+            d: "Budgeting", 
+            correct: "b" 
+        },
+        { 
+            question: "When a business focuses on providing help, advice, and support to people who buy or use its products, it is emphasizing:", 
+            a: "Business Ethics", 
+            b: "Customer Service", 
+            c: "Capitalization", 
+            d: "Communication", 
+            correct: "b" 
+        },
+        { 
+            question: "An assessment carried out to determine if a proposed business idea is practical and likely to be successful before money is invested is a:", 
+            a: "Business Plan", 
+            b: "Feasibility Study", 
+            c: "Market Survey", 
+            d: "Strategic Plan", 
+            correct: "b" 
+        },
+
+        { 
+            question: "The deliberate use of government spending and taxation to influence the level of economic activity is known as:", 
+            a: "Monetary Policy", 
+            b: "Fiscal Policy", 
+            c: "Trade Policy", 
+            d: "Credit Policy", 
+            correct: "b" 
+        },
+        { 
+            question: "Which of the following is the 'umbrella' organization for all city and state chambers of commerce in Nigeria?", 
+            a: "MAN (Manufacturers Association of Nigeria)", 
+            b: "NACCIMA", 
+            c: "NEPC", 
+            d: "SON", 
+            correct: "b" 
+        },
+        { 
+            question: "The total market value of all final goods and services produced within a country's borders in a specific period is the:", 
+            a: "Gross National Product (GNP)", 
+            b: "Gross Domestic Product (GDP)", 
+            c: "Net National Product", 
+            d: "Per Capita Income", 
+            correct: "b" 
+        },
+        { 
+            question: "The persistent and general increase in the price level of goods and services in an economy over a period of time is called:", 
+            a: "Deflation", 
+            b: "Inflation", 
+            c: "Devaluation", 
+            d: "Stagnation", 
+            correct: "b" 
+        },
+        { 
+            question: "Which business association in Nigeria specifically represents the interests of companies involved in the production of physical goods?", 
+            a: "Nigerian Bar Association (NBA)", 
+            b: "Manufacturers Association of Nigeria (MAN)", 
+            c: "Nigerian Medical Association (NMA)", 
+            d: "Academic Staff Union of Universities (ASUU)", 
+            correct: "b" 
+        },
+        { 
+            question: "The 17 global goals established by the United Nations to address challenges like poverty, inequality, and climate change are the:", 
+            a: "Vision 2020 Goals", 
+            b: "Sustainable Development Goals (SDGs)", 
+            c: "National Development Plans", 
+            d: "Structural Adjustment Programs", 
+            correct: "b" 
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        ];
+        
+
+    function shuffle(array) {
+      let currentIndex = array.length, randomIndex;
+      while (currentIndex !== 0) {
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+        [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+      }
+      return array;
+    }
+
+    let shuffledQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timeLeft = 3600;
+    let timerInterval;
+    let quizCompleted = false;
+
+    const quizContainer = document.getElementById('quiz');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultContainer = document.getElementById('result');
+    const timerDisplay = document.getElementById('timer');
+    const quizapp = document.getElementById('quiz-app');
+    const restartBtn = document.getElementById('restartBtn');
+    const goback = document.getElementById('go-back');
+
+    function saveState() {
+      const state = {
+        shuffledOrder: shuffledQuestions.map(q => q.question),
+        currentQuestionIndex,
+        userAnswers,
+        timeLeft,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      try {
+        const state = JSON.parse(saved);
+        const restored = state.shuffledOrder.map(qText => quizData.find(q => q.question === qText)).filter(Boolean);
+        if (restored.length !== quizData.length) return null;
+        return {
+          shuffledQuestions: restored,
+          currentQuestionIndex: state.currentQuestionIndex,
+          userAnswers: state.userAnswers,
+          timeLeft: state.timeLeft,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function clearState() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function loadQuestion(index) {
+      const q = shuffledQuestions[index];
+      const savedAnswer = userAnswers[q.question] || '';
+      quizContainer.innerHTML = `
+        <h2 class="question">${q.question}</h2>
+        <div class="senior-options">
+            <div class="inner-select">
+        <label>(A)<input type="radio" name="answer" value="a" ${savedAnswer === 'a' ? 'checked' : ''}> ${q.a}</label><br>
+        <label>(B)<input type="radio" name="answer" value="b" ${savedAnswer === 'b' ? 'checked' : ''}> ${q.b}</label><br>
+        <label>(C)<input type="radio" name="answer" value="c" ${savedAnswer === 'c' ? 'checked' : ''}> ${q.c}</label>
+            </div>
+         </div>
+        `;
+      document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener('change', e => {
+          userAnswers[q.question] = e.target.value;
+          saveState();
+        });
+      });
+
+      prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+      nextBtn.style.display = index === shuffledQuestions.length - 1 ? 'none' : 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+        saveState();
+      }
+    }
+
+    function submitQuiz() {
+      quizCompleted = true; 
+      clearInterval(timerInterval);
+      let score = 0;
+      for (let q of shuffledQuestions) {
+        if (userAnswers[q.question] === q.correct) score++;
+      }
+
+      clearState();
+
+      quizContainer.style.display = 'none';
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      submitBtn.style.display = 'none';
+      timerDisplay.style.display = 'none';
+
+      resultContainer.style.display = 'block';
+      resultContainer.innerHTML = `<div class="yourScore"><b class="youresult"> result </b> &nbsp; &nbsp;= <span class="fraction"><span class="numerator"> <b class="quizn">${score}</b></span><span class="denominator"><b class="quizn">${quizData.length}</b></span> </span></div>`;
+
+      if (score >= 44 && score < 49 ) {
+        quizapp.innerHTML = '<div class="praise">“Fair attempt! You got Grade D. Your score is between 45 and 49.”</div>';
+      } else if (score >= 50 && score < 59) {
+        quizapp.innerHTML = '<div class="praise">“Good job! You got Grade C. Your score is between 50 and 59.”</div>';
+      } else if (score >= 60 && score < 69) {
+        quizapp.innerHTML = '<div class="praise">“Very good! You got Grade B. Your score is between 60 and 69.”</div>';
+       } else if (score >= 70 ) {
+        quizapp.innerHTML = '<div class="praise">“Excellent! You got Grade A. Your score is between 70 and 100.”</div>';
+      } else {
+        quizapp.innerHTML = '<div class="praise">“Do not give up. Practice more and you will do better next time.”</div>';
+      }
+
+      restartBtn.classList.add('my-result');
+      createAnswerToggle();
+    }
+
+    restartBtn.addEventListener('click', () => {
+      restartBtn.disabled = true;
+      restartBtn.textContent = 'Restarting now...';
+      clearState();
+      setTimeout(() => location.reload(), 1000);
+    });
+   
+    
+    goback.addEventListener('click', () => {
+      goback.disabled = true;
+      clearInterval(timerInterval);
+      clearState();
+      setTimeout(() => location.reload(), 500);
+    });
+
+
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        saveState();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Time is up! The test will be submitted.');
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function createAnswerToggle() {
+      const toggleBtn = document.createElement("button");
+      toggleBtn.textContent = "See the correct answers  👈click here ";
+      toggleBtn.id = "showAnswersBtn";
+      toggleBtn.style.display = "block";
+      toggleBtn.style.marginTop = "10px";
+
+      toggleBtn.classList.add('tg-btn');
+      
+
+      let shown = false;
+      const answerContainer = document.createElement("div");
+      answerContainer.id = "answerList";
+      answerContainer.style.display = "none";
+      answerContainer.style.marginTop = "10px";
+      answerContainer.style.textAlign = "left";
+      answerContainer.classList.add('answer-box');
+
+      toggleBtn.addEventListener("click", () => {
+        if (!shown) {
+          let html = ""; 
+          shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[q.question]) {
+             let userAnswer = userAnswers[q.question];
+                let feedback = "";
+
+                if (userAnswer === q.correct) {
+                feedback = `<span style="color:green;font-size: 18px; font-weight: 800;">You got the right answer </span>`;
+                } else {
+                feedback = `<span style="color:red;font-size: 18px; font-weight: 800;">You choose the wrong answer</span>`;
+                }
+
+                html += `<div class="my-self">
+                <span><b class="list3">Question &nbsp;</b></span>${idx + 1}. ${q.question}
+                <span><b class="list3">&nbsp; answer:&nbsp;</b></span><b>${q[q.correct]}</b>
+                <span>&nbsp;| ${feedback}</span>
+                </div>`;
+
+           
+           
+           
+            }
+          });  
+          if (html === "") {
+            html = `<div class="no-answer">You didn't answer any questions.</div>`;
+          }
+          answerContainer.innerHTML = html;
+          answerContainer.style.display = "block";
+          toggleBtn.textContent = "Hide the correct answers";
+          shown = true;
+        } else {
+          answerContainer.style.display = "none";
+          toggleBtn.textContent = "See the correct answers ";
+          shown = false;
+        }
+      });
+
+      restartBtn.insertAdjacentElement("afterend", toggleBtn);
+      toggleBtn.insertAdjacentElement("afterend", answerContainer);
+    }
+
+    const restored = loadState();
+    if (restored) {
+      shuffledQuestions = restored.shuffledQuestions;
+      currentQuestionIndex = restored.currentQuestionIndex;
+      userAnswers = restored.userAnswers;
+      timeLeft = restored.timeLeft;
+    } else {
+      shuffledQuestions = shuffle([...quizData]);
+      currentQuestionIndex = 0;
+      timeLeft = 3600;
+      saveState();
+    }
+
+    loadQuestion(currentQuestionIndex);
+    startTimer();
+  </script>
+    
+
+    
+    <script src="../../../../script2.js"></script>
+</body>
+</html>
