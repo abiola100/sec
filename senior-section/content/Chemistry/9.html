@@ -363,22 +363,104 @@
             <h3> Diagram: Mass to Mass Stoichiometric Calculation Path</h3>
             <p>This diagram illustrates the step-by-step pathway for calculating the mass of a product formed from a known mass of reactant using mole ratios:</p>
 
-            <pre>
-            [ MASS OF REACTANT (A) in grams ]
-                            |
-                            | Divide by Molar Mass of A (g mol⁻¹)
-                            v
-            [ MOLES OF REACTANT (A) ]
-                            |
-                            | Multiply by Mole Ratio from Balanced Equation
-                            | (Moles of B / Moles of A)
-                            v
-            [ MOLES OF PRODUCT (B) ]
-                            |
-                            | Multiply by Molar Mass of B (g mol⁻¹)
-                            v
-            [ MASS OF PRODUCT (B) in grams ]
-            </pre>
+            <div class="diagram">
+            <svg viewBox="0 0 820 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Board-style flowchart showing mass to mass stoichiometric calculation path from mass of reactant A to moles of A, mole ratio to moles of B, and molar mass to mass of product B">
+                <defs>
+                <linearGradient id="board-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+
+                <linearGradient id="step-reactant" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#dbeafe" />
+                </linearGradient>
+
+                <linearGradient id="step-mole" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e0f2fe" />
+                </linearGradient>
+
+                <linearGradient id="step-product" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#dcfce7" />
+                </linearGradient>
+
+                <filter id="card-shadow" x="-12%" y="-12%" width="128%" height="136%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.16" />
+                </filter>
+
+                <marker id="flow-arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+                </marker>
+
+                <style>
+                    .title-text { font: 700 13px system-ui, -apple-system, sans-serif; fill: #f8fafc; letter-spacing: 0.6px; }
+                    .node-text { font: 700 14px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .step-badge { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+                    .op-text { font: 600 13px system-ui, -apple-system, sans-serif; fill: #334155; }
+                    .op-sub { font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0369a1; }
+                </style>
+                </defs>
+
+                <!-- Framed board -->
+                <rect x="12" y="12" width="796" height="536" rx="14" fill="url(#board-surface)" stroke="#64748b" stroke-width="2.5" />
+                <rect x="170" y="24" width="480" height="30" rx="6" fill="#0f172a" />
+                <text class="title-text" x="410" y="44" text-anchor="middle">MASS TO MASS STOICHIOMETRIC CALCULATION PATH</text>
+
+                <!-- Step 1: Mass of Reactant (A) -->
+                <g filter="url(#card-shadow)">
+                <rect x="190" y="72" width="440" height="54" rx="10" fill="url(#step-reactant)" stroke="#2563eb" stroke-width="1.8" />
+                <rect x="204" y="85" width="28" height="28" rx="6" fill="#1d4ed8" />
+                <text class="step-badge" x="218" y="103" text-anchor="middle">1</text>
+                <text class="node-text" x="424" y="104" text-anchor="middle">MASS OF REACTANT (A) in grams</text>
+                </g>
+
+                <!-- Arrow 1 -> 2 -->
+                <line x1="410" y1="126" x2="410" y2="174" stroke="#0f172a" stroke-width="2.4" marker-end="url(#flow-arrow)" />
+                <rect x="426" y="138" width="248" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text class="op-text" x="436" y="154">Divide by Molar Mass of A (g mol⁻¹)</text>
+
+                <!-- Step 2: Moles of Reactant (A) -->
+                <g filter="url(#card-shadow)">
+                <rect x="190" y="182" width="440" height="54" rx="10" fill="url(#step-mole)" stroke="#0284c7" stroke-width="1.8" />
+                <rect x="204" y="195" width="28" height="28" rx="6" fill="#0369a1" />
+                <text class="step-badge" x="218" y="213" text-anchor="middle">2</text>
+                <text class="node-text" x="424" y="214" text-anchor="middle">MOLES OF REACTANT (A)</text>
+                </g>
+
+                <!-- Arrow 2 -> 3 -->
+                <line x1="410" y1="236" x2="410" y2="298" stroke="#0f172a" stroke-width="2.4" marker-end="url(#flow-arrow)" />
+                <rect x="426" y="246" width="346" height="42" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text class="op-text" x="436" y="263">Multiply by Mole Ratio from Balanced Equation</text>
+                <text class="op-sub" x="436" y="281">(Moles of B / Moles of A)</text>
+
+                <!-- Step 3: Moles of Product (B) -->
+                <g filter="url(#card-shadow)">
+                <rect x="190" y="306" width="440" height="54" rx="10" fill="url(#step-mole)" stroke="#0284c7" stroke-width="1.8" />
+                <rect x="204" y="319" width="28" height="28" rx="6" fill="#0369a1" />
+                <text class="step-badge" x="218" y="337" text-anchor="middle">3</text>
+                <text class="node-text" x="424" y="338" text-anchor="middle">MOLES OF PRODUCT (B)</text>
+                </g>
+
+                <!-- Arrow 3 -> 4 -->
+                <line x1="410" y1="360" x2="410" y2="408" stroke="#0f172a" stroke-width="2.4" marker-end="url(#flow-arrow)" />
+                <rect x="426" y="372" width="256" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text class="op-text" x="436" y="388">Multiply by Molar Mass of B (g mol⁻¹)</text>
+
+                <!-- Step 4: Mass of Product (B) -->
+                <g filter="url(#card-shadow)">
+                <rect x="190" y="416" width="440" height="54" rx="10" fill="url(#step-product)" stroke="#16a34a" stroke-width="1.8" />
+                <rect x="204" y="429" width="28" height="28" rx="6" fill="#15803d" />
+                <text class="step-badge" x="218" y="447" text-anchor="middle">4</text>
+                <text class="node-text" x="424" y="448" text-anchor="middle">MASS OF PRODUCT (B) in grams</text>
+                </g>
+
+                <!-- Bottom summary strip -->
+                <rect x="42" y="492" width="736" height="36" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+                <text class="op-text" x="410" y="515" text-anchor="middle">grams A  →  moles A  →  moles B  →  grams B</text>
+            </svg>
+            </div>
 
             <hr>
             <h3>3.1 Standard Definition of a Mole</h3>
@@ -1393,7 +1475,7 @@
             <h3>7.4  Diagram Graph of Precipitate Height against Volume of KI</h3>
 
             <div class="topic-image"  ><img src="../../../images/Precipitate-Height-against-Volume-of-KI.jpg" alt=""></div>
-            
+             
 
             <div class="data-points">
             <p><strong>Intersection Coordinates (Volume of KI Solution vs. Precipitate Height):</strong></p>

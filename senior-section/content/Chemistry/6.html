@@ -2178,14 +2178,83 @@
             For example, if hydrochloric acid is added gradually to sodium hydroxide solution, the acid and the alkali react with each other. At the point where they have reacted completely, the solution becomes <strong>neutral</strong>. At this stage, blue litmus paper no longer turns red, and red litmus paper no longer turns blue. Purple litmus indicates that the solution is neutral.
             </p>
 
-            <div class="diagram">
-            <strong>General Neutralization Reaction</strong>
-            <pre>
-                Acid  +  Alkali (Base)
-                      │
-                      ▼
-                Salt  +  Water
-            </pre>
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <p style="margin: 0 0 8px 0;"><strong>General Neutralization Reaction</strong></p>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 980 430" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background chemistry scheme showing Acid plus Alkali or Base reacting via proton transfer to form Salt plus Water">
+                <defs>
+                    <linearGradient id="acidCard" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="100%" stop-color="#fecdd3" />
+                    </linearGradient>
+                    <linearGradient id="baseCard" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="100%" stop-color="#c7d2fe" />
+                    </linearGradient>
+                    <linearGradient id="saltCard" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef3c7" />
+                    <stop offset="100%" stop-color="#fde68a" />
+                    </linearGradient>
+                    <linearGradient id="waterCard" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ccfbf1" />
+                    <stop offset="100%" stop-color="#99f6e4" />
+                    </linearGradient>
+                    <linearGradient id="neutralizeBridge" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d97706" />
+                    <stop offset="100%" stop-color="#0d9488" />
+                    </linearGradient>
+                    <filter id="cardShadowNR" x="-10%" y="-10%" width="124%" height="128%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14" />
+                    </filter>
+                    <marker id="downArrowNR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                    </marker>
+                </defs>
+
+                
+                <rect x="0" y="0" width="980" height="430" fill="#ffffff" />
+
+                
+                <g filter="url(#cardShadowNR)" transform="translate(106, 42)">
+                    <rect x="0" y="0" width="286" height="104" rx="16" fill="url(#acidCard)" stroke="#be123c" stroke-width="2.5" />
+                    <text x="143" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#881337">Acid</text>
+                    <text x="143" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#9f1239">Donates H⁺ ions</text>
+                </g>
+
+                <text x="490" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="800" fill="#334155">+</text>
+
+                
+                <g filter="url(#cardShadowNR)" transform="translate(588, 42)">
+                    <rect x="0" y="0" width="286" height="104" rx="16" fill="url(#baseCard)" stroke="#3730a3" stroke-width="2.5" />
+                    <text x="143" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1e1b4b">Alkali (Base)</text>
+                    <text x="143" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#3730a3">Accepts H⁺ / supplies OH⁻</text>
+                </g>
+
+                
+                <line x1="490" y1="156" x2="490" y2="236" stroke="url(#neutralizeBridge)" stroke-width="5.5" stroke-linecap="round" marker-end="url(#downArrowNR)" />
+                <rect x="514" y="180" width="174" height="34" rx="8" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.5" />
+                <text x="601" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#0f766e">Neutralization</text>
+
+                
+                <g filter="url(#cardShadowNR)" transform="translate(106, 266)">
+                    <rect x="0" y="0" width="286" height="104" rx="16" fill="url(#saltCard)" stroke="#b45309" stroke-width="2.5" />
+                    <text x="143" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#78350f">Salt</text>
+                    <text x="143" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#b45309">Cation + anion lattice</text>
+                </g>
+
+                <text x="490" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="800" fill="#334155">+</text>
+
+                
+                <g filter="url(#cardShadowNR)" transform="translate(588, 266)">
+                    <rect x="0" y="0" width="286" height="104" rx="16" fill="url(#waterCard)" stroke="#0f766e" stroke-width="2.5" />
+                    <text x="143" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#134e4a">Water</text>
+                    <text x="143" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">H⁺(aq) + OH⁻(aq) → H₂O(l)</text>
+                </g>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Crimson <strong>Acid</strong> and indigo <strong>Alkali (Base)</strong> react to yield amber <strong>Salt</strong> and teal <strong>Water</strong> on a plain white background.
+                </p>
+            </figure>
             </div>
 
             <p><strong>General equation:</strong></p>
@@ -2220,54 +2289,218 @@
             H⁺(aq) + OH⁻(aq) → H₂O(l)
             </p>
 
-            <div class="diagram">
-            <strong>Ionic Representation of Neutralization</strong>
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <p style="margin: 0 0 8px 0;"><strong>Ionic Representation of Neutralization</strong></p>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 980 500" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background ionic neutralization diagram showing hydrogen ion H plus and hydroxide ion OH minus combining to form water H2O">
+                <defs>
+                    <radialGradient id="protonOrb" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="55%" stop-color="#e11d48" />
+                    <stop offset="100%" stop-color="#881337" />
+                    </radialGradient>
+                    <radialGradient id="hydroxideOrb" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="55%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#1e1b4b" />
+                    </radialGradient>
+                    <linearGradient id="waterTileNR" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ccfbf1" />
+                    <stop offset="100%" stop-color="#99f6e4" />
+                    </linearGradient>
+                    <linearGradient id="combineGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d97706" />
+                    <stop offset="100%" stop-color="#0d9488" />
+                    </linearGradient>
+                    <filter id="ionShadowNR" x="-12%" y="-12%" width="128%" height="132%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.15" />
+                    </filter>
+                    <marker id="arrowIonNR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                    </marker>
+                    <marker id="arrowProtonNR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                    </marker>
+                    <marker id="arrowBaseNR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#3730a3" />
+                    </marker>
+                </defs>
 
-            <pre>
-            Hydrogen ion (H⁺)
-                    │
-                    ▼
-                H⁺  +  OH⁻
-                    ▲
-                    │
-            Hydroxide ion (OH⁻)
+                
+                <rect x="0" y="0" width="980" height="500" fill="#ffffff" />
 
-                    │
-                    ▼
+                
+                <g filter="url(#ionShadowNR)" transform="translate(86, 48)">
+                    <rect x="0" y="0" width="276" height="92" rx="14" fill="#fff1f2" stroke="#be123c" stroke-width="2.2" />
+                    <circle cx="52" cy="46" r="24" fill="url(#protonOrb)" stroke="#4c0519" stroke-width="1.6" />
+                    <text x="52" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff">H⁺</text>
+                    <text x="166" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#881337">Hydrogen ion</text>
+                    <text x="166" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#be123c">(H⁺)</text>
+                </g>
 
-                    H₂O
+                
+                <g filter="url(#ionShadowNR)" transform="translate(618, 48)">
+                    <rect x="0" y="0" width="276" height="92" rx="14" fill="#eef2ff" stroke="#3730a3" stroke-width="2.2" />
+                    <circle cx="52" cy="46" r="24" fill="url(#hydroxideOrb)" stroke="#1e1b4b" stroke-width="1.6" />
+                    <text x="52" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff">OH⁻</text>
+                    <text x="168" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#1e1b4b">Hydroxide ion</text>
+                    <text x="168" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#3730a3">(OH⁻)</text>
+                </g>
 
-                (Water formed)
-            </pre>
+                
+                <path d="M 224 140 L 224 188 L 414 218" fill="none" stroke="#be123c" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arrowProtonNR)" />
+                <path d="M 756 140 L 756 188 L 566 218" fill="none" stroke="#3730a3" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arrowBaseNR)" />
+
+                
+                <g transform="translate(342, 188)">
+                    <rect x="0" y="0" width="296" height="76" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                    <circle cx="78" cy="38" r="22" fill="url(#protonOrb)" stroke="#4c0519" stroke-width="1.5" />
+                    <text x="78" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#ffffff">H⁺</text>
+                    <text x="148" y="47" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#334155">+</text>
+                    <circle cx="218" cy="38" r="22" fill="url(#hydroxideOrb)" stroke="#1e1b4b" stroke-width="1.5" />
+                    <text x="218" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">OH⁻</text>
+                </g>
+
+                
+                <line x1="490" y1="264" x2="490" y2="322" stroke="url(#combineGrad)" stroke-width="5.2" stroke-linecap="round" marker-end="url(#arrowIonNR)" />
+                <rect x="514" y="276" width="166" height="32" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4" />
+                <text x="597" y="297" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#b45309">Proton transfer</text>
+
+                
+                <g filter="url(#ionShadowNR)" transform="translate(332, 332)">
+                    <rect x="0" y="0" width="316" height="118" rx="16" fill="url(#waterTileNR)" stroke="#0f766e" stroke-width="2.5" />
+                    <text x="158" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#134e4a">H₂O</text>
+                    <text x="158" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f766e">(Water formed)</text>
+                </g>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Crimson <strong>H⁺</strong> and indigo <strong>OH⁻</strong> combine into teal <strong>H₂O</strong>, capturing the net ionic reaction of neutralization on a clean white canvas.
+                </p>
+            </figure>
             </div>
 
             <p>
             During neutralization, the <strong>hydrogen ions (H⁺)</strong> supplied by the acid combine with the <strong>hydroxide ions (OH⁻)</strong> supplied by the alkali to produce water. The remaining positive and negative ions combine to form a salt.
             </p>
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <p style="margin: 0 0 8px 0;"><strong>Formation of Salt During Neutralization</strong></p>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background diagram showing hydrochloric acid HCl and sodium hydroxide NaOH dissociating into H plus, Cl minus, Na plus, and OH minus ions, then forming water H2O and sodium chloride NaCl">
+                <defs>
+                    <linearGradient id="hclBox" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="100%" stop-color="#fecdd3" />
+                    </linearGradient>
+                    <linearGradient id="naohBox" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="100%" stop-color="#c7d2fe" />
+                    </linearGradient>
+                    <radialGradient id="ionH" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="55%" stop-color="#e11d48" />
+                    <stop offset="100%" stop-color="#881337" />
+                    </radialGradient>
+                    <radialGradient id="ionCl" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#dcfce7" />
+                    <stop offset="55%" stop-color="#16a34a" />
+                    <stop offset="100%" stop-color="#14532d" />
+                    </radialGradient>
+                    <radialGradient id="ionNa" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#fef3c7" />
+                    <stop offset="55%" stop-color="#d97706" />
+                    <stop offset="100%" stop-color="#78350f" />
+                    </radialGradient>
+                    <radialGradient id="ionOH" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="55%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#1e1b4b" />
+                    </radialGradient>
+                    <linearGradient id="waterResult" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ccfbf1" />
+                    <stop offset="100%" stop-color="#99f6e4" />
+                    </linearGradient>
+                    <linearGradient id="saltResult" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef3c7" />
+                    <stop offset="100%" stop-color="#fde68a" />
+                    </linearGradient>
+                    <filter id="cardShadowFS" x="-10%" y="-10%" width="124%" height="128%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.14" />
+                    </filter>
+                    <marker id="arrowAcidFS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                    </marker>
+                    <marker id="arrowBaseFS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#3730a3" />
+                    </marker>
+                    <marker id="arrowPairFS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                    </marker>
+                </defs>
 
-            <div class="diagram">
-            <strong>Formation of Salt During Neutralization</strong>
+                
+                <rect x="0" y="0" width="1000" height="540" fill="#ffffff" />
 
-            <pre>
-            Hydrochloric acid         Sodium hydroxide
+                
+                <g filter="url(#cardShadowFS)" transform="translate(56, 48)">
+                    <rect x="0" y="0" width="234" height="84" rx="14" fill="url(#hclBox)" stroke="#be123c" stroke-width="2.2" />
+                    <text x="117" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#881337">Hydrochloric acid</text>
+                    <text x="117" y="62" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="800" fill="#be123c">HCl</text>
+                </g>
 
-            HCl  ───────────────┐
-                                │
-                                ▼
-                        H⁺      Cl⁻
+                
+                <g filter="url(#cardShadowFS)" transform="translate(56, 206)">
+                    <rect x="0" y="0" width="234" height="84" rx="14" fill="url(#naohBox)" stroke="#3730a3" stroke-width="2.2" />
+                    <text x="117" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#1e1b4b">Sodium hydroxide</text>
+                    <text x="117" y="62" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="800" fill="#3730a3">NaOH</text>
+                </g>
 
-                        Na⁺     OH⁻
-                                ▲
-                                │
-            NaOH ───────────────┘
+                
+                <path d="M 290 90 L 386 90 L 386 126" fill="none" stroke="#be123c" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrowAcidFS)" />
+                <path d="M 290 248 L 386 248 L 386 218" fill="none" stroke="#3730a3" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrowBaseFS)" />
 
+                
+                <rect x="342" y="128" width="298" height="156" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
 
-            H⁺ + OH⁻  →  H₂O
+                <g transform="translate(422, 172)">
+                    <circle cx="0" cy="0" r="28" fill="url(#ionH)" stroke="#4c0519" stroke-width="1.8" />
+                    <text x="0" y="6" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff">H⁺</text>
+                </g>
+                <g transform="translate(560, 172)">
+                    <circle cx="0" cy="0" r="28" fill="url(#ionCl)" stroke="#14532d" stroke-width="1.8" />
+                    <text x="0" y="6" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff">Cl⁻</text>
+                </g>
+                <g transform="translate(422, 240)">
+                    <circle cx="0" cy="0" r="28" fill="url(#ionNa)" stroke="#78350f" stroke-width="1.8" />
+                    <text x="0" y="6" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Na⁺</text>
+                </g>
+                <g transform="translate(560, 240)">
+                    <circle cx="0" cy="0" r="28" fill="url(#ionOH)" stroke="#1e1b4b" stroke-width="1.8" />
+                    <text x="0" y="6" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#ffffff">OH⁻</text>
+                </g>
 
-            Na⁺ + Cl⁻ → NaCl
-            </pre>
+                
+                <path d="M 422 284 L 422 362 L 690 362" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arrowPairFS)" />
+                <path d="M 560 284 L 560 456 L 690 456" fill="none" stroke="#b45309" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arrowPairFS)" />
+
+                
+                <g filter="url(#cardShadowFS)" transform="translate(698, 320)">
+                    <rect x="0" y="0" width="246" height="78" rx="14" fill="url(#waterResult)" stroke="#0f766e" stroke-width="2.2" />
+                    <text x="123" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#134e4a">H⁺ + OH⁻ → H₂O</text>
+                    <text x="123" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">Neutral water</text>
+                </g>
+
+                
+                <g filter="url(#cardShadowFS)" transform="translate(698, 418)">
+                    <rect x="0" y="0" width="246" height="78" rx="14" fill="url(#saltResult)" stroke="#b45309" stroke-width="2.2" />
+                    <text x="123" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#78350f">Na⁺ + Cl⁻ → NaCl</text>
+                    <text x="123" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#b45309">Sodium chloride salt</text>
+                </g>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Dissociated ions from <strong>HCl</strong> and <strong>NaOH</strong> pair up on a plain white background: <strong>H⁺</strong> and <strong>OH⁻</strong> yield teal <strong>H₂O</strong>, while <strong>Na⁺</strong> and <strong>Cl⁻</strong> yield amber <strong>NaCl</strong>.
+                </p>
+            </figure>
             </div>
-
             <hr>
 
             <h3>8.1.1 Definition of a Base</h3>
@@ -2305,17 +2538,113 @@
             The bond formed between H⁺ and the water molecule is called a <strong>coordinate (dative covalent) bond</strong>.
             </p>
 
-            <div class="diagram">
-            <strong>Formation of the Oxonium Ion</strong>
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <p style="margin: 0 0 8px 0;"><strong>Formation of the Oxonium Ion</strong></p>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 980 480" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background chemistry diagram showing a hydrogen ion H plus combining with a water molecule H2O via coordinate bonding to form the oxonium or hydronium ion H3O plus">
+                <defs>
+                    <radialGradient id="protonSphere301" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="55%" stop-color="#e11d48" />
+                    <stop offset="100%" stop-color="#881337" />
+                    </radialGradient>
+                    <radialGradient id="hSphere301" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="55%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#0369a1" />
+                    </radialGradient>
+                    <radialGradient id="oSphere301" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#fecdd3" />
+                    <stop offset="55%" stop-color="#ef4444" />
+                    <stop offset="100%" stop-color="#991b1b" />
+                    </radialGradient>
+                    <linearGradient id="bondAlloy301" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#475569" />
+                    <stop offset="50%" stop-color="#cbd5e1" />
+                    <stop offset="100%" stop-color="#334155" />
+                    </linearGradient>
+                    <linearGradient id="dativeArrow301" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d97706" />
+                    <stop offset="100%" stop-color="#0d9488" />
+                    </linearGradient>
+                    <linearGradient id="oxoniumHalo" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fffbeb" />
+                    <stop offset="100%" stop-color="#fef3c7" />
+                    </linearGradient>
+                    <filter id="cardShadow301" x="-10%" y="-10%" width="124%" height="128%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.14" />
+                    </filter>
+                    <marker id="downArrow301" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                    </marker>
+                    <marker id="dativeTip301" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+                    </marker>
+                </defs>
 
-            <pre>
-                   H⁺   +   H₂O
-                        │
-                        ▼
-                        H₃O⁺
+                
+                <rect x="0" y="0" width="980" height="480" fill="#ffffff" />
 
-                Oxonium (Hydronium) Ion
-            </pre>
+                
+                <g filter="url(#cardShadow301)" transform="translate(150, 44)">
+                    <rect x="0" y="0" width="248" height="126" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="2.2" />
+                    <circle cx="124" cy="54" r="32" fill="url(#protonSphere301)" stroke="#4c0519" stroke-width="2" />
+                    <text x="124" y="61" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#ffffff">H⁺</text>
+                    <text x="124" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#881337">Hydrogen ion (proton)</text>
+                </g>
+
+                <text x="490" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="800" fill="#334155">+</text>
+
+                
+                <g filter="url(#cardShadow301)" transform="translate(582, 44)">
+                    <rect x="0" y="0" width="248" height="126" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2" />
+                    
+                    <line x1="78" y1="68" x2="124" y2="46" stroke="url(#bondAlloy301)" stroke-width="6.5" stroke-linecap="round" />
+                    <line x1="170" y1="68" x2="124" y2="46" stroke="url(#bondAlloy301)" stroke-width="6.5" stroke-linecap="round" />
+                    <circle cx="76" cy="70" r="19" fill="url(#hSphere301)" stroke="#0f172a" stroke-width="1.8" />
+                    <circle cx="124" cy="46" r="25" fill="url(#oSphere301)" stroke="#450a0a" stroke-width="1.8" />
+                    <circle cx="172" cy="70" r="19" fill="url(#hSphere301)" stroke="#0f172a" stroke-width="1.8" />
+                    
+                    <circle cx="116" cy="20" r="3.4" fill="#d97706" />
+                    <circle cx="132" cy="20" r="3.4" fill="#d97706" />
+                    <text x="76" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a">H</text>
+                    <text x="124" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#ffffff">O</text>
+                    <text x="172" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a">H</text>
+                    <text x="124" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f766e">H₂O (lone pair)</text>
+                </g>
+
+                
+                <line x1="490" y1="178" x2="490" y2="246" stroke="url(#dativeArrow301)" stroke-width="5.2" stroke-linecap="round" marker-end="url(#downArrow301)" />
+                <rect x="514" y="192" width="212" height="34" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+                <text x="620" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#b45309">Dative (coordinate) bond</text>
+
+                
+                <g filter="url(#cardShadow301)" transform="translate(270, 256)">
+                    <rect x="0" y="0" width="440" height="186" rx="18" fill="url(#oxoniumHalo)" stroke="#d97706" stroke-width="2.4" />
+
+                    
+                    <line x1="158" y1="92" x2="220" y2="66" stroke="url(#bondAlloy301)" stroke-width="6.5" stroke-linecap="round" />
+                    <line x1="282" y1="92" x2="220" y2="66" stroke="url(#bondAlloy301)" stroke-width="6.5" stroke-linecap="round" />
+                    <line x1="220" y1="24" x2="220" y2="62" stroke="#b45309" stroke-width="4.5" stroke-linecap="round" marker-end="url(#dativeTip301)" />
+
+                    <circle cx="154" cy="94" r="20" fill="url(#hSphere301)" stroke="#0f172a" stroke-width="1.8" />
+                    <circle cx="286" cy="94" r="20" fill="url(#hSphere301)" stroke="#0f172a" stroke-width="1.8" />
+                    <circle cx="220" cy="18" r="16" fill="url(#protonSphere301)" stroke="#4c0519" stroke-width="1.6" />
+                    <circle cx="220" cy="66" r="26" fill="url(#oSphere301)" stroke="#450a0a" stroke-width="2" />
+
+                    <text x="154" y="99" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">H</text>
+                    <text x="286" y="99" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">H</text>
+                    <text x="220" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff">H</text>
+                    <text x="220" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">O</text>
+
+                    <text x="220" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="800" fill="#78350f">H₃O⁺</text>
+                    <text x="220" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#b45309">Oxonium (Hydronium) Ion</text>
+                </g>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Crimson <strong>H⁺</strong> accepts a lone pair from teal-and-red <strong>H₂O</strong> via a coordinate bond, producing the amber-framed <strong>H₃O⁺</strong> ion on a plain white background.
+                </p>
+            </figure>
             </div>
 
             <p>
@@ -2387,21 +2716,139 @@
             H₂SO₄(aq) + 2NaOH(aq) → Na₂SO₄(aq) + 2H₂O(l)
             </p>
 
-            <div class="diagram">
-            <strong>Examples of Neutralization</strong>
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <p style="margin: 0 0 8px 0;"><strong>Examples of Neutralization</strong></p>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 1040 520" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background diagram showing two neutralization examples: Hydrochloric Acid plus Potassium Hydroxide yielding Potassium Chloride plus Water, and Tetraoxosulphate(VI) Acid plus Sodium Hydroxide yielding Sodium Tetraoxosulphate(VI) plus Water">
+                <defs>
+                    <linearGradient id="acidBoxEx" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="100%" stop-color="#fecdd3" />
+                    </linearGradient>
+                    <linearGradient id="baseBoxEx" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="100%" stop-color="#c7d2fe" />
+                    </linearGradient>
+                    <linearGradient id="saltBoxEx" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef3c7" />
+                    <stop offset="100%" stop-color="#fde68a" />
+                    </linearGradient>
+                    <linearGradient id="waterBoxEx" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ccfbf1" />
+                    <stop offset="100%" stop-color="#99f6e4" />
+                    </linearGradient>
+                    <linearGradient id="arrowEx1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#e11d48" />
+                    <stop offset="100%" stop-color="#0d9488" />
+                    </linearGradient>
+                    <linearGradient id="arrowEx2" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#d97706" />
+                    <stop offset="100%" stop-color="#0f766e" />
+                    </linearGradient>
+                    <filter id="cardShadowEx" x="-10%" y="-10%" width="124%" height="128%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.13" />
+                    </filter>
+                    <marker id="tipEx1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+                    </marker>
+                    <marker id="tipEx2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                    </marker>
+                </defs>
 
-            <pre>
-            Hydrochloric Acid + Potassium Hydroxide
-                    │
-                    ▼
-            Potassium Chloride + Water
+                
+                <rect x="0" y="0" width="1040" height="520" fill="#ffffff" />
 
+                
+                <g transform="translate(34, 28)">
+                    <rect x="0" y="0" width="972" height="214" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.8" />
+                    <text x="26" y="34" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#475569">Example 1 · HCl + KOH → KCl + H₂O</text>
 
-            Tetraoxosulphate(VI) Acid + Sodium Hydroxide
-                            │
-                            ▼
-            Sodium Tetraoxosulphate(VI) + Water
-            </pre>
+                    
+                    <g filter="url(#cardShadowEx)" transform="translate(26, 56)">
+                    <rect x="0" y="0" width="232" height="84" rx="13" fill="url(#acidBoxEx)" stroke="#be123c" stroke-width="2.2" />
+                    <text x="116" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#881337">Hydrochloric Acid</text>
+                    <text x="116" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#be123c">HCl(aq)</text>
+                    </g>
+
+                    <text x="281" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#334155">+</text>
+
+                    
+                    <g filter="url(#cardShadowEx)" transform="translate(304, 56)">
+                    <rect x="0" y="0" width="236" height="84" rx="13" fill="url(#baseBoxEx)" stroke="#3730a3" stroke-width="2.2" />
+                    <text x="118" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#1e1b4b">Potassium Hydroxide</text>
+                    <text x="118" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3730a3">KOH(aq)</text>
+                    </g>
+
+                    
+                    <line x1="556" y1="98" x2="628" y2="98" stroke="url(#arrowEx1)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#tipEx1)" />
+
+                    
+                    <g filter="url(#cardShadowEx)" transform="translate(646, 56)">
+                    <rect x="0" y="0" width="194" height="84" rx="13" fill="url(#saltBoxEx)" stroke="#b45309" stroke-width="2.2" />
+                    <text x="97" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#78350f">Potassium Chloride</text>
+                    <text x="97" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#b45309">KCl(aq)</text>
+                    </g>
+
+                    <text x="854" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#334155">+</text>
+
+                    
+                    <g filter="url(#cardShadowEx)" transform="translate(868, 56)">
+                    <rect x="0" y="0" width="84" height="84" rx="13" fill="url(#waterBoxEx)" stroke="#0f766e" stroke-width="2.2" />
+                    <text x="42" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#134e4a">Water</text>
+                    <text x="42" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">H₂O(l)</text>
+                    </g>
+
+                    <text x="486" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#64748b">Monobasic acid + alkali → chloride salt + water</text>
+                </g>
+
+                
+                <g transform="translate(34, 272)">
+                    <rect x="0" y="0" width="972" height="214" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.8" />
+                    <text x="26" y="34" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#475569">Example 2 · H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</text>
+
+                    
+                    <g filter="url(#cardShadowEx)" transform="translate(26, 56)">
+                    <rect x="0" y="0" width="246" height="84" rx="13" fill="url(#acidBoxEx)" stroke="#be123c" stroke-width="2.2" />
+                    <text x="123" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#881337">Tetraoxosulphate(VI) Acid</text>
+                    <text x="123" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#be123c">H₂SO₄(aq)</text>
+                    </g>
+
+                    <text x="295" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#334155">+</text>
+
+                    
+                    <g filter="url(#cardShadowEx)" transform="translate(318, 56)">
+                    <rect x="0" y="0" width="222" height="84" rx="13" fill="url(#baseBoxEx)" stroke="#3730a3" stroke-width="2.2" />
+                    <text x="111" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#1e1b4b">Sodium Hydroxide</text>
+                    <text x="111" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3730a3">NaOH(aq)</text>
+                    </g>
+
+                    
+                    <line x1="556" y1="98" x2="624" y2="98" stroke="url(#arrowEx2)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#tipEx2)" />
+
+                    
+                    <g filter="url(#cardShadowEx)" transform="translate(642, 56)">
+                    <rect x="0" y="0" width="204" height="84" rx="13" fill="url(#saltBoxEx)" stroke="#b45309" stroke-width="2.2" />
+                    <text x="102" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.2" font-weight="800" fill="#78350f">Sodium Tetraoxosulphate(VI)</text>
+                    <text x="102" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#b45309">Na₂SO₄(aq)</text>
+                    </g>
+
+                    <text x="858" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#334155">+</text>
+
+                    
+                    <g filter="url(#cardShadowEx)" transform="translate(872, 56)">
+                    <rect x="0" y="0" width="80" height="84" rx="13" fill="url(#waterBoxEx)" stroke="#0f766e" stroke-width="2.2" />
+                    <text x="40" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#134e4a">Water</text>
+                    <text x="40" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">H₂O(l)</text>
+                    </g>
+
+                    <text x="486" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#64748b">Dibasic acid + alkali → tetraoxosulphate(VI) salt + water</text>
+                </g>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Both examples follow the same color grammar on a plain white background: crimson <strong>acids</strong>, indigo <strong>alkalis</strong>, amber <strong>salts</strong>, and teal <strong>water</strong>.
+                </p>
+            </figure>
             </div>
 
             <hr>
@@ -2444,24 +2891,93 @@
             2H₃O⁺(aq) + 2OH⁻(aq) → 4H₂O(l)
             </p>
 
-            <div class="diagram">
-            <strong>Formation of Water During Neutralization</strong>
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <p style="margin: 0 0 8px 0;"><strong>Formation of Water During Neutralization</strong></p>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 980 480" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background diagram showing oxonium ion H3O plus from an acid and hydroxide ion OH minus from an alkali combining to form water H2O, with salt formed from the remaining ions">
+                <defs>
+                    <linearGradient id="acidTagFW" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="100%" stop-color="#fecdd3" />
+                    </linearGradient>
+                    <linearGradient id="alkaliTagFW" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="100%" stop-color="#c7d2fe" />
+                    </linearGradient>
+                    <radialGradient id="oxoniumOrbFW" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="55%" stop-color="#e11d48" />
+                    <stop offset="100%" stop-color="#881337" />
+                    </radialGradient>
+                    <radialGradient id="hydroxideOrbFW" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="55%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#1e1b4b" />
+                    </radialGradient>
+                    <linearGradient id="waterBoxFW" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ccfbf1" />
+                    <stop offset="100%" stop-color="#99f6e4" />
+                    </linearGradient>
+                    <linearGradient id="mergeWarmFW" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e11d48" />
+                    <stop offset="100%" stop-color="#0d9488" />
+                    </linearGradient>
+                    <linearGradient id="mergeCoolFW" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#0d9488" />
+                    </linearGradient>
+                    <filter id="cardShadowFW" x="-10%" y="-10%" width="124%" height="128%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.14" />
+                    </filter>
+                    <marker id="mergeTipFW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                    </marker>
+                </defs>
 
-            <pre>
-            Acid                      Alkali
+                
+                <rect x="0" y="0" width="980" height="480" fill="#ffffff" />
 
-                H₃O⁺   +   OH⁻
-                 \         /
-                  \       /
-                   \     /
-                    \   /
-                     \ /
-                      ▼
+                
+                <g filter="url(#cardShadowFW)" transform="translate(110, 32)">
+                    <rect x="0" y="0" width="276" height="126" rx="16" fill="url(#acidTagFW)" stroke="#be123c" stroke-width="2.2" />
+                    <text x="138" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#881337">Acid</text>
+                    <circle cx="138" cy="78" r="32" fill="url(#oxoniumOrbFW)" stroke="#4c0519" stroke-width="2" />
+                    <text x="138" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#ffffff">H₃O⁺</text>
+                </g>
 
-                Water (H₂O)
+                <text x="490" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="800" fill="#334155">+</text>
 
-            Salt is formed from the remaining ions.
-            </pre>
+                
+                <g filter="url(#cardShadowFW)" transform="translate(594, 32)">
+                    <rect x="0" y="0" width="276" height="126" rx="16" fill="url(#alkaliTagFW)" stroke="#3730a3" stroke-width="2.2" />
+                    <text x="138" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1e1b4b">Alkali</text>
+                    <circle cx="138" cy="78" r="32" fill="url(#hydroxideOrbFW)" stroke="#1e1b4b" stroke-width="2" />
+                    <text x="138" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#ffffff">OH⁻</text>
+                </g>
+
+                
+                <path d="M 248 158 L 474 266" fill="none" stroke="url(#mergeWarmFW)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#mergeTipFW)" />
+                <path d="M 732 158 L 506 266" fill="none" stroke="url(#mergeCoolFW)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#mergeTipFW)" />
+
+                
+                <rect x="526" y="198" width="176" height="32" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4" />
+                <text x="614" y="219" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#b45309">Proton transfer</text>
+
+                
+                <g filter="url(#cardShadowFW)" transform="translate(310, 276)">
+                    <rect x="0" y="0" width="360" height="94" rx="16" fill="url(#waterBoxFW)" stroke="#0f766e" stroke-width="2.4" />
+                    <text x="180" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#134e4a">Water (H₂O)</text>
+                    <text x="180" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">H₃O⁺ + OH⁻ → 2H₂O</text>
+                </g>
+
+                
+                <rect x="190" y="400" width="600" height="46" rx="11" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+                <text x="490" y="429" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#92400e">Salt is formed from the remaining ions.</text>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Crimson <strong>H₃O⁺</strong> from the acid and indigo <strong>OH⁻</strong> from the alkali merge into teal <strong>Water (H₂O)</strong>, leaving the spectator/counter ions to form the salt.
+                </p>
+            </figure>
             </div>
 
             <hr>
@@ -2496,24 +3012,106 @@
             2H₃O⁺(aq) + CO₃²⁻(aq) → 3H₂O(l) + CO₂(g)
             </p>
 
-            <div class="diagram">
-            <strong>Reaction Between an Acid and a Carbonate</strong>
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <p style="margin: 0 0 8px 0;"><strong>Reaction Between an Acid and a Carbonate</strong></p>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 980 520" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background chemistry diagram showing an acid reacting with a carbonate to produce salt, water, and rising carbon(IV) oxide CO2 gas bubbles">
+                <defs>
+                    <linearGradient id="acidPillAC" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="100%" stop-color="#fecdd3" />
+                    </linearGradient>
+                    <linearGradient id="carbPillAC" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="100%" stop-color="#c7d2fe" />
+                    </linearGradient>
+                    <linearGradient id="vesselGlassAC" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.85" />
+                    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.75" />
+                    </linearGradient>
+                    <linearGradient id="saltWaterPoolAC" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#99f6e4" stop-opacity="0.88" />
+                    <stop offset="65%" stop-color="#2dd4bf" stop-opacity="0.82" />
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75" />
+                    </linearGradient>
+                    <radialGradient id="bubbleCO2" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#fff7ed" />
+                    <stop offset="58%" stop-color="#fb923c" />
+                    <stop offset="100%" stop-color="#c2410c" />
+                    </radialGradient>
+                    <linearGradient id="rxnDownAC" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e11d48" />
+                    <stop offset="100%" stop-color="#0f766e" />
+                    </linearGradient>
+                    <filter id="cardShadowAC" x="-10%" y="-10%" width="124%" height="128%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.14" />
+                    </filter>
+                    <marker id="downArrowAC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                    </marker>
+                    <marker id="riseArrowAC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c" />
+                    </marker>
+                </defs>
 
-            <pre>
-               Acid + Carbonate
-                    │
-                    ▼
+                
+                <rect x="0" y="0" width="980" height="520" fill="#ffffff" />
 
-            ┌──────────────────┐
-            │     Salt         │
-            │     Water        │
-            │ Carbon(IV) Oxide │
-            └──────────────────┘
+                
+                <g filter="url(#cardShadowAC)" transform="translate(132, 34)">
+                    <rect x="0" y="0" width="276" height="84" rx="14" fill="url(#acidPillAC)" stroke="#be123c" stroke-width="2.2" />
+                    <text x="138" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#881337">Acid</text>
+                    <text x="138" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#be123c">Supplies H⁺(aq)</text>
+                </g>
 
-                  CO₂ gas
-                  bubbles
-                    ↑
-            </pre>
+                <text x="490" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#334155">+</text>
+
+                <g filter="url(#cardShadowAC)" transform="translate(572, 34)">
+                    <rect x="0" y="0" width="276" height="84" rx="14" fill="url(#carbPillAC)" stroke="#3730a3" stroke-width="2.2" />
+                    <text x="138" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#1e1b4b">Carbonate</text>
+                    <text x="138" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3730a3">CO₃²⁻ / HCO₃⁻</text>
+                </g>
+
+                
+                <line x1="490" y1="126" x2="490" y2="176" stroke="url(#rxnDownAC)" stroke-width="5" stroke-linecap="round" marker-end="url(#downArrowAC)" />
+
+                
+                <g filter="url(#cardShadowAC)" transform="translate(274, 186)">
+                    <rect x="0" y="0" width="432" height="232" rx="18" fill="url(#vesselGlassAC)" stroke="#334155" stroke-width="2.8" />
+                    <path d="M 4 114 Q 112 104 216 114 T 428 114 L 428 214 Q 428 228 414 228 L 18 228 Q 4 228 4 214 Z" fill="url(#saltWaterPoolAC)" />
+
+                    
+                    <rect x="74" y="130" width="284" height="30" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />
+                    <text x="216" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#78350f">Salt</text>
+
+                    <rect x="74" y="166" width="284" height="30" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4" />
+                    <text x="216" y="186" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#134e4a">Water</text>
+
+                    
+                    <circle cx="116" cy="84" r="9.5" fill="url(#bubbleCO2)" stroke="#9a3412" stroke-width="1.2" />
+                    <circle cx="158" cy="52" r="13" fill="url(#bubbleCO2)" stroke="#9a3412" stroke-width="1.2" />
+                    <circle cx="216" cy="36" r="10" fill="url(#bubbleCO2)" stroke="#9a3412" stroke-width="1.2" />
+                    <circle cx="274" cy="58" r="12.5" fill="url(#bubbleCO2)" stroke="#9a3412" stroke-width="1.2" />
+                    <circle cx="322" cy="86" r="9" fill="url(#bubbleCO2)" stroke="#9a3412" stroke-width="1.2" />
+
+                    <line x1="158" y1="36" x2="158" y2="16" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" marker-end="url(#riseArrowAC)" />
+                    <line x1="274" y1="42" x2="274" y2="18" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" marker-end="url(#riseArrowAC)" />
+                </g>
+
+                
+                <rect x="734" y="232" width="204" height="62" rx="11" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6" />
+                <text x="836" y="259" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#c2410c">Carbon(IV) Oxide</text>
+                <text x="836" y="281" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#9a3412">Effervescence (CO₂)</text>
+
+                
+                <line x1="490" y1="432" x2="490" y2="466" stroke="#c2410c" stroke-width="3.6" stroke-linecap="round" marker-end="url(#riseArrowAC)" />
+                <text x="490" y="492" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#c2410c">CO₂ gas bubbles ↑</text>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Crimson <strong>Acid</strong> and indigo <strong>Carbonate</strong> react in a clean glass vessel to yield amber <strong>Salt</strong>, teal <strong>Water</strong>, and rising orange-amber <strong>CO₂ gas bubbles</strong>.
+                </p>
+            </figure>
             </div>
 
            
@@ -2537,24 +3135,102 @@
             <li>Concentrated sodium hydroxide and potassium hydroxide are <strong>corrosive</strong> and can cause severe burns.</li>
             </ul>
 
-            <div class="diagram">
-            <strong>Some Properties of Alkalis</strong>
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <p style="margin: 0 0 8px 0;"><strong>Some Properties of Alkalis</strong></p>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 980 540" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background chemistry diagram listing four properties of alkalis: bitter taste, soapy feel, turning red litmus blue, and corrosiveness">
+                <defs>
+                    <linearGradient id="alkaliHubGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4f46e5" />
+                    <stop offset="55%" stop-color="#3730a3" />
+                    <stop offset="100%" stop-color="#1e1b4b" />
+                    </linearGradient>
+                    <linearGradient id="rowTasteGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#eef2ff" />
+                    <stop offset="100%" stop-color="#e0e7ff" />
+                    </linearGradient>
+                    <linearGradient id="rowSoapGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f0fdfa" />
+                    <stop offset="100%" stop-color="#ccfbf1" />
+                    </linearGradient>
+                    <linearGradient id="rowLitmusGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#eff6ff" />
+                    <stop offset="100%" stop-color="#dbeafe" />
+                    </linearGradient>
+                    <linearGradient id="rowCorrosiveGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#fff1f2" />
+                    <stop offset="100%" stop-color="#ffe4e6" />
+                    </linearGradient>
+                    <linearGradient id="litmusStripGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#e11d48" />
+                    <stop offset="48%" stop-color="#7c3aed" />
+                    <stop offset="100%" stop-color="#2563eb" />
+                    </linearGradient>
+                    <filter id="cardShadowALK" x="-10%" y="-10%" width="124%" height="128%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.14" />
+                    </filter>
+                </defs>
 
-            <pre>
-                    ALKALIS
+                
+                <rect x="0" y="0" width="980" height="540" fill="#ffffff" />
 
-                ┌──────────────┐
-                │ Bitter taste │
-                ├──────────────┤
-                │ Soapy feel   │
-                ├──────────────┤
-                │ Turn red     │
-                │ litmus blue  │
-                ├──────────────┤
-                │ Some are     │
-                │ corrosive    │
-                └──────────────┘
-            </pre>
+                
+                <g filter="url(#cardShadowALK)" transform="translate(56, 134)">
+                    <rect x="0" y="0" width="246" height="272" rx="20" fill="url(#alkaliHubGrad)" stroke="#1e1b4b" stroke-width="2.5" />
+                    <text x="123" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#ffffff">ALKALIS</text>
+                    <text x="123" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#c7d2fe">Soluble bases in water</text>
+                    <line x1="56" y1="162" x2="190" y2="162" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round" />
+                    <text x="123" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#e0e7ff">OH⁻(aq)</text>
+                    <text x="123" y="220" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#a5b4fc">Characteristic hydroxide ions</text>
+                </g>
+
+                
+                <path d="M 302 198 L 352 198 L 352 96 L 386 96" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" />
+                <path d="M 302 246 L 386 202" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" />
+                <path d="M 302 294 L 386 322" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" />
+                <path d="M 302 342 L 352 342 L 352 444 L 386 444" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round" />
+
+                
+                <g filter="url(#cardShadowALK)" transform="translate(386, 44)">
+                    <rect x="0" y="0" width="538" height="92" rx="14" fill="url(#rowTasteGrad)" stroke="#3730a3" stroke-width="2" />
+                    <circle cx="48" cy="46" r="22" fill="#3730a3" />
+                    <text x="48" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff">1</text>
+                    <text x="96" y="42" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#1e1b4b">Bitter taste</text>
+                    <text x="96" y="68" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#4338ca">Distinct sharp, non-sour flavor (never taste lab reagents)</text>
+                </g>
+
+                
+                <g filter="url(#cardShadowALK)" transform="translate(386, 156)">
+                    <rect x="0" y="0" width="538" height="92" rx="14" fill="url(#rowSoapGrad)" stroke="#0f766e" stroke-width="2" />
+                    <circle cx="48" cy="46" r="22" fill="#0f766e" />
+                    <text x="48" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff">2</text>
+                    <text x="96" y="42" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#134e4a">Soapy feel</text>
+                    <text x="96" y="68" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">Slippery sensation from reaction with surface oils</text>
+                </g>
+
+                
+                <g filter="url(#cardShadowALK)" transform="translate(386, 268)">
+                    <rect x="0" y="0" width="538" height="92" rx="14" fill="url(#rowLitmusGrad)" stroke="#1d4ed8" stroke-width="2" />
+                    <circle cx="48" cy="46" r="22" fill="#1d4ed8" />
+                    <text x="48" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff">3</text>
+                    <text x="96" y="42" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#1e3a8a">Turn red litmus blue</text>
+                    <rect x="96" y="56" width="164" height="16" rx="5" fill="url(#litmusStripGrad)" stroke="#1e293b" stroke-width="1.1" />
+                    <text x="274" y="69" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">Red → Blue indicator shift</text>
+                </g>
+
+                
+                <g filter="url(#cardShadowALK)" transform="translate(386, 380)">
+                    <rect x="0" y="0" width="538" height="92" rx="14" fill="url(#rowCorrosiveGrad)" stroke="#be123c" stroke-width="2" />
+                    <circle cx="48" cy="46" r="22" fill="#be123c" />
+                    <text x="48" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff">4</text>
+                    <text x="96" y="42" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#881337">Some are corrosive</text>
+                    <text x="96" y="68" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#be123c">Concentrated NaOH and KOH can burn skin and tissue</text>
+                </g>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Anchored by an indigo <strong>ALKALIS</strong> hub, the four property cards pair base-identity indigo, teal for soapy slip, a red-to-blue litmus gradient strip, and crimson for corrosiveness.
+                </p>
+            </figure>
             </div>
 
             <hr>
@@ -2586,19 +3262,90 @@
             CuO(s) + H₂SO₄(aq) → CuSO₄(aq) + H₂O(l)
             </p>
 
-            <div class="diagram">
-            <strong>Reaction of a Base with an Acid</strong>
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <p style="margin: 0 0 8px 0;"><strong>Reaction of a Base with an Acid</strong></p>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 980 500" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background reaction flow showing a Base combining with an Acid via neutralization to produce Salt plus Water">
+                <defs>
+                    <linearGradient id="baseCardBA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="100%" stop-color="#c7d2fe" />
+                    </linearGradient>
+                    <linearGradient id="acidCardBA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="100%" stop-color="#fecdd3" />
+                    </linearGradient>
+                    <linearGradient id="saltCardBA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef3c7" />
+                    <stop offset="100%" stop-color="#fde68a" />
+                    </linearGradient>
+                    <linearGradient id="waterCardBA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ccfbf1" />
+                    <stop offset="100%" stop-color="#99f6e4" />
+                    </linearGradient>
+                    <linearGradient id="flowBaseToAcid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3730a3" />
+                    <stop offset="100%" stop-color="#be123c" />
+                    </linearGradient>
+                    <linearGradient id="flowAcidToProd" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#be123c" />
+                    <stop offset="100%" stop-color="#0f766e" />
+                    </linearGradient>
+                    <filter id="cardShadowBA" x="-10%" y="-10%" width="124%" height="128%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.14" />
+                    </filter>
+                    <marker id="arrowBA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                    </marker>
+                    <marker id="arrowBA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                    </marker>
+                </defs>
 
-            <pre>
-                  Base
-                    │
-                    ▼
-                + Acid
-                    │
-                    ▼
+                
+                <rect x="0" y="0" width="980" height="500" fill="#ffffff" />
 
-            Salt + Water
-            </pre>
+                
+                <g filter="url(#cardShadowBA)" transform="translate(322, 34)">
+                    <rect x="0" y="0" width="336" height="84" rx="15" fill="url(#baseCardBA)" stroke="#3730a3" stroke-width="2.4" />
+                    <text x="168" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="800" fill="#1e1b4b">Base</text>
+                    <text x="168" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3730a3">Metal oxide or hydroxide</text>
+                </g>
+
+                
+                <line x1="490" y1="126" x2="490" y2="178" stroke="url(#flowBaseToAcid)" stroke-width="4.8" stroke-linecap="round" marker-end="url(#arrowBA1)" />
+
+                
+                <g filter="url(#cardShadowBA)" transform="translate(322, 188)">
+                    <rect x="0" y="0" width="336" height="84" rx="15" fill="url(#acidCardBA)" stroke="#be123c" stroke-width="2.4" />
+                    <text x="168" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="800" fill="#881337">+ Acid</text>
+                    <text x="168" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#be123c">Donates H⁺ ions</text>
+                </g>
+
+                
+                <line x1="490" y1="280" x2="490" y2="338" stroke="url(#flowAcidToProd)" stroke-width="4.8" stroke-linecap="round" marker-end="url(#arrowBA2)" />
+                <rect x="514" y="294" width="174" height="32" rx="8" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.4" />
+                <text x="601" y="315" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f766e">Neutralization</text>
+
+                
+                <g filter="url(#cardShadowBA)" transform="translate(154, 348)">
+                    <rect x="0" y="0" width="286" height="98" rx="15" fill="url(#saltCardBA)" stroke="#b45309" stroke-width="2.4" />
+                    <text x="143" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="800" fill="#78350f">Salt</text>
+                    <text x="143" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#b45309">Ionic compound</text>
+                </g>
+
+                <text x="490" y="407" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#334155">+</text>
+
+                <g filter="url(#cardShadowBA)" transform="translate(540, 348)">
+                    <rect x="0" y="0" width="286" height="98" rx="15" fill="url(#waterCardBA)" stroke="#0f766e" stroke-width="2.4" />
+                    <text x="143" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="800" fill="#134e4a">Water</text>
+                    <text x="143" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">H₂O(l)</text>
+                </g>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Indigo <strong>Base</strong> and crimson <strong>Acid</strong> react through neutralization on a plain white background to produce amber <strong>Salt</strong> and teal <strong>Water</strong>.
+                </p>
+            </figure>
             </div>
 
             <hr>
@@ -2764,23 +3511,123 @@
             <strong>more alkaline</strong>.
             </p>
 
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
             <h3>Diagram: The pH Scale</h3>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 1040 460" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background chemistry diagram of the pH scale from 0 to 14 showing strongly acidic crimson and amber values on the left, neutral emerald at 7, and strongly alkaline indigo and violet values on the right">
+                <defs>
+                    <linearGradient id="phSpectrum" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#be123c" />
+                    <stop offset="18%" stop-color="#e11d48" />
+                    <stop offset="34%" stop-color="#f59e0b" />
+                    <stop offset="47%" stop-color="#10b981" />
+                    <stop offset="53%" stop-color="#0d9488" />
+                    <stop offset="70%" stop-color="#2563eb" />
+                    <stop offset="86%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#312e81" />
+                    </linearGradient>
+                    <linearGradient id="acidTrendGrad" x1="1" y1="0" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#be123c" />
+                    </linearGradient>
+                    <linearGradient id="alkaliTrendGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#2563eb" />
+                    <stop offset="100%" stop-color="#312e81" />
+                    </linearGradient>
+                    <filter id="barShadowPH" x="-6%" y="-18%" width="112%" height="145%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16" />
+                    </filter>
+                    <marker id="acidArrowPH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                    </marker>
+                    <marker id="alkaliArrowPH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#312e81" />
+                    </marker>
+                </defs>
 
-            <pre>
-                            THE pH SCALE
+                
+                <rect x="0" y="0" width="1040" height="460" fill="#ffffff" />
 
-            Strongly                                 Strongly
-            Acidic                                   Alkaline
+                
+                <text x="520" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">THE pH SCALE</text>
 
-            0   1   2   3   4   5   6   7   8   9   10  11  12  13  14
-            |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-                            Acidic      Neutral        Alkaline
+                
+                <text x="114" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#881337">Strongly</text>
+                <text x="114" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#be123c">Acidic</text>
 
-            Increasing Acidity  ←──────────────────────────────────
+                <text x="520" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#047857">Neutral</text>
 
-            ──────────────────────────────────────────────────────→
-                                            Increasing Alkalinity
-            </pre>
+                <text x="926" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1e1b4b">Strongly</text>
+                <text x="926" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#3730a3">Alkaline</text>
+
+                
+                <g filter="url(#barShadowPH)">
+                    <rect x="64" y="122" width="912" height="62" rx="14" fill="url(#phSpectrum)" stroke="#1e293b" stroke-width="2.2" />
+                </g>
+
+                
+                <g stroke="#ffffff" stroke-width="2">
+                    <line x1="64" y1="122" x2="64" y2="184" />
+                    <line x1="129.1" y1="122" x2="129.1" y2="184" />
+                    <line x1="194.3" y1="122" x2="194.3" y2="184" />
+                    <line x1="259.4" y1="122" x2="259.4" y2="184" />
+                    <line x1="324.6" y1="122" x2="324.6" y2="184" />
+                    <line x1="389.7" y1="122" x2="389.7" y2="184" />
+                    <line x1="454.9" y1="122" x2="454.9" y2="184" />
+                    <line x1="520.0" y1="122" x2="520.0" y2="184" stroke-width="3.2" />
+                    <line x1="585.1" y1="122" x2="585.1" y2="184" />
+                    <line x1="650.3" y1="122" x2="650.3" y2="184" />
+                    <line x1="715.4" y1="122" x2="715.4" y2="184" />
+                    <line x1="780.6" y1="122" x2="780.6" y2="184" />
+                    <line x1="845.7" y1="122" x2="845.7" y2="184" />
+                    <line x1="910.9" y1="122" x2="910.9" y2="184" />
+                    <line x1="976" y1="122" x2="976" y2="184" />
+                </g>
+
+                
+                <g font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" text-anchor="middle">
+                    <text x="64" y="212" fill="#881337">0</text>
+                    <text x="129.1" y="212" fill="#9f1239">1</text>
+                    <text x="194.3" y="212" fill="#be123c">2</text>
+                    <text x="259.4" y="212" fill="#c2410c">3</text>
+                    <text x="324.6" y="212" fill="#b45309">4</text>
+                    <text x="389.7" y="212" fill="#d97706">5</text>
+                    <text x="454.9" y="212" fill="#0d9488">6</text>
+                    <text x="520.0" y="212" fill="#047857">7</text>
+                    <text x="585.1" y="212" fill="#0f766e">8</text>
+                    <text x="650.3" y="212" fill="#1d4ed8">9</text>
+                    <text x="715.4" y="212" fill="#2563eb">10</text>
+                    <text x="780.6" y="212" fill="#4338ca">11</text>
+                    <text x="845.7" y="212" fill="#3730a3">12</text>
+                    <text x="910.9" y="212" fill="#312e81">13</text>
+                    <text x="976" y="212" fill="#1e1b4b">14</text>
+                </g>
+
+                
+                <rect x="64" y="236" width="424" height="36" rx="9" fill="#fff1f2" stroke="#fda4af" stroke-width="1.4" />
+                <text x="276" y="259" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#9f1239">Acidic (pH &lt; 7)</text>
+
+                <rect x="498" y="236" width="44" height="36" rx="9" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+                <text x="520" y="259" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#047857">7</text>
+
+                <rect x="552" y="236" width="424" height="36" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.4" />
+                <text x="764" y="259" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#312e81">Alkaline (pH &gt; 7)</text>
+
+                
+                <line x1="490" y1="318" x2="68" y2="318" stroke="url(#acidTrendGrad)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#acidArrowPH)" />
+                <rect x="190" y="302" width="174" height="30" rx="8" fill="#ffffff" stroke="#fda4af" stroke-width="1.3" />
+                <text x="277" y="322" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#be123c">Increasing Acidity</text>
+
+                
+                <line x1="550" y1="380" x2="972" y2="380" stroke="url(#alkaliTrendGrad)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#alkaliArrowPH)" />
+                <rect x="668" y="364" width="192" height="30" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.3" />
+                <text x="764" y="384" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#312e81">Increasing Alkalinity</text>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Crimson-to-amber spans acidic solutions, emerald marks neutral <strong>pH 7</strong>, and blue-to-indigo tracks increasing alkalinity on a clean white background.
+                </p>
+            </figure>
+            </div>
 
             <h3>8.6.2 Hydrogen Ion Concentration</h3>
 
@@ -2862,24 +3709,114 @@
             <li>The value of K<sub>w</sub> remains constant.</li>
             </ul>
 
+            <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
             <h3>Diagram: Addition of an Acid</h3>
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+                <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain white background comparison showing ion concentrations before adding acid where H plus and OH minus both equal 1 times 10 to the power of minus 7 for a neutral solution, and after adding acid where H plus increases and OH minus decreases for an acidic solution">
+                <defs>
+                    <linearGradient id="neutralPanelAA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f0fdfa" />
+                    <stop offset="100%" stop-color="#ccfbf1" />
+                    </linearGradient>
+                    <linearGradient id="acidPanelAA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff1f2" />
+                    <stop offset="100%" stop-color="#ffe4e6" />
+                    </linearGradient>
+                    <linearGradient id="bridgeAcidAA" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#0d9488" />
+                    <stop offset="100%" stop-color="#be123c" />
+                    </linearGradient>
+                    <radialGradient id="hOrbAA" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#ffe4e6" />
+                    <stop offset="55%" stop-color="#e11d48" />
+                    <stop offset="100%" stop-color="#881337" />
+                    </radialGradient>
+                    <radialGradient id="ohOrbAA" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#e0e7ff" />
+                    <stop offset="55%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#1e1b4b" />
+                    </radialGradient>
+                    <filter id="cardShadowAA" x="-10%" y="-10%" width="124%" height="128%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14" />
+                    </filter>
+                    <marker id="bridgeArrowAA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                    </marker>
+                    <marker id="upArrowAA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                    </marker>
+                    <marker id="downArrowAA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#3730a3" />
+                    </marker>
+                </defs>
 
-            <pre>
-            Before adding acid
+                
+                <rect x="0" y="0" width="1000" height="500" fill="#ffffff" />
 
-            H+  = 1 × 10^-7
-            OH- = 1 × 10^-7
+                
+                <g filter="url(#cardShadowAA)" transform="translate(48, 36)">
+                    <rect x="0" y="0" width="388" height="428" rx="20" fill="url(#neutralPanelAA)" stroke="#0f766e" stroke-width="2.4" />
+                    <text x="194" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#134e4a">Before adding acid</text>
+                    <line x1="56" y1="70" x2="332" y2="70" stroke="#5eead4" stroke-width="1.8" />
 
-                    Neutral
+                    
+                    <rect x="38" y="96" width="312" height="82" rx="14" fill="#ffffff" stroke="#fda4af" stroke-width="1.8" />
+                    <circle cx="84" cy="137" r="24" fill="url(#hOrbAA)" stroke="#4c0519" stroke-width="1.6" />
+                    <text x="84" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">H⁺</text>
+                    <text x="228" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#881337">Hydrogen ion</text>
+                    <text x="228" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#be123c">H⁺ = 1 × 10⁻⁷</text>
 
+                    
+                    <rect x="38" y="198" width="312" height="82" rx="14" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.8" />
+                    <circle cx="84" cy="239" r="24" fill="url(#ohOrbAA)" stroke="#1e1b4b" stroke-width="1.6" />
+                    <text x="84" y="245" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff">OH⁻</text>
+                    <text x="228" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1e1b4b">Hydroxide ion</text>
+                    <text x="228" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#3730a3">OH⁻ = 1 × 10⁻⁷</text>
 
-            After adding acid
+                    
+                    <rect x="88" y="328" width="212" height="58" rx="14" fill="#0f766e" />
+                    <text x="194" y="365" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#ffffff">Neutral</text>
+                </g>
 
-            H+  ↑ increases
-            OH- ↓ decreases
+                
+                <g transform="translate(436, 178)">
+                    <line x1="12" y1="72" x2="116" y2="72" stroke="url(#bridgeAcidAA)" stroke-width="5.5" stroke-linecap="round" marker-end="url(#bridgeArrowAA)" />
+                    <rect x="14" y="22" width="100" height="36" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" />
+                    <text x="64" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#be123c">+ Acid</text>
+                </g>
 
-                    Acidic
-            </pre>
+                
+                <g filter="url(#cardShadowAA)" transform="translate(564, 36)">
+                    <rect x="0" y="0" width="388" height="428" rx="20" fill="url(#acidPanelAA)" stroke="#be123c" stroke-width="2.4" />
+                    <text x="194" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#881337">After adding acid</text>
+                    <line x1="56" y1="70" x2="332" y2="70" stroke="#fda4af" stroke-width="1.8" />
+
+                    
+                    <rect x="38" y="96" width="312" height="82" rx="14" fill="#ffffff" stroke="#fb7185" stroke-width="1.9" />
+                    <circle cx="84" cy="137" r="24" fill="url(#hOrbAA)" stroke="#4c0519" stroke-width="1.6" />
+                    <text x="84" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">H⁺</text>
+                    <text x="208" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#be123c">H⁺ ↑</text>
+                    <line x1="278" y1="154" x2="278" y2="118" stroke="#be123c" stroke-width="4" stroke-linecap="round" marker-end="url(#upArrowAA)" />
+                    <text x="314" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#9f1239">increases</text>
+
+                    
+                    <rect x="38" y="198" width="312" height="82" rx="14" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.9" />
+                    <circle cx="84" cy="239" r="24" fill="url(#ohOrbAA)" stroke="#1e1b4b" stroke-width="1.6" />
+                    <text x="84" y="245" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff">OH⁻</text>
+                    <text x="204" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#3730a3">OH⁻ ↓</text>
+                    <line x1="274" y1="222" x2="274" y2="258" stroke="#3730a3" stroke-width="4" stroke-linecap="round" marker-end="url(#downArrowAA)" />
+                    <text x="314" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#312e81">decreases</text>
+
+                    
+                    <rect x="88" y="328" width="212" height="58" rx="14" fill="#be123c" />
+                    <text x="194" y="365" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#ffffff">Acidic</text>
+                </g>
+                </svg>
+                <p style="margin-top: 6px; font-size: 0.9rem;">
+                Balanced teal <strong>Neutral</strong> concentrations (1 × 10⁻⁷) shift upon acid addition to crimson <strong>Acidic</strong> state: <strong>H⁺</strong> rises while <strong>OH⁻</strong> falls to preserve the ionic product.
+                </p>
+            </figure>
+            </div>
 
             <h3>8.6.6 Effect of Adding an Alkali</h3>
 
@@ -2895,22 +3832,49 @@
 
             <h3>Diagram: Addition of an Alkali</h3>
 
-            <pre>
-            Before adding alkali
-
-            H+  = 1 × 10^-7
-            OH- = 1 × 10^-7
-
-                    Neutral
 
 
-            After adding alkali
+            <div class="diagram">
+            <svg viewBox="0 0 760 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing addition of an alkali shifting a neutral solution to alkaline">
+                <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                </marker>
+                <style>
+                    .card { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 10; }
+                    .title { font: 700 15px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .mono { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+                    .badge-neutral { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.2; rx: 6; }
+                    .badge-alkaline { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; rx: 6; }
+                    .text-neutral { font: 700 13px system-ui, -apple-system, sans-serif; fill: #0369a1; }
+                    .text-alkaline { font: 700 13px system-ui, -apple-system, sans-serif; fill: #15803d; }
+                    .up { fill: #15803d; font: 700 14px system-ui, -apple-system, sans-serif; }
+                    .down { fill: #dc2626; font: 700 14px system-ui, -apple-system, sans-serif; }
+                </style>
+                </defs>
 
-            OH- ↑ increases
-            H+  ↓ decreases
+                <!-- Before adding alkali -->
+                <rect class="card" x="20" y="24" width="310" height="228" />
+                <text class="title" x="40" y="56">Before adding alkali</text>
+                <text class="mono" x="40" y="102">H+  = 1 × 10^-7</text>
+                <text class="mono" x="40" y="134">OH- = 1 × 10^-7</text>
+                <rect class="badge-neutral" x="115" y="176" width="120" height="34" />
+                <text class="text-neutral" x="175" y="198" text-anchor="middle">Neutral</text>
 
-                    Alkaline
-            </pre>
+                <!-- Transition arrow -->
+                <line x1="344" y1="138" x2="412" y2="138" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)" />
+
+                <!-- After adding alkali -->
+                <rect class="card" x="430" y="24" width="310" height="228" />
+                <text class="title" x="450" y="56">After adding alkali</text>
+                <text class="mono" x="450" y="102">OH-</text>
+                <text class="up" x="492" y="102">↑ increases</text>
+                <text class="mono" x="450" y="134">H+</text>
+                <text class="down" x="492" y="134">↓ decreases</text>
+                <rect class="badge-alkaline" x="525" y="176" width="120" height="34" />
+                <text class="text-alkaline" x="585" y="198" text-anchor="middle">Alkaline</text>
+            </svg>
+            </div>
 
             <h3>8.6.7 Relationship Between pH and Hydrogen Ion Concentration</h3>
 
@@ -3675,16 +4639,106 @@
 
             <h3>8.9.3 Universal Indicator Colour Chart</h3>
 
-            <pre>
-            Strong Acid                                         Strong Alkali
+            <div class="diagram">
+            <svg viewBox="0 0 820 215" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Universal Indicator Colour Chart from pH 0 to 14">
+                <defs>
+                <style>
+                    .label-bold { font: 700 14px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .ph-num { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+                    .swatch-text { font: 700 11px system-ui, -apple-system, sans-serif; }
+                    .neutral-text { font: 700 13px system-ui, -apple-system, sans-serif; fill: #15803d; }
+                </style>
+                </defs>
 
-            0    1    2    3    4    5    6    7    8    9   10   11   12   13   14
-            |----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-            Red  Orange Yellow Yellow Green Green Blue Blue Indigo Violet Purple
+                <!-- End labels -->
+                <text class="label-bold" x="20" y="28">Strong Acid</text>
+                <text class="label-bold" x="800" y="28" text-anchor="end">Strong Alkali</text>
 
-                                    Neutral
-                                    pH 7
-            </pre>
+                <!-- pH 0 to 14 scale + colour blocks -->
+                <!-- Each block is 50px wide, starting at x=35 (total 750px) -->
+                <g transform="translate(35, 48)">
+                <!-- 0: Red -->
+                <text class="ph-num" x="25" y="14" text-anchor="middle">0</text>
+                <rect x="0" y="24" width="50" height="62" fill="#dc2626" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="25" y="60" text-anchor="middle" fill="#ffffff">Red</text>
+
+                <!-- 1: Red-Orange -->
+                <text class="ph-num" x="75" y="14" text-anchor="middle">1</text>
+                <rect x="50" y="24" width="50" height="62" fill="#ea580c" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="75" y="60" text-anchor="middle" fill="#ffffff">Red</text>
+
+                <!-- 2: Orange -->
+                <text class="ph-num" x="125" y="14" text-anchor="middle">2</text>
+                <rect x="100" y="24" width="50" height="62" fill="#f97316" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="125" y="60" text-anchor="middle" fill="#0f172a">Orange</text>
+
+                <!-- 3: Orange-Yellow -->
+                <text class="ph-num" x="175" y="14" text-anchor="middle">3</text>
+                <rect x="150" y="24" width="50" height="62" fill="#fb923c" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="175" y="60" text-anchor="middle" fill="#0f172a">Orange</text>
+
+                <!-- 4: Yellow -->
+                <text class="ph-num" x="225" y="14" text-anchor="middle">4</text>
+                <rect x="200" y="24" width="50" height="62" fill="#facc15" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="225" y="60" text-anchor="middle" fill="#0f172a">Yellow</text>
+
+                <!-- 5: Yellow -->
+                <text class="ph-num" x="275" y="14" text-anchor="middle">5</text>
+                <rect x="250" y="24" width="50" height="62" fill="#fde047" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="275" y="60" text-anchor="middle" fill="#0f172a">Yellow</text>
+
+                <!-- 6: Yellow-Green -->
+                <text class="ph-num" x="325" y="14" text-anchor="middle">6</text>
+                <rect x="300" y="24" width="50" height="62" fill="#84cc16" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="325" y="60" text-anchor="middle" fill="#0f172a">Green</text>
+
+                <!-- 7: Green (Neutral) -->
+                <text class="ph-num" x="375" y="14" text-anchor="middle">7</text>
+                <rect x="350" y="24" width="50" height="62" fill="#22c55e" stroke="#0f172a" stroke-width="2" />
+                <text class="swatch-text" x="375" y="60" text-anchor="middle" fill="#0f172a">Green</text>
+
+                <!-- 8: Green-Blue -->
+                <text class="ph-num" x="425" y="14" text-anchor="middle">8</text>
+                <rect x="400" y="24" width="50" height="62" fill="#14b8a6" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="425" y="60" text-anchor="middle" fill="#0f172a">Green</text>
+
+                <!-- 9: Blue -->
+                <text class="ph-num" x="475" y="14" text-anchor="middle">9</text>
+                <rect x="450" y="24" width="50" height="62" fill="#0ea5e9" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="475" y="60" text-anchor="middle" fill="#ffffff">Blue</text>
+
+                <!-- 10: Blue -->
+                <text class="ph-num" x="525" y="14" text-anchor="middle">10</text>
+                <rect x="500" y="24" width="50" height="62" fill="#2563eb" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="525" y="60" text-anchor="middle" fill="#ffffff">Blue</text>
+
+                <!-- 11: Indigo -->
+                <text class="ph-num" x="575" y="14" text-anchor="middle">11</text>
+                <rect x="550" y="24" width="50" height="62" fill="#4f46e5" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="575" y="60" text-anchor="middle" fill="#ffffff">Indigo</text>
+
+                <!-- 12: Violet -->
+                <text class="ph-num" x="625" y="14" text-anchor="middle">12</text>
+                <rect x="600" y="24" width="50" height="62" fill="#7c3aed" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="625" y="60" text-anchor="middle" fill="#ffffff">Violet</text>
+
+                <!-- 13: Purple -->
+                <text class="ph-num" x="675" y="14" text-anchor="middle">13</text>
+                <rect x="650" y="24" width="50" height="62" fill="#6b21a8" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="675" y="60" text-anchor="middle" fill="#ffffff">Purple</text>
+
+                <!-- 14: Dark Purple -->
+                <text class="ph-num" x="725" y="14" text-anchor="middle">14</text>
+                <rect x="700" y="24" width="50" height="62" fill="#4c1d95" stroke="#334155" stroke-width="1" />
+                <text class="swatch-text" x="725" y="60" text-anchor="middle" fill="#ffffff">Purple</text>
+
+                <!-- Neutral pointer -->
+                <line x1="375" y1="86" x2="375" y2="104" stroke="#0f172a" stroke-width="2" />
+                <text class="neutral-text" x="375" y="121" text-anchor="middle">Neutral</text>
+                <text class="neutral-text" x="375" y="139" text-anchor="middle">pH 7</text>
+                </g>
+            </svg>
+            </div>
 
             <h3>8.9.4 Approximate pH of Some Common Substances</h3>
 
@@ -3788,46 +4842,124 @@
 
             <h3>8.10.2 Simple Titration Setup</h3>
 
-            <pre>
-                        Clamp
-                          │
-                    ┌─────────────┐
-                    │   Burette   │
-                    │   Acid      │
-                    └─────┬───────┘
-                          │
-                          ▼
-                     ______________
-                    /              \
-                   /  Conical Flask \
-                  / Base + Indicator \
-                  \                  /
-                   \________________/
+            <div class="diagram">
+            <svg viewBox="0 0 640 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simple titration setup showing clamp, burette with acid, conical flask with base and indicator, and white tile">
+                <defs>
+                <marker id="drop-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                </marker>
+                <style>
+                    .label { font: 600 14px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .sub { font: 500 13px system-ui, -apple-system, sans-serif; fill: #334155; }
+                    .glass { fill: #f8fafc; stroke: #334155; stroke-width: 2; }
+                    .acid { fill: #fef08a; stroke: #ca8a04; stroke-width: 1.2; }
+                    .base { fill: #bae6fd; stroke: #0284c7; stroke-width: 1.2; }
+                    .metal { fill: #64748b; stroke: #1e293b; stroke-width: 1.8; }
+                </style>
+                </defs>
 
-                       White Tile
-            ────────────────────────────────
-            </pre>
+                <!-- Retort stand rod & base -->
+                <rect x="135" y="32" width="12" height="340" rx="3" fill="#475569" />
+                <rect x="95" y="368" width="190" height="14" rx="4" fill="#334155" />
 
+                <!-- Clamp -->
+                <rect class="metal" x="147" y="76" width="104" height="14" rx="3" />
+                <rect class="metal" x="242" y="64" width="18" height="38" rx="3" />
+                <rect class="metal" x="380" y="64" width="18" height="38" rx="3" />
+                <line x1="251" y1="83" x2="389" y2="83" stroke="#1e293b" stroke-width="3" />
+                <text class="label" x="320" y="48" text-anchor="middle">Clamp</text>
+
+                <!-- Burette -->
+                <rect class="glass" x="275" y="54" width="90" height="155" rx="4" />
+                <rect class="acid" x="277" y="106" width="86" height="101" />
+                <text class="label" x="320" y="138" text-anchor="middle">Burette</text>
+                <text class="sub" x="320" y="160" text-anchor="middle">Acid</text>
+
+                <!-- Burette graduation ticks -->
+                <g stroke="#475569" stroke-width="1.2">
+                <line x1="277" y1="120" x2="292" y2="120" />
+                <line x1="277" y1="138" x2="288" y2="138" />
+                <line x1="277" y1="156" x2="292" y2="156" />
+                <line x1="277" y1="174" x2="288" y2="174" />
+                <line x1="277" y1="192" x2="292" y2="192" />
+                </g>
+
+                <!-- Stopcock & tip -->
+                <rect x="313" y="209" width="14" height="24" fill="#94a3b8" stroke="#334155" stroke-width="1.5" />
+                <rect x="301" y="217" width="38" height="8" rx="2" fill="#0f172a" />
+                <line x1="320" y1="233" x2="320" y2="262" stroke="#334155" stroke-width="3" marker-end="url(#drop-arrow)" />
+
+                <!-- Conical flask -->
+                <path class="glass" d="M 294 268 L 346 268 L 346 286 L 418 354 Q 424 360 415 364 L 225 364 Q 216 360 222 354 L 294 286 Z" />
+                <path class="base" d="M 258 320 L 382 320 L 414 355 Q 418 361 411 362 L 229 362 Q 222 361 226 355 Z" />
+                <text class="label" x="320" y="338" text-anchor="middle">Conical Flask</text>
+                <text class="sub" x="320" y="356" text-anchor="middle">Base + Indicator</text>
+
+                <!-- White tile -->
+                <rect x="200" y="366" width="240" height="18" rx="3" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text class="label" x="320" y="404" text-anchor="middle">White Tile</text>
+            </svg>
+            </div>
             <h3>8.10.3 pH Changes During Titration</h3>
 
             <p>
             As the acid and base react, the pH changes gradually at first. Near the end point, the pH changes very rapidly. After complete neutralization, the pH changes slowly again as excess acid or alkali is added.
             </p>
 
-            <pre>
-            pH
 
-            14 |                          _______
-            12 |                         /
-            10 |                        /
-             8 |                       /
-             7 |----------------------/
-             6 |                    /
-             4 |___________________/
-             2 |
-             0 +--------------------------------------
-                Volume of Solution Added
-            </pre>
+            <div class="diagram">
+            <svg viewBox="0 0 660 360" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="pH titration curve showing gradual change, rapid change near the equivalence point, and plateau">
+                <defs>
+                <style>
+                    .axis-label { font: 600 13px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .tick-label { font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+                    .note { font: 600 12px system-ui, -apple-system, sans-serif; fill: #0369a1; }
+                </style>
+                </defs>
+
+                <!-- Y-axis label -->
+                <text class="axis-label" x="28" y="34">pH</text>
+
+                <!-- Horizontal grid lines & pH ticks (0 to 14, y=300 at 0 to y=48 at 14 -> 18px per pH unit) -->
+                <g stroke="#e2e8f0" stroke-width="1">
+                <line x1="80" y1="84" x2="620" y2="84" />
+                <line x1="80" y1="120" x2="620" y2="120" />
+                <line x1="80" y1="156" x2="620" y2="156" />
+                <line x1="80" y1="192" x2="620" y2="192" />
+                <line x1="80" y1="228" x2="620" y2="228" />
+                <line x1="80" y1="264" x2="620" y2="264" />
+                </g>
+
+                <!-- Neutral pH 7 reference line -->
+                <line x1="80" y1="174" x2="620" y2="174" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6 4" />
+                <text class="note" x="616" y="168" text-anchor="end">pH 7 (Neutral)</text>
+
+                <!-- Axes -->
+                <line x1="80" y1="48" x2="80" y2="300" stroke="#0f172a" stroke-width="2" />
+                <line x1="80" y1="300" x2="620" y2="300" stroke="#0f172a" stroke-width="2" />
+
+                <!-- Y-axis labels -->
+                <text class="tick-label" x="72" y="53" text-anchor="end">14</text>
+                <text class="tick-label" x="72" y="89" text-anchor="end">12</text>
+                <text class="tick-label" x="72" y="125" text-anchor="end">10</text>
+                <text class="tick-label" x="72" y="161" text-anchor="end">8</text>
+                <text class="tick-label" x="72" y="179" text-anchor="end">7</text>
+                <text class="tick-label" x="72" y="197" text-anchor="end">6</text>
+                <text class="tick-label" x="72" y="233" text-anchor="end">4</text>
+                <text class="tick-label" x="72" y="269" text-anchor="end">2</text>
+                <text class="tick-label" x="72" y="305" text-anchor="end">0</text>
+
+                <!-- Titration curve (acid titrated with strong alkali) -->
+                <path d="M 80 228 L 285 228 Q 332 224 348 174 Q 364 124 415 84 L 620 84" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Steep equivalence marker -->
+                <circle cx="348" cy="174" r="5" fill="#dc2626" />
+                <text class="note" x="360" y="246">Rapid change / end point</text>
+
+                <!-- X-axis label -->
+                <text class="axis-label" x="350" y="338" text-anchor="middle">Volume of Solution Added</text>
+            </svg>
+            </div>
 
             
             <div style="background-color: white;">
@@ -4342,21 +5474,155 @@
 
             <h3>Apparatus Setup</h3>
 
-            <pre>
-                    Stirrer
-                        │
-                ┌───────────────┐
-                │ Dilute Acid   │
-                │               │
-                │ + Excess      │
-                │ Metal Oxide   │
-                └───────────────┘
-                        │
-                    Filter
-                        │
-                        ▼
-                Salt Solution
-            </pre>
+            <div class="diagram">
+            <svg viewBox="0 0 640 520" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Realistic chemistry apparatus setup showing a glass stirring rod in a beaker with dilute acid and excess metal oxide, funnel and filter paper filtering into a conical flask, and salt solution">
+                <defs>
+                <linearGradient id="glass-wall" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+                    <stop offset="18%" stop-color="#e0f2fe" stop-opacity="0.35" />
+                    <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.12" />
+                    <stop offset="84%" stop-color="#cbd5e1" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.8" />
+                </linearGradient>
+
+                <linearGradient id="acid-liquid" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.72" />
+                    <stop offset="45%" stop-color="#dbeafe" stop-opacity="0.48" />
+                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.75" />
+                </linearGradient>
+
+                <linearGradient id="salt-liquid" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.72" />
+                    <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.75" />
+                </linearGradient>
+
+                <linearGradient id="rod-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#cbd5e1" />
+                    <stop offset="35%" stop-color="#ffffff" />
+                    <stop offset="75%" stop-color="#94a3b8" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+
+                <linearGradient id="metal-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#334155" />
+                    <stop offset="30%" stop-color="#94a3b8" />
+                    <stop offset="65%" stop-color="#475569" />
+                    <stop offset="100%" stop-color="#1e293b" />
+                </linearGradient>
+
+                <radialGradient id="oxide-grain" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#cbd5e1" />
+                    <stop offset="55%" stop-color="#64748b" />
+                    <stop offset="100%" stop-color="#1e293b" />
+                </radialGradient>
+
+                <clipPath id="beaker-clip">
+                    <path d="M 184 56 L 184 202 Q 184 214 196 214 L 444 214 Q 456 214 456 202 L 456 56 Z" />
+                </clipPath>
+
+                <clipPath id="flask-clip">
+                    <path d="M 294 374 L 346 374 L 346 402 L 434 484 Q 442 494 428 498 L 212 498 Q 198 494 206 484 L 294 402 Z" />
+                </clipPath>
+
+                <style>
+                    .label { font: 600 13px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #334155; }
+                    .callout { stroke: #475569; stroke-width: 1.2; fill: none; }
+                </style>
+                </defs>
+
+                <!-- Bench surface -->
+                <rect x="30" y="496" width="580" height="14" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+
+                <!-- STAGE 1: BEAKER WITH DILUTE ACID, EXCESS METAL OXIDE & STIRRER -->
+                <g clip-path="url(#beaker-clip)">
+                <!-- Acid solution -->
+                <rect x="180" y="102" width="280" height="116" fill="url(#acid-liquid)" />
+                <!-- Meniscus -->
+                <ellipse cx="320" cy="102" rx="136" ry="5" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1" opacity="0.85" />
+
+                <!-- Excess metal oxide sediment -->
+                <g>
+                    <circle cx="218" cy="202" r="7" fill="url(#oxide-grain)" />
+                    <circle cx="236" cy="206" r="5.5" fill="url(#oxide-grain)" />
+                    <circle cx="258" cy="200" r="8" fill="url(#oxide-grain)" />
+                    <circle cx="282" cy="207" r="6" fill="url(#oxide-grain)" />
+                    <circle cx="305" cy="204" r="5" fill="url(#oxide-grain)" />
+                    <circle cx="348" cy="206" r="7" fill="url(#oxide-grain)" />
+                    <circle cx="372" cy="201" r="6.5" fill="url(#oxide-grain)" />
+                    <circle cx="395" cy="207" r="5.5" fill="url(#oxide-grain)" />
+                    <circle cx="418" cy="202" r="7.5" fill="url(#oxide-grain)" />
+                </g>
+
+                <!-- Subtle glass reflections -->
+                <rect x="196" y="56" width="14" height="160" fill="#ffffff" opacity="0.28" />
+                <rect x="434" y="56" width="8" height="160" fill="#ffffff" opacity="0.22" />
+                </g>
+
+                <!-- Stirrer (glass rod) -->
+                <path d="M 332 20 L 312 192" stroke="url(#rod-grad)" stroke-width="8" stroke-linecap="round" fill="none" />
+                <path d="M 332 20 L 312 192" stroke="#475569" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.65" />
+                <ellipse cx="312" cy="192" rx="5.5" ry="3" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
+
+                <!-- Beaker outline & rim -->
+                <path d="M 184 56 L 184 202 Q 184 214 196 214 L 444 214 Q 456 214 456 202 L 456 56" fill="url(#glass-wall)" stroke="#334155" stroke-width="2.2" />
+                <path d="M 178 55 Q 320 65 462 55" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+
+                <!-- Beaker graduation markings -->
+                <g stroke="#475569" stroke-width="1.2" opacity="0.8">
+                <line x1="188" y1="90" x2="206" y2="90" />
+                <line x1="188" y1="120" x2="200" y2="120" />
+                <line x1="188" y1="150" x2="206" y2="150" />
+                <line x1="188" y1="180" x2="200" y2="180" />
+                </g>
+
+                <!-- STAGE 2: RETORT STAND & RING CLAMP SUPPORTING FUNNEL -->
+                <rect x="112" y="236" width="12" height="260" rx="3" fill="url(#metal-grad)" />
+                <rect x="78" y="488" width="142" height="10" rx="3" fill="url(#metal-grad)" />
+                <rect x="124" y="286" width="144" height="11" rx="2" fill="url(#metal-grad)" />
+                <ellipse cx="320" cy="291.5" rx="68" ry="12" fill="none" stroke="#334155" stroke-width="6" />
+
+                <!-- Funnel & filter paper -->
+                <polygon points="256,254 384,254 333,332 307,332" fill="url(#glass-wall)" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+                <!-- Filter paper cone -->
+                <polygon points="266,260 374,260 326,326 314,326" fill="#ffffff" fill-opacity="0.75" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2" />
+                <!-- Funnel stem -->
+                <rect x="313" y="332" width="14" height="58" fill="url(#glass-wall)" stroke="#334155" stroke-width="1.8" />
+
+                <!-- Falling filtrate drops -->
+                <path d="M 320 396 C 316 404, 316 409, 320 412 C 324 409, 324 404, 320 396 Z" fill="#38bdf8" />
+                <path d="M 320 422 C 317 428, 317 432, 320 434 C 323 432, 323 428, 320 422 Z" fill="#38bdf8" opacity="0.85" />
+
+                <!-- STAGE 3: CONICAL FLASK WITH SALT SOLUTION -->
+                <g clip-path="url(#flask-clip)">
+                <rect x="195" y="446" width="250" height="56" fill="url(#salt-liquid)" />
+                <ellipse cx="320" cy="446" rx="76" ry="4.5" fill="#bae6fd" stroke="#38bdf8" stroke-width="1" />
+                <rect x="242" y="400" width="10" height="98" fill="#ffffff" opacity="0.25" />
+                </g>
+                <path d="M 294 374 L 346 374 L 346 402 L 434 484 Q 442 494 428 498 L 212 498 Q 198 494 206 484 L 294 402 Z" fill="url(#glass-wall)" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" />
+                <ellipse cx="320" cy="374" rx="28" ry="4.5" fill="none" stroke="#334155" stroke-width="2" />
+
+                <!-- CALLOUT LABELS -->
+                <line class="callout" x1="331" y1="26" x2="478" y2="26" />
+                <text class="label" x="486" y="31">Stirrer (Glass Rod)</text>
+
+                <line class="callout" x1="456" y1="118" x2="482" y2="118" />
+                <text class="label" x="488" y="114">Dilute Acid</text>
+                <text class="sub" x="488" y="131">Beaker</text>
+
+                <line class="callout" x1="418" y1="202" x2="482" y2="202" />
+                <text class="sub" x="488" y="206">+ Excess Metal Oxide</text>
+
+                <line class="callout" x1="384" y1="274" x2="482" y2="274" />
+                <text class="label" x="488" y="271">Filter Funnel</text>
+                <text class="sub" x="488" y="288">&amp; Filter Paper</text>
+
+                <line class="callout" x1="412" y1="468" x2="482" y2="468" />
+                <text class="label" x="488" y="464">Salt Solution</text>
+                <text class="sub" x="488" y="481">(Conical Flask)</text>
+            </svg>
+            </div>
 
             <h3>8.16.4 Acid and Trioxocarbonate(IV)</h3>
 

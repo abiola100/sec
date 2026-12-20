@@ -94,25 +94,128 @@
             <h3>1.3 DIAGRAM: Periodic Recurrence</h3>
             <p>The diagram below shows how elements increase in atomic number horizontally and align in families vertically.</p>
 
-            <pre>
-            <code>======================================================================
-                        DIAGRAM: PERIODS AND FAMILIES OF ELEMENTS
-            ======================================================================
 
-            Increases Left to Right (Atomic Number) ----&gt;
+            <div class="diagram">
+            <svg viewBox="0 0 840 430" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Realistic periodic recurrence board showing physical element tiles arranged in periods and families">
+                <defs>
+                <linearGradient id="board-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+                <linearGradient id="tile-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="65%" stop-color="#f1f5f9" />
+                    <stop offset="100%" stop-color="#cbd5e1" />
+                </linearGradient>
+                <linearGradient id="tile-noble" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e0f2fe" />
+                    <stop offset="65%" stop-color="#bae6fd" />
+                    <stop offset="100%" stop-color="#7dd3fc" />
+                </linearGradient>
+                <filter id="tile-shadow" x="-15%" y="-15%" width="135%" height="145%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.18" />
+                </filter>
+                <marker id="trend-arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+                </marker>
+                <marker id="family-arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                </marker>
+                <style>
+                    .board-title { font: 700 13px system-ui, -apple-system, sans-serif; fill: #0f172a; letter-spacing: 0.7px; }
+                    .trend-text { font: 700 12.5px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .row-label { font: 700 13px system-ui, -apple-system, sans-serif; fill: #334155; }
+                    .z-num { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+                    .sym { font: 800 19px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .el-name { font: 600 10.5px system-ui, -apple-system, sans-serif; fill: #334155; }
+                    .fam-label { font: 600 11px system-ui, -apple-system, sans-serif; fill: #0369a1; }
+                    .note-title { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .note-text { font: 500 12px system-ui, -apple-system, sans-serif; fill: #334155; }
+                </style>
+                </defs>
 
-            Period 1:  [ 1: Hydrogen ]  ---------------------------&gt; [ 2: Helium ]
-                            |                                           |
-                            v (Group/Family)                            v
-            Period 2:  [ 3: Lithium ]   [ 4: Beryllium ] ...       [ 10: Neon ]
-                            |                                           |
-                            v (Group/Family)                            v
-            Period 3:  [ 11: Sodium ]   [ 12: Magnesium ] ...      [ 18: Argon ]
+                <!-- Framed lab board -->
+                <rect x="14" y="12" width="812" height="406" rx="14" fill="url(#board-bg)" stroke="#64748b" stroke-width="2.5" />
+                <rect x="22" y="20" width="796" height="390" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1" />
 
-            KEY LESSON:
-            - Rows (Periods): Elements increase in atomic number.
-            - Columns (Groups/Families): Elements share similar chemical traits.
-            ======================================================================</code></pre>
+                <!-- Header plaque -->
+                <rect x="190" y="26" width="460" height="28" rx="6" fill="#0f172a" />
+                <text class="board-title" x="420" y="45" text-anchor="middle" fill="#f8fafc" style="fill:#f8fafc;">DIAGRAM: PERIODS AND FAMILIES OF ELEMENTS</text>
+
+                <!-- Horizontal trend rail -->
+                <text class="trend-text" x="150" y="79">Increases Left to Right (Atomic Number)</text>
+                <line x1="436" y1="75" x2="564" y2="75" stroke="#0f172a" stroke-width="2.2" marker-end="url(#trend-arrow)" />
+
+                <!-- Family alignment rails behind tiles -->
+                <line x1="186" y1="158" x2="186" y2="196" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#family-arrow)" />
+                <line x1="186" y1="256" x2="186" y2="294" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#family-arrow)" />
+                <text class="fam-label" x="198" y="181">Group / Family</text>
+                <text class="fam-label" x="198" y="279">Group / Family</text>
+
+                <line x1="744" y1="158" x2="744" y2="196" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#family-arrow)" />
+                <line x1="744" y1="256" x2="744" y2="294" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#family-arrow)" />
+
+                <!-- Period 1 -->
+                <text class="row-label" x="42" y="131">Period 1</text>
+                <line x1="236" y1="126" x2="682" y2="126" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#trend-arrow)" />
+                <g filter="url(#tile-shadow)">
+                <rect x="142" y="96" width="88" height="60" rx="7" fill="url(#tile-metal)" stroke="#475569" stroke-width="1.5" />
+                <text class="z-num" x="150" y="111">1</text>
+                <text class="sym" x="186" y="132" text-anchor="middle">H</text>
+                <text class="el-name" x="186" y="148" text-anchor="middle">Hydrogen</text>
+
+                <rect x="700" y="96" width="88" height="60" rx="7" fill="url(#tile-noble)" stroke="#0284c7" stroke-width="1.5" />
+                <text class="z-num" x="708" y="111">2</text>
+                <text class="sym" x="744" y="132" text-anchor="middle">He</text>
+                <text class="el-name" x="744" y="148" text-anchor="middle">Helium</text>
+                </g>
+
+                <!-- Period 2 -->
+                <text class="row-label" x="42" y="229">Period 2</text>
+                <g filter="url(#tile-shadow)">
+                <rect x="142" y="194" width="88" height="60" rx="7" fill="url(#tile-metal)" stroke="#475569" stroke-width="1.5" />
+                <text class="z-num" x="150" y="209">3</text>
+                <text class="sym" x="186" y="230" text-anchor="middle">Li</text>
+                <text class="el-name" x="186" y="246" text-anchor="middle">Lithium</text>
+
+                <rect x="336" y="194" width="88" height="60" rx="7" fill="url(#tile-metal)" stroke="#475569" stroke-width="1.5" />
+                <text class="z-num" x="344" y="209">4</text>
+                <text class="sym" x="380" y="230" text-anchor="middle">Be</text>
+                <text class="el-name" x="380" y="246" text-anchor="middle">Beryllium</text>
+
+                <rect x="700" y="194" width="88" height="60" rx="7" fill="url(#tile-noble)" stroke="#0284c7" stroke-width="1.5" />
+                <text class="z-num" x="708" y="209">10</text>
+                <text class="sym" x="744" y="230" text-anchor="middle">Ne</text>
+                <text class="el-name" x="744" y="246" text-anchor="middle">Neon</text>
+                </g>
+                <text class="row-label" x="562" y="229" text-anchor="middle">• • •</text>
+
+                <!-- Period 3 -->
+                <text class="row-label" x="42" y="327">Period 3</text>
+                <g filter="url(#tile-shadow)">
+                <rect x="142" y="292" width="88" height="60" rx="7" fill="url(#tile-metal)" stroke="#475569" stroke-width="1.5" />
+                <text class="z-num" x="150" y="307">11</text>
+                <text class="sym" x="186" y="328" text-anchor="middle">Na</text>
+                <text class="el-name" x="186" y="344" text-anchor="middle">Sodium</text>
+
+                <rect x="336" y="292" width="88" height="60" rx="7" fill="url(#tile-metal)" stroke="#475569" stroke-width="1.5" />
+                <text class="z-num" x="344" y="307">12</text>
+                <text class="sym" x="380" y="328" text-anchor="middle">Mg</text>
+                <text class="el-name" x="380" y="344" text-anchor="middle">Magnesium</text>
+
+                <rect x="700" y="292" width="88" height="60" rx="7" fill="url(#tile-noble)" stroke="#0284c7" stroke-width="1.5" />
+                <text class="z-num" x="708" y="307">18</text>
+                <text class="sym" x="744" y="328" text-anchor="middle">Ar</text>
+                <text class="el-name" x="744" y="344" text-anchor="middle">Argon</text>
+                </g>
+                <text class="row-label" x="562" y="327" text-anchor="middle">• • •</text>
+
+                <!-- Key lesson tray -->
+                <rect x="42" y="366" width="756" height="34" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+                <text class="note-title" x="56" y="388">KEY LESSON:</text>
+                <text class="note-text" x="144" y="388">Rows (Periods): elements increase in atomic number.   |   Columns (Groups/Families): elements share similar chemical traits.</text>
+            </svg>
+            </div>
 
               <hr>
             <h3>1.4 The Modern Periodic Law</h3>
@@ -199,23 +302,183 @@
             <p>The electronic configuration shows how electrons are distributed among electron shells. For example, Fluorine (atomic number 9) has a configuration of 2, 7; Neon (atomic number 10) has 2, 8; and Sodium (atomic number 11) has 2, 8, 1.</p>
             <p>The diagram below displays the shell arrangement for these three consecutive elements.</p>
 
-            <pre>
-            <code>======================================================================
-                DIAGRAM: ELECTRON ARRANGEMENT IN FLUORINE, NEON, AND SODIUM
-            ======================================================================
+            <div class="diagram">
+            <svg viewBox="0 0 880 455" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Realistic Bohr model board showing electron arrangements in Fluorine, Neon, and Sodium">
+                <defs>
+                <linearGradient id="board-frame" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
 
-                FLUORINE (2, 7)          NEON (2, 8)           SODIUM (2, 8, 1)
-                Atomic Number = 9     Atomic Number = 10      Atomic Number = 11
+                <radialGradient id="nucleus-f" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#99f6e4" />
+                    <stop offset="55%" stop-color="#0d9488" />
+                    <stop offset="100%" stop-color="#115e59" />
+                </radialGradient>
 
-                    ( o )                  ( o )                  ( o )
-                    ( ( 7 ) )              ( ( 8 ) )              ( ( 8 ) ) 1
-                (  ( 2 )  )            (  ( 2 )  )            (  ( 2 )  )
+                <radialGradient id="nucleus-ne" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#bae6fd" />
+                    <stop offset="55%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#075985" />
+                </radialGradient>
 
-            Key to Shell Structure:
-            - Inner circle = K shell (holds maximum 2 electrons)
-            - Middle circle = L shell (holds maximum 8 electrons)
-            - Outer circle = M shell (holds remaining 1 valence electron)
-            ======================================================================</code></pre>
+                <radialGradient id="nucleus-na" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#fde68a" />
+                    <stop offset="55%" stop-color="#d97706" />
+                    <stop offset="100%" stop-color="#92400e" />
+                </radialGradient>
+
+                <radialGradient id="electron-orb" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="45%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#0f172a" />
+                </radialGradient>
+
+                <filter id="card-shadow" x="-10%" y="-10%" width="125%" height="130%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.14" />
+                </filter>
+
+                <style>
+                    .header-text { font: 700 13px system-ui, -apple-system, sans-serif; fill: #f8fafc; letter-spacing: 0.6px; }
+                    .atom-title { font: 800 15px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .atom-sub { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+                    .nucleus-text { font: 700 11px system-ui, -apple-system, sans-serif; fill: #ffffff; }
+                    .shell-pill { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; }
+                    .shell-count { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+                    .key-title { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .key-text { font: 500 12px system-ui, -apple-system, sans-serif; fill: #334155; }
+                </style>
+                </defs>
+
+                <!-- Board frame -->
+                <rect x="12" y="12" width="856" height="431" rx="14" fill="url(#board-frame)" stroke="#64748b" stroke-width="2.5" />
+                <rect x="148" y="24" width="584" height="30" rx="6" fill="#0f172a" />
+                <text class="header-text" x="440" y="44" text-anchor="middle">DIAGRAM: ELECTRON ARRANGEMENT IN FLUORINE, NEON, AND SODIUM</text>
+
+                <!-- FLUORINE (2, 7) -->
+                <g transform="translate(32, 70)" filter="url(#card-shadow)">
+                <rect x="0" y="0" width="256" height="276" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+                <text class="atom-title" x="128" y="26" text-anchor="middle">FLUORINE (2, 7)</text>
+                <text class="atom-sub" x="128" y="45" text-anchor="middle">Atomic Number = 9</text>
+
+                <g transform="translate(128, 156)">
+                    <!-- L shell (7 electrons) -->
+                    <circle cx="0" cy="0" r="82" fill="#f0fdfa" fill-opacity="0.45" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 3" />
+                    <!-- K shell (2 electrons) -->
+                    <circle cx="0" cy="0" r="46" fill="#ffffff" stroke="#334155" stroke-width="1.8" />
+                    <!-- Nucleus -->
+                    <circle cx="0" cy="0" r="22" fill="url(#nucleus-f)" stroke="#115e59" stroke-width="1.5" />
+                    <text class="nucleus-text" x="0" y="4" text-anchor="middle">F</text>
+
+                    <!-- K shell electrons (2) -->
+                    <circle cx="0" cy="-46" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="0" cy="46" r="5.5" fill="url(#electron-orb)" />
+
+                    <!-- L shell electrons (7) -->
+                    <circle cx="0" cy="-82" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="78.6" cy="-23.3" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="48.8" cy="65.9" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="-18.7" cy="79.8" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="-74.6" cy="34.1" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="-74.6" cy="-34.1" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="-18.7" cy="-79.8" r="5.5" fill="url(#electron-orb)" />
+
+                    <!-- Count badges -->
+                    <rect class="shell-pill" x="12" y="-56" width="22" height="17" rx="4" />
+                    <text class="shell-count" x="23" y="-44" text-anchor="middle">2</text>
+                    <rect class="shell-pill" x="56" y="-92" width="22" height="17" rx="4" />
+                    <text class="shell-count" x="67" y="-80" text-anchor="middle">7</text>
+                </g>
+                </g>
+
+                <!-- NEON (2, 8) -->
+                <g transform="translate(312, 70)" filter="url(#card-shadow)">
+                <rect x="0" y="0" width="256" height="276" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+                <text class="atom-title" x="128" y="26" text-anchor="middle">NEON (2, 8)</text>
+                <text class="atom-sub" x="128" y="45" text-anchor="middle">Atomic Number = 10</text>
+
+                <g transform="translate(128, 156)">
+                    <!-- L shell (8 electrons) -->
+                    <circle cx="0" cy="0" r="82" fill="#f0f9ff" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5 3" />
+                    <!-- K shell (2 electrons) -->
+                    <circle cx="0" cy="0" r="46" fill="#ffffff" stroke="#334155" stroke-width="1.8" />
+                    <!-- Nucleus -->
+                    <circle cx="0" cy="0" r="22" fill="url(#nucleus-ne)" stroke="#075985" stroke-width="1.5" />
+                    <text class="nucleus-text" x="0" y="4" text-anchor="middle">Ne</text>
+
+                    <!-- K shell electrons (2) -->
+                    <circle cx="0" cy="-46" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="0" cy="46" r="5.5" fill="url(#electron-orb)" />
+
+                    <!-- L shell electrons (8) -->
+                    <circle cx="0" cy="-82" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="58" cy="-58" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="82" cy="0" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="58" cy="58" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="0" cy="82" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="-58" cy="58" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="-82" cy="0" r="5.5" fill="url(#electron-orb)" />
+                    <circle cx="-58" cy="-58" r="5.5" fill="url(#electron-orb)" />
+
+                    <!-- Count badges -->
+                    <rect class="shell-pill" x="12" y="-56" width="22" height="17" rx="4" />
+                    <text class="shell-count" x="23" y="-44" text-anchor="middle">2</text>
+                    <rect class="shell-pill" x="56" y="-92" width="22" height="17" rx="4" />
+                    <text class="shell-count" x="67" y="-80" text-anchor="middle">8</text>
+                </g>
+                </g>
+
+                <!-- SODIUM (2, 8, 1) -->
+                <g transform="translate(592, 70)" filter="url(#card-shadow)">
+                <rect x="0" y="0" width="256" height="276" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+                <text class="atom-title" x="128" y="26" text-anchor="middle">SODIUM (2, 8, 1)</text>
+                <text class="atom-sub" x="128" y="45" text-anchor="middle">Atomic Number = 11</text>
+
+                <g transform="translate(128, 156)">
+                    <!-- M shell (1 valence electron) -->
+                    <circle cx="0" cy="0" r="98" fill="#fffbeb" fill-opacity="0.45" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 4" />
+                    <!-- L shell (8 electrons) -->
+                    <circle cx="0" cy="0" r="70" fill="#f8fafc" stroke="#0284c7" stroke-width="1.6" />
+                    <!-- K shell (2 electrons) -->
+                    <circle cx="0" cy="0" r="42" fill="#ffffff" stroke="#334155" stroke-width="1.8" />
+                    <!-- Nucleus -->
+                    <circle cx="0" cy="0" r="20" fill="url(#nucleus-na)" stroke="#92400e" stroke-width="1.5" />
+                    <text class="nucleus-text" x="0" y="4" text-anchor="middle">Na</text>
+
+                    <!-- K shell electrons (2) -->
+                    <circle cx="0" cy="-42" r="5" fill="url(#electron-orb)" />
+                    <circle cx="0" cy="42" r="5" fill="url(#electron-orb)" />
+
+                    <!-- L shell electrons (8) -->
+                    <circle cx="0" cy="-70" r="5" fill="url(#electron-orb)" />
+                    <circle cx="49.5" cy="-49.5" r="5" fill="url(#electron-orb)" />
+                    <circle cx="70" cy="0" r="5" fill="url(#electron-orb)" />
+                    <circle cx="49.5" cy="49.5" r="5" fill="url(#electron-orb)" />
+                    <circle cx="0" cy="70" r="5" fill="url(#electron-orb)" />
+                    <circle cx="-49.5" cy="49.5" r="5" fill="url(#electron-orb)" />
+                    <circle cx="-70" cy="0" r="5" fill="url(#electron-orb)" />
+                    <circle cx="-49.5" cy="-49.5" r="5" fill="url(#electron-orb)" />
+
+                    <!-- M shell valence electron (1) -->
+                    <circle cx="98" cy="0" r="6" fill="#f59e0b" stroke="#78350f" stroke-width="1.5" />
+
+                    <!-- Count badges -->
+                    <rect class="shell-pill" x="10" y="-50" width="20" height="16" rx="4" />
+                    <text class="shell-count" x="20" y="-39" text-anchor="middle">2</text>
+                    <rect class="shell-pill" x="44" y="-82" width="20" height="16" rx="4" />
+                    <text class="shell-count" x="54" y="-71" text-anchor="middle">8</text>
+                    <rect class="shell-pill" x="86" y="-26" width="20" height="16" rx="4" />
+                    <text class="shell-count" x="96" y="-15" text-anchor="middle">1</text>
+                </g>
+                </g>
+
+                <!-- Key tray -->
+                <rect x="32" y="362" width="816" height="66" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+                <text class="key-title" x="48" y="384">Key to Shell Structure:</text>
+                <text class="key-text" x="48" y="403">• Inner circle = K shell (holds maximum 2 electrons)</text>
+                <text class="key-text" x="48" y="420">• Middle circle = L shell (holds maximum 8 electrons)   |   • Outer circle = M shell (holds remaining 1 valence electron)</text>
+            </svg>
+            </div>
 
             <hr>
             <h3>2.3 Groups and Periods in the Modern Periodic Table</h3>
@@ -331,25 +594,89 @@
             <h3>2.6 DIAGRAM: Subshell Block Layout of the Periodic Table</h3>
             <p>The text diagram below shows how the Periodic Table is partitioned into s-block, p-block, d-block, and f-block according to electron configurations.</p>
 
-            <pre>
-            <code>======================================================================
-                    DIAGRAM: SUBSHELL BLOCKS OF THE PERIODIC TABLE
-            ======================================================================
+            <div class="diagram">
+            <svg viewBox="0 0 880 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of the subshell blocks of the periodic table: s-block, p-block, d-block transition metals, and f-block lanthanides and actinides">
+                <defs>
+                <linearGradient id="board-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
 
-            s-BLOCK                                                p-BLOCK
-            +-------+                                              +-------+
-            | Group |                                              | Group |
-            | 1 &amp; 2 |                 d-BLOCK                      | 3 to 7|
-            |       |        +------------------------+            |  &amp; 0  |
-            |  s1   |        |   TRANSITION METALS    |            |  p1 to|
-            |  s2   |        |   (Filling d-orbitals) |            |   p6  |
-            +-------+        +------------------------+            +-------+
+                <linearGradient id="s-block-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fee2e2" />
+                    <stop offset="100%" stop-color="#fecaca" />
+                </linearGradient>
 
-                            +------------------------+
-                            | f-BLOCK: Lanthanides   |
-                            | f-BLOCK: Actinides     |
-                            +------------------------+
-            ======================================================================</code></pre>
+                <linearGradient id="p-block-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#dbeafe" />
+                    <stop offset="100%" stop-color="#bfdbfe" />
+                </linearGradient>
+
+                <linearGradient id="d-block-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fef3c7" />
+                    <stop offset="100%" stop-color="#fde68a" />
+                </linearGradient>
+
+                <linearGradient id="f-block-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#dcfce7" />
+                    <stop offset="100%" stop-color="#bbf7d0" />
+                </linearGradient>
+
+                <filter id="block-shadow" x="-10%" y="-10%" width="125%" height="130%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.16" />
+                </filter>
+
+                <style>
+                    .title-text { font: 700 13px system-ui, -apple-system, sans-serif; fill: #f8fafc; letter-spacing: 0.7px; }
+                    .block-heading { font: 800 14px system-ui, -apple-system, sans-serif; fill: #0f172a; letter-spacing: 0.5px; }
+                    .block-copy { font: 600 13px system-ui, -apple-system, sans-serif; fill: #1e293b; }
+                    .block-mono { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+                </style>
+                </defs>
+
+                <!-- Board frame -->
+                <rect x="12" y="12" width="856" height="396" rx="14" fill="url(#board-surface)" stroke="#64748b" stroke-width="2.5" />
+                <rect x="172" y="24" width="536" height="30" rx="6" fill="#0f172a" />
+                <text class="title-text" x="440" y="44" text-anchor="middle">DIAGRAM: SUBSHELL BLOCKS OF THE PERIODIC TABLE</text>
+
+                <!-- s-BLOCK -->
+                <text class="block-heading" x="126" y="88" text-anchor="middle">s-BLOCK</text>
+                <g filter="url(#block-shadow)">
+                <rect x="44" y="100" width="164" height="148" rx="10" fill="url(#s-block-grad)" stroke="#dc2626" stroke-width="1.8" />
+                <text class="block-copy" x="126" y="132" text-anchor="middle">Group 1 &amp; 2</text>
+                <line x1="68" y1="148" x2="184" y2="148" stroke="#dc2626" stroke-width="1" opacity="0.45" />
+                <text class="block-mono" x="126" y="182" text-anchor="middle">s¹</text>
+                <text class="block-mono" x="126" y="214" text-anchor="middle">s²</text>
+                </g>
+
+                <!-- d-BLOCK -->
+                <text class="block-heading" x="440" y="124" text-anchor="middle">d-BLOCK</text>
+                <g filter="url(#block-shadow)">
+                <rect x="242" y="136" width="396" height="112" rx="10" fill="url(#d-block-grad)" stroke="#d97706" stroke-width="1.8" />
+                <text class="block-heading" x="440" y="178" text-anchor="middle">TRANSITION METALS</text>
+                <text class="block-copy" x="440" y="208" text-anchor="middle">(Filling d-orbitals)</text>
+                </g>
+
+                <!-- p-BLOCK -->
+                <text class="block-heading" x="754" y="88" text-anchor="middle">p-BLOCK</text>
+                <g filter="url(#block-shadow)">
+                <rect x="672" y="100" width="164" height="148" rx="10" fill="url(#p-block-grad)" stroke="#2563eb" stroke-width="1.8" />
+                <text class="block-copy" x="754" y="132" text-anchor="middle">Group 3 to 7 &amp; 0</text>
+                <line x1="696" y1="148" x2="812" y2="148" stroke="#2563eb" stroke-width="1" opacity="0.45" />
+                <text class="block-mono" x="754" y="184" text-anchor="middle">p¹ to p⁶</text>
+                </g>
+
+                <!-- Connector line down to f-block -->
+                <line x1="440" y1="248" x2="440" y2="286" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" />
+
+                <!-- f-BLOCK -->
+                <g filter="url(#block-shadow)">
+                <rect x="242" y="286" width="396" height="98" rx="10" fill="url(#f-block-grad)" stroke="#16a34a" stroke-width="1.8" />
+                <text class="block-heading" x="440" y="324" text-anchor="middle">f-BLOCK: Lanthanides</text>
+                <text class="block-heading" x="440" y="358" text-anchor="middle">f-BLOCK: Actinides</text>
+                </g>
+            </svg>
+            </div>
 
             <hr>
             <h3>2.7 DIAGRAM: Complete Periodic Table Map and States of Matter</h3>
@@ -610,25 +937,104 @@
             <h3>3.3 DIAGRAM: Atomic Radius of Iodine</h3>
             <p>The diagram below shows how the atomic radius of an iodine atom is derived from the internuclear distance between two covalently bonded iodine nuclei.</p>
 
-            <pre>
-            <code>======================================================================
-                            DIAGRAM: ATOMIC RADIUS OF IODINE (I2)
-            ======================================================================
+            <div class="diagram">
+            <svg viewBox="0 0 880 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of the atomic radius of an iodine molecule I2 showing two overlapping atoms with internuclear distance 0.266 nm and atomic radius 0.133 nm">
+                <defs>
+                <linearGradient id="board-frame" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
 
-                Nucleus 1                     Nucleus 2
-                +-------+                     +-------+
-                /         \                   /         \
-                |    (•)----+---------0.266 nm-----+(•)   |
-                |           |                   |         |
-                \   &lt;---0.133 nm---&gt;          /         /
-                +-------+                     +-------+
-                Atomic Radius               Atomic Radius
-                    (0.133 nm)                  (0.133 nm)
+                <radialGradient id="iodine-cloud-1" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.88" />
+                    <stop offset="55%" stop-color="#a855f7" stop-opacity="0.58" />
+                    <stop offset="100%" stop-color="#581c87" stop-opacity="0.78" />
+                </radialGradient>
 
-            KEY LESSON:
-            - Total internuclear distance = 0.266 nm
-            - Atomic radius = 1/2 of internuclear distance = 0.133 nm
-            ======================================================================</code></pre>
+                <radialGradient id="iodine-cloud-2" cx="62%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.88" />
+                    <stop offset="55%" stop-color="#a855f7" stop-opacity="0.58" />
+                    <stop offset="100%" stop-color="#581c87" stop-opacity="0.78" />
+                </radialGradient>
+
+                <radialGradient id="nucleus-orb" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="40%" stop-color="#3b0764" />
+                    <stop offset="100%" stop-color="#0f172a" />
+                </radialGradient>
+
+                <filter id="cloud-shadow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3b0764" flood-opacity="0.18" />
+                </filter>
+
+                <marker id="dim-arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+                </marker>
+
+                <marker id="dim-arrow-rev" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 10 1 L 0 5 L 10 9 z" fill="#0f172a" />
+                </marker>
+
+                <style>
+                    .title-text { font: 700 13px system-ui, -apple-system, sans-serif; fill: #f8fafc; letter-spacing: 0.7px; }
+                    .nuc-label { font: 700 13px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .dim-text { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+                    .rad-label { font: 600 12.5px system-ui, -apple-system, sans-serif; fill: #334155; }
+                    .key-title { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .key-text { font: 500 12px system-ui, -apple-system, sans-serif; fill: #334155; }
+                </style>
+                </defs>
+
+                <!-- Board frame -->
+                <rect x="12" y="12" width="856" height="396" rx="14" fill="url(#board-frame)" stroke="#64748b" stroke-width="2.5" />
+                <rect x="190" y="24" width="500" height="30" rx="6" fill="#0f172a" />
+                <text class="title-text" x="440" y="44" text-anchor="middle">DIAGRAM: ATOMIC RADIUS OF IODINE (I₂)</text>
+
+                <!-- Nucleus labels -->
+                <text class="nuc-label" x="280" y="96" text-anchor="middle">Nucleus 1</text>
+                <text class="nuc-label" x="600" y="96" text-anchor="middle">Nucleus 2</text>
+
+                <!-- Overlapping iodine atomic clouds -->
+                <g filter="url(#cloud-shadow)">
+                <circle cx="280" cy="196" r="96" fill="url(#iodine-cloud-1)" stroke="#581c87" stroke-width="2" />
+                <circle cx="600" cy="196" r="96" fill="url(#iodine-cloud-2)" stroke="#581c87" stroke-width="2" />
+                </g>
+
+                <!-- Midpoint / bond overlap dashed guide -->
+                <line x1="440" y1="104" x2="440" y2="294" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4" />
+
+                <!-- Total internuclear distance dimension -->
+                <line x1="280" y1="138" x2="600" y2="138" stroke="#0f172a" stroke-width="1.8" marker-start="url(#dim-arrow-rev)" marker-end="url(#dim-arrow)" />
+                <rect x="378" y="114" width="124" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text class="dim-text" x="440" y="130" text-anchor="middle">0.266 nm</text>
+
+                <!-- Internuclear axis -->
+                <line x1="280" y1="196" x2="600" y2="196" stroke="#0f172a" stroke-width="2" />
+
+                <!-- Radius 1 dimension (Nucleus 1 to midpoint) -->
+                <line x1="280" y1="244" x2="440" y2="244" stroke="#0284c7" stroke-width="2" marker-start="url(#dim-arrow-rev)" marker-end="url(#dim-arrow)" />
+                <rect x="306" y="252" width="108" height="22" rx="4" fill="#ffffff" stroke="#7dd3fc" stroke-width="1" />
+                <text class="dim-text" x="360" y="268" text-anchor="middle">0.133 nm</text>
+
+                <!-- Radius 2 dimension (Midpoint to Nucleus 2) -->
+                <line x1="440" y1="244" x2="600" y2="244" stroke="#0284c7" stroke-width="2" marker-start="url(#dim-arrow-rev)" marker-end="url(#dim-arrow)" />
+                <rect x="466" y="252" width="108" height="22" rx="4" fill="#ffffff" stroke="#7dd3fc" stroke-width="1" />
+                <text class="dim-text" x="520" y="268" text-anchor="middle">0.133 nm</text>
+
+                <!-- Nuclei -->
+                <circle cx="280" cy="196" r="10" fill="url(#nucleus-orb)" stroke="#0f172a" stroke-width="1.5" />
+                <circle cx="600" cy="196" r="10" fill="url(#nucleus-orb)" stroke="#0f172a" stroke-width="1.5" />
+
+                <!-- Atomic radius callouts -->
+                <text class="rad-label" x="280" y="316" text-anchor="middle">Atomic Radius (0.133 nm)</text>
+                <text class="rad-label" x="600" y="316" text-anchor="middle">Atomic Radius (0.133 nm)</text>
+
+                <!-- Key lesson tray -->
+                <rect x="36" y="336" width="808" height="54" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+                <text class="key-title" x="52" y="357">KEY LESSON:</text>
+                <text class="key-text" x="52" y="377">• Total internuclear distance = 0.266 nm   |   • Atomic radius = 1/2 of internuclear distance = 0.133 nm</text>
+            </svg>
+            </div>
 
             <hr>
             <h3>3.4 Values of Atomic Radii for the First 20 Elements</h3>
@@ -789,27 +1195,111 @@
             <h3>3.6 DIAGRAM: Atomic Size Variation across Atomic Numbers</h3>
             <p>The text plot below illustrates how atomic radius changes as atomic numbers increase from Period 2 to Period 4.</p>
 
-<pre><code>======================================================================
-       DIAGRAM: ATOMIC RADIUS VS ATOMIC NUMBER TREND (nm)
-======================================================================
+            <div class="diagram">
+            <svg viewBox="0 0 880 460" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line graph showing atomic radius in nanometers versus atomic number with peaks at Li, Na, K and troughs at Ne and Ar">
+                <defs>
+                <linearGradient id="board-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
 
-  Atomic Radius (nm)
-   0.25 |                                  K (0.231)
-        |                                 /
-   0.20 |               Na (0.186)       /  Ca (0.197)
-        |              /   \            /  /
-   0.15 |   Li (0.152)/     \          /  /
-        |   / \      /       \        /  /
-   0.10 |  /   \    /         \      /  /
-        | /     Ne(0.070)      Ar(0.094)
-   0.05 |/
-        +----+----+----+----+----+----+----+----+----+----+----+--
-        0    3    6    9   11   14   17   19   20        Atomic Number (Z)
+                <linearGradient id="curve-area" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.02" />
+                </linearGradient>
 
-  KEY LESSON FROM GRAPH:
-  - Peaks occur at Group 1 metals (Li, Na, K) -> Largest atoms in their periods.
-  - Troughs occur at Group 0 noble gases (Ne, Ar) -> Smallest atoms in their periods.
-======================================================================</code></pre>
+                <style>
+                    .title-text { font: 700 13px system-ui, -apple-system, sans-serif; fill: #f8fafc; letter-spacing: 0.7px; }
+                    .axis-title { font: 700 13px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .tick-text { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+                    .pt-peak { font: 700 12px system-ui, -apple-system, sans-serif; fill: #b45309; }
+                    .pt-trough { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0369a1; }
+                    .key-title { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .key-text { font: 500 12px system-ui, -apple-system, sans-serif; fill: #334155; }
+                </style>
+                </defs>
+
+                <!-- Framed board -->
+                <rect x="12" y="12" width="856" height="436" rx="14" fill="url(#board-surface)" stroke="#64748b" stroke-width="2.5" />
+                <rect x="195" y="24" width="490" height="30" rx="6" fill="#0f172a" />
+                <text class="title-text" x="440" y="44" text-anchor="middle">DIAGRAM: ATOMIC RADIUS VS ATOMIC NUMBER TREND (nm)</text>
+
+                <!-- Plot area card -->
+                <rect x="92" y="72" width="738" height="270" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+
+                <!-- Grid lines (Y: 0.00 to 0.25 -> y=342 to y=92, 1000px per nm) -->
+                <g stroke="#e2e8f0" stroke-width="1">
+                <line x1="92" y1="92" x2="830" y2="92" />
+                <line x1="92" y1="142" x2="830" y2="142" />
+                <line x1="92" y1="192" x2="830" y2="192" />
+                <line x1="92" y1="242" x2="830" y2="242" />
+                <line x1="92" y1="292" x2="830" y2="292" />
+                </g>
+
+                <!-- Axes -->
+                <line x1="92" y1="92" x2="92" y2="342" stroke="#0f172a" stroke-width="2" />
+                <line x1="92" y1="342" x2="830" y2="342" stroke="#0f172a" stroke-width="2" />
+
+                <!-- Y-axis ticks & labels -->
+                <text class="tick-text" x="84" y="96" text-anchor="end">0.25</text>
+                <text class="tick-text" x="84" y="146" text-anchor="end">0.20</text>
+                <text class="tick-text" x="84" y="196" text-anchor="end">0.15</text>
+                <text class="tick-text" x="84" y="246" text-anchor="end">0.10</text>
+                <text class="tick-text" x="84" y="296" text-anchor="end">0.05</text>
+                <text class="tick-text" x="84" y="346" text-anchor="end">0.00</text>
+                <text class="axis-title" x="34" y="217" text-anchor="middle" transform="rotate(-90 34 217)">Atomic Radius (nm)</text>
+
+                <!-- X-axis ticks (Z = 0 to 22 -> x=92 to x=796, ~32px per Z) -->
+                <g class="tick-text" text-anchor="middle">
+                <text x="92" y="362">0</text>
+                <text x="188" y="362">3</text>
+                <text x="284" y="362">6</text>
+                <text x="380" y="362">9</text>
+                <text x="444" y="362">11</text>
+                <text x="540" y="362">14</text>
+                <text x="636" y="362">17</text>
+                <text x="700" y="362">19</text>
+                <text x="732" y="362">20</text>
+                </g>
+                <text class="axis-title" x="461" y="388" text-anchor="middle">Atomic Number (Z)</text>
+
+                <!-- Shaded area under curve -->
+                <path d="M 188 189 L 412 272 L 444 156 L 668 248 L 700 111 L 732 145 L 732 342 L 188 342 Z" fill="url(#curve-area)" />
+
+                <!-- Trend polyline -->
+                <polyline points="188,189 412,272 444,156 668,248 700,111 732,145" fill="none" stroke="#0284c7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+
+                <!-- Data points & callouts -->
+                <!-- Li (Z=3, 0.152) -->
+                <circle cx="188" cy="189" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5" />
+                <text class="pt-peak" x="188" y="176" text-anchor="middle">Li (0.152)</text>
+
+                <!-- Ne (Z=10, 0.070) -->
+                <circle cx="412" cy="272" r="5.5" fill="#0ea5e9" stroke="#0f172a" stroke-width="1.5" />
+                <text class="pt-trough" x="412" y="294" text-anchor="middle">Ne (0.070)</text>
+
+                <!-- Na (Z=11, 0.186) -->
+                <circle cx="444" cy="156" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5" />
+                <text class="pt-peak" x="444" y="143" text-anchor="middle">Na (0.186)</text>
+
+                <!-- Ar (Z=18, 0.094) -->
+                <circle cx="668" cy="248" r="5.5" fill="#0ea5e9" stroke="#0f172a" stroke-width="1.5" />
+                <text class="pt-trough" x="668" y="270" text-anchor="middle">Ar (0.094)</text>
+
+                <!-- K (Z=19, 0.231) -->
+                <circle cx="700" cy="111" r="5.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5" />
+                <text class="pt-peak" x="700" y="96" text-anchor="middle">K (0.231)</text>
+
+                <!-- Ca (Z=20, 0.197) -->
+                <circle cx="732" cy="145" r="5.5" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+                <text class="tick-text" x="778" y="149" text-anchor="middle">Ca (0.197)</text>
+
+                <!-- Key lesson tray -->
+                <rect x="36" y="400" width="808" height="36" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+                <text class="key-title" x="50" y="423">KEY LESSON FROM GRAPH:</text>
+                <text class="key-text" x="214" y="423">Peaks = Group 1 metals (Li, Na, K)   |   Troughs = Group 0 noble gases (Ne, Ar)</text>
+            </svg>
+            </div>
 
             <hr>
             <h3>3.7 Ionic Size and Trends in Ions</h3>
@@ -948,31 +1438,125 @@
             <h3>4.3 DIAGRAM: Periodicity of Melting and Boiling Points</h3>
             <p>The diagram below illustrates the variation of melting and boiling points across the first twenty elements, showing the prominent peak at Group 4 (Carbon).</p>
 
-<pre><code>======================================================================
-     DIAGRAM: MELTING AND BOILING POINTS VS ATOMIC NUMBER (Z = 1-20)
-======================================================================
+            <div class="diagram">
+            <svg viewBox="0 0 880 485" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Board-style graph of melting and boiling points versus atomic number for Z = 1 to 20, showing giant covalent peaks at Carbon and Silicon and noble gas minima">
+                <defs>
+                <linearGradient id="board-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
 
-  Temperature (°C)
-   5000 |                   C (Peak - Giant Covalent)
-        |                  /\
-   4000 |   Boiling       /  \
-        |   Point        /    \       Si
-   3000 |   Curve       /      \     /\
-        |              /        \   /  \
-   2000 |    Melting  /          \ /    \
-        |    Point   Be           \      \   Ca
-   1000 |    Curve  /              \      \ /
-        |          /                \      v
-      0 +--H--He--Li-----N--O--F--Ne--Na--Mg--P--S--Cl--Ar--K--+
-        0         5        10        15        20
-                      Atomic Number (Z)
+                <linearGradient id="bp-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ea580c" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#ea580c" stop-opacity="0.02" />
+                </linearGradient>
 
-  KEY LESSON:
-  - Maxima occur at Group 4 (Carbon/Silicon) due to giant covalent networks.
-  - Minima occur at Group 0/8 (Helium, Neon, Argon) due to weak van der Waals forces.
-======================================================================</code></pre>
+                <linearGradient id="mp-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0284c7" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.02" />
+                </linearGradient>
 
-  <hr>
+                <filter id="card-shadow" x="-10%" y="-10%" width="125%" height="130%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.15" />
+                </filter>
+
+                <style>
+                    .title-text { font: 700 13px system-ui, -apple-system, sans-serif; fill: #f8fafc; letter-spacing: 0.7px; }
+                    .axis-title { font: 700 13px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .tick-text { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+                    .pt-peak { font: 700 12px system-ui, -apple-system, sans-serif; fill: #9a3412; }
+                    .pt-label { font: 600 11px system-ui, -apple-system, sans-serif; fill: #334155; }
+                    .pt-noble { font: 700 10.5px system-ui, -apple-system, sans-serif; fill: #0369a1; }
+                    .legend-text { font: 600 12px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .key-title { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .key-text { font: 500 12px system-ui, -apple-system, sans-serif; fill: #334155; }
+                </style>
+                </defs>
+
+                <!-- Physical board frame -->
+                <rect x="12" y="12" width="856" height="461" rx="14" fill="url(#board-surface)" stroke="#64748b" stroke-width="2.5" />
+                <rect x="172" y="24" width="536" height="30" rx="6" fill="#0f172a" />
+                <text class="title-text" x="440" y="44" text-anchor="middle">DIAGRAM: MELTING AND BOILING POINTS VS ATOMIC NUMBER (Z = 1-20)</text>
+
+                <!-- Plot area card -->
+                <g filter="url(#card-shadow)">
+                <rect x="96" y="72" width="738" height="288" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+                </g>
+
+                <!-- Grid lines (Temp 0 to 5000 °C -> y=360 to y=96, 52.8px per 1000 °C) -->
+                <g stroke="#e2e8f0" stroke-width="1">
+                <line x1="96" y1="96" x2="834" y2="96" />
+                <line x1="96" y1="148.8" x2="834" y2="148.8" />
+                <line x1="96" y1="201.6" x2="834" y2="201.6" />
+                <line x1="96" y1="254.4" x2="834" y2="254.4" />
+                <line x1="96" y1="307.2" x2="834" y2="307.2" />
+                </g>
+
+                <!-- Axes -->
+                <line x1="96" y1="96" x2="96" y2="360" stroke="#0f172a" stroke-width="2" />
+                <line x1="96" y1="360" x2="834" y2="360" stroke="#0f172a" stroke-width="2" />
+
+                <!-- Y-axis labels -->
+                <text class="tick-text" x="88" y="100" text-anchor="end">5000</text>
+                <text class="tick-text" x="88" y="153" text-anchor="end">4000</text>
+                <text class="tick-text" x="88" y="206" text-anchor="end">3000</text>
+                <text class="tick-text" x="88" y="258" text-anchor="end">2000</text>
+                <text class="tick-text" x="88" y="311" text-anchor="end">1000</text>
+                <text class="tick-text" x="88" y="364" text-anchor="end">0</text>
+                <text class="axis-title" x="34" y="228" text-anchor="middle" transform="rotate(-90 34 228)">Temperature (°C)</text>
+
+                <!-- X-axis ticks (Z = 0 to 20 -> x=96 to x=816, 36px per Z) -->
+                <g class="tick-text" text-anchor="middle">
+                <text x="96" y="378">0</text>
+                <text x="276" y="378">5</text>
+                <text x="456" y="378">10</text>
+                <text x="636" y="378">15</text>
+                <text x="816" y="378">20</text>
+                </g>
+                <text class="axis-title" x="456" y="403" text-anchor="middle">Atomic Number (Z)</text>
+
+                <!-- Shaded areas -->
+                <path d="M 132 359 L 168 359 L 204 290 L 240 229 L 276 355 L 312 359 L 348 355 L 384 356 L 420 356 L 456 359 L 492 313 L 528 302 L 564 234 L 600 212 L 636 345 L 672 336 L 708 342 L 744 355 L 780 319 L 816 282 L 816 360 L 132 360 Z" fill="url(#bp-fill)" />
+                <path d="M 132 359 L 168 360 L 204 350 L 240 292 L 276 357 L 312 360 L 348 357 L 384 358 L 420 359 L 456 360 L 492 355 L 528 326 L 564 285 L 600 285 L 636 358 L 672 354 L 708 355 L 744 357 L 780 357 L 816 316 L 816 360 L 132 360 Z" fill="url(#mp-fill)" />
+
+                <!-- Boiling point curve -->
+                <polyline points="132,359 168,359 204,290 240,229 276,355 312,359 348,355 384,356 420,356 456,359 492,313 528,302 564,234 600,212 636,345 672,336 708,342 744,355 780,319 816,282" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linejoin="round" />
+
+                <!-- Melting point curve -->
+                <polyline points="132,359 168,360 204,350 240,292 276,357 312,360 348,357 384,358 420,359 456,360 492,355 528,326 564,285 600,285 636,358 672,354 708,355 744,357 780,357 816,316" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-linejoin="round" />
+
+                <!-- Key point markers & callouts -->
+                <circle cx="240" cy="229" r="5" fill="#ea580c" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-peak" x="248" y="214">C (Peak - Giant Covalent)</text>
+
+                <circle cx="240" cy="292" r="4.5" fill="#0284c7" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-label" x="216" y="286" text-anchor="end">Be</text>
+
+                <circle cx="600" cy="212" r="5" fill="#ea580c" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-peak" x="608" y="205">Si</text>
+
+                <circle cx="816" cy="316" r="4.5" fill="#0284c7" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-label" x="808" y="308" text-anchor="end">Ca</text>
+
+                <!-- Noble gas minima labels -->
+                <text class="pt-noble" x="168" y="346" text-anchor="middle">He</text>
+                <text class="pt-noble" x="456" y="346" text-anchor="middle">Ne</text>
+                <text class="pt-noble" x="744" y="346" text-anchor="middle">Ar</text>
+
+                <!-- Legend -->
+                <line x1="120" y1="114" x2="148" y2="114" stroke="#ea580c" stroke-width="3" />
+                <text class="legend-text" x="155" y="118">Boiling Point Curve</text>
+
+                <line x1="120" y1="136" x2="148" y2="136" stroke="#0284c7" stroke-width="3" />
+                <text class="legend-text" x="155" y="140">Melting Point Curve</text>
+
+                <!-- Key lesson tray -->
+                <rect x="36" y="420" width="808" height="40" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+                <text class="key-title" x="50" y="445">KEY LESSON:</text>
+                <text class="key-text" x="142" y="445">Maxima at Group 4 (C, Si) = giant covalent networks   |   Minima at Group 0/8 (He, Ne, Ar) = weak van der Waals forces</text>
+            </svg>
+            </div>
+            <hr>
             <h3>4.4 Electrical and Thermal Conductivities</h3>
             <p>Electrical and thermal conductivities reflect the ability of an element to transfer electric charge or heat energy.</p>
             <ul>
@@ -1018,34 +1602,143 @@
             <h3>4.7 DIAGRAM: First Ionization Energy vs Atomic Number</h3>
             <p>The diagram below demonstrates the periodic variation of first ionization energy for the first 20 elements, highlighting noble gas peaks, alkali metal troughs, and subshell anomalies.</p>
 
-<pre><code>======================================================================
-      DIAGRAM: FIRST IONIZATION ENERGY VS ATOMIC NUMBER (Z = 1-20)
-======================================================================
+            <div class="diagram">
+            <svg viewBox="0 0 880 510" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Board-style graph of first ionization energy in kJ per mol versus atomic number for Z = 1 to 20, showing noble gas peaks, alkali metal troughs, and Be to B and N to O dips">
+                <defs>
+                <linearGradient id="board-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
 
-  First Ionization Energy (kJ mol⁻¹)
-   2400 |       He
-        |      /
-   2000 |     /         Ne
-        |    /         /
-   1600 |   /         /   F
-        |  /         /   / \
-   1200 | H         /   N   \       Ar
-        |  \       /   / \   \     /
-    800 |   \     Be  C   O   \   Cl
-        |    \   / \ /         \ / \
-    400 |     \ /   B           P   \
-        |      Li              / \   Si
-        |                     Mg  S    \
-      0 +--Na----------------Al----------K--Ca--+
-        0  2   4   6   8  10 12 14 16 18 20
-                       Atomic Number (Z)
+                <linearGradient id="ie-area" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.02" />
+                </linearGradient>
 
-  KEY LESSON:
-  - Highest values: Noble Gases (He, Ne, Ar) due to stable octet/duplet configurations.
-  - Lowest values: Alkali Metals (Li, Na, K) due to large radii and single valence electron.
-  - Dips: Be -> B (s to p transition) and N -> O (p3 to p4 electron repulsion).
-======================================================================</code></pre>
+                <filter id="card-shadow" x="-10%" y="-10%" width="125%" height="130%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.15" />
+                </filter>
 
+                <style>
+                    .title-text { font: 700 13px system-ui, -apple-system, sans-serif; fill: #f8fafc; letter-spacing: 0.7px; }
+                    .axis-title { font: 700 13px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .tick-text { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+                    .pt-noble { font: 700 12px system-ui, -apple-system, sans-serif; fill: #6d28d9; }
+                    .pt-alkali { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #b45309; }
+                    .pt-dip { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #be123c; }
+                    .pt-label { font: 600 11px system-ui, -apple-system, sans-serif; fill: #334155; }
+                    .key-title { font: 700 12px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+                    .key-text { font: 500 11.8px system-ui, -apple-system, sans-serif; fill: #334155; }
+                </style>
+                </defs>
+
+                <!-- Framed board -->
+                <rect x="12" y="12" width="856" height="486" rx="14" fill="url(#board-surface)" stroke="#64748b" stroke-width="2.5" />
+                <rect x="166" y="24" width="548" height="30" rx="6" fill="#0f172a" />
+                <text class="title-text" x="440" y="44" text-anchor="middle">DIAGRAM: FIRST IONIZATION ENERGY VS ATOMIC NUMBER (Z = 1-20)</text>
+
+                <!-- Plot area card -->
+                <g filter="url(#card-shadow)">
+                <rect x="104" y="72" width="734" height="296" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+                </g>
+
+                <!-- Horizontal grid lines (0 to 2400 kJ/mol -> y=368 to y=92, 276px total, 46px per 400) -->
+                <g stroke="#e2e8f0" stroke-width="1">
+                <line x1="104" y1="92" x2="838" y2="92" />
+                <line x1="104" y1="138" x2="838" y2="138" />
+                <line x1="104" y1="184" x2="838" y2="184" />
+                <line x1="104" y1="230" x2="838" y2="230" />
+                <line x1="104" y1="276" x2="838" y2="276" />
+                <line x1="104" y1="322" x2="838" y2="322" />
+                </g>
+
+                <!-- Axes -->
+                <line x1="104" y1="92" x2="104" y2="368" stroke="#0f172a" stroke-width="2" />
+                <line x1="104" y1="368" x2="838" y2="368" stroke="#0f172a" stroke-width="2" />
+
+                <!-- Y-axis labels -->
+                <text class="tick-text" x="96" y="96" text-anchor="end">2400</text>
+                <text class="tick-text" x="96" y="142" text-anchor="end">2000</text>
+                <text class="tick-text" x="96" y="188" text-anchor="end">1600</text>
+                <text class="tick-text" x="96" y="234" text-anchor="end">1200</text>
+                <text class="tick-text" x="96" y="280" text-anchor="end">800</text>
+                <text class="tick-text" x="96" y="326" text-anchor="end">400</text>
+                <text class="tick-text" x="96" y="372" text-anchor="end">0</text>
+                <text class="axis-title" x="32" y="230" text-anchor="middle" transform="rotate(-90 32 230)">First Ionization Energy (kJ mol⁻¹)</text>
+
+                <!-- X-axis ticks (Z = 0 to 20 -> x=104 to x=824, 36px per Z) -->
+                <g class="tick-text" text-anchor="middle">
+                <text x="104" y="386">0</text>
+                <text x="176" y="386">2</text>
+                <text x="248" y="386">4</text>
+                <text x="320" y="386">6</text>
+                <text x="392" y="386">8</text>
+                <text x="464" y="386">10</text>
+                <text x="536" y="386">12</text>
+                <text x="608" y="386">14</text>
+                <text x="680" y="386">16</text>
+                <text x="752" y="386">18</text>
+                <text x="824" y="386">20</text>
+                </g>
+                <text class="axis-title" x="464" y="410" text-anchor="middle">Atomic Number (Z)</text>
+
+                <!-- Shaded area under curve -->
+                <path d="M 140 212 L 176 85 L 212 306 L 248 261 L 284 273 L 320 238 L 356 201 L 392 212 L 428 168 L 464 120 L 500 309 L 536 280 L 572 299 L 608 274 L 644 249 L 680 249 L 716 187 L 752 187 L 788 318 L 824 298 L 824 368 L 140 368 Z" fill="url(#ie-area)" />
+
+                <!-- Ionization energy curve -->
+                <polyline points="140,212 176,85 212,306 248,261 284,273 320,238 356,201 392,212 428,168 464,120 500,309 536,280 572,299 608,274 644,249 680,249 716,187 752,187 788,318 824,298" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+
+                <!-- Highlighted markers & labels -->
+                <!-- Noble gases -->
+                <circle cx="176" cy="85" r="5" fill="#7c3aed" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-noble" x="176" y="76" text-anchor="middle">He</text>
+
+                <circle cx="464" cy="120" r="5" fill="#7c3aed" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-noble" x="464" y="110" text-anchor="middle">Ne</text>
+
+                <circle cx="752" cy="187" r="5" fill="#7c3aed" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-noble" x="752" y="177" text-anchor="middle">Ar</text>
+
+                <!-- Alkali metals -->
+                <circle cx="212" cy="306" r="5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-alkali" x="212" y="325" text-anchor="middle">Li</text>
+
+                <circle cx="500" cy="309" r="5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-alkali" x="500" y="328" text-anchor="middle">Na</text>
+
+                <circle cx="788" cy="318" r="5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2" />
+                <text class="pt-alkali" x="788" y="338" text-anchor="middle">K</text>
+
+                <!-- Dips: Be -> B and N -> O -->
+                <circle cx="248" cy="261" r="4.2" fill="#e11d48" />
+                <text class="pt-dip" x="248" y="250" text-anchor="middle">Be</text>
+                <circle cx="284" cy="273" r="4.2" fill="#e11d48" />
+                <text class="pt-dip" x="284" y="292" text-anchor="middle">B</text>
+
+                <circle cx="356" cy="201" r="4.2" fill="#e11d48" />
+                <text class="pt-dip" x="356" y="190" text-anchor="middle">N</text>
+                <circle cx="392" cy="212" r="4.2" fill="#e11d48" />
+                <text class="pt-dip" x="396" y="230" text-anchor="start">O</text>
+
+                <!-- Secondary labels -->
+                <text class="pt-label" x="132" y="206" text-anchor="end">H</text>
+                <text class="pt-label" x="320" y="228" text-anchor="middle">C</text>
+                <text class="pt-label" x="428" y="158" text-anchor="middle">F</text>
+                <text class="pt-label" x="536" y="270" text-anchor="middle">Mg</text>
+                <text class="pt-label" x="572" y="317" text-anchor="middle">Al</text>
+                <text class="pt-label" x="608" y="264" text-anchor="middle">Si</text>
+                <text class="pt-label" x="644" y="239" text-anchor="middle">P</text>
+                <text class="pt-label" x="680" y="267" text-anchor="middle">S</text>
+                <text class="pt-label" x="716" y="177" text-anchor="middle">Cl</text>
+                <text class="pt-label" x="824" y="288" text-anchor="middle">Ca</text>
+
+                <!-- Key lesson tray -->
+                <rect x="32" y="424" width="816" height="62" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+                <text class="key-title" x="48" y="445">KEY LESSON:</text>
+                <text class="key-text" x="48" y="463">• Highest values: Noble Gases (He, Ne, Ar) — stable octet/duplet configurations   • Lowest values: Alkali Metals (Li, Na, K) — large radii &amp; single valence electron</text>
+                <text class="key-text" x="48" y="479">• Dips: Be → B (s to p transition) and N → O (p³ to p⁴ electron repulsion)</text>
+            </svg>
+            </div>
             <hr>
             <h3>4.8 Electron Affinity</h3>
             <p><strong>Electron Affinity</strong> is the energy released when a neutral gaseous atom gains an electron to form a negative gaseous ion:</p>

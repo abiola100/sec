@@ -188,29 +188,135 @@
 
             <p>Below is a diagram showing the relationship between Matter and its fundamental particles:</p>
 
-<pre>
+          <div class="diagram" style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+            <figure style="width: 100%; max-width: 100%; margin: 0; box-sizing: border-box;">
+              <svg viewBox="0 0 960 560" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; max-width: 100%; height: auto; box-sizing: border-box;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matter classification diagram showing Matter splitting into Atoms, Molecules, and Ions, with Molecules splitting into Elements and Compounds, and Ions splitting into Cations and Anions">
+                <defs>
+                  <linearGradient id="matterGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1e293b" />
+                    <stop offset="100%" stop-color="#0f172a" />
+                  </linearGradient>
+                  <linearGradient id="atomGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#eff6ff" />
+                    <stop offset="100%" stop-color="#dbeafe" />
+                  </linearGradient>
+                  <linearGradient id="molGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ecfdf5" />
+                    <stop offset="100%" stop-color="#d1fae5" />
+                  </linearGradient>
+                  <linearGradient id="ionGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fef3c7" />
+                    <stop offset="100%" stop-color="#fde68a" />
+                  </linearGradient>
+                  <linearGradient id="catGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fff7ed" />
+                    <stop offset="100%" stop-color="#ffedd5" />
+                  </linearGradient>
+                  <linearGradient id="anGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fdf2f8" />
+                    <stop offset="100%" stop-color="#fce7f3" />
+                  </linearGradient>
+                  <filter id="cardShadow" x="-8%" y="-8%" width="118%" height="125%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14" />
+                  </filter>
+                  <marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                  </marker>
+                </defs>
 
-===================================================================
-                       MATTER
-       (Anything that has mass and occupies space)
-                           |
-       +-------------------+-------------------+
-       |                   |                   |
-       v                   v                   v
-    ATOMS              MOLECULES             IONS
- (Single Units)     (Atoms Joined)     (Charged Particles)
-   e.g., Na, Fe       e.g., H2O, O2       e.g., Na+, Cl-
-                           |                   |
-               +-----------+-----------+       +-------+-------+
-               |                       |       |               |
-               v                       v       v               v
-           ELEMENTS                COMPOUNDS CATIONS        ANIONS
-        (Same Atoms)           (Diff. Atoms) (Positive)   (Negative)
-        e.g., O2, N2            e.g., HCl     e.g., Na+    e.g., Cl-
-===================================================================
+                
+                <rect x="14" y="14" width="932" height="532" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
 
-</pre>
+                
+                <g filter="url(#cardShadow)" transform="translate(260, 34)">
+                  <rect x="0" y="0" width="440" height="84" rx="12" fill="url(#matterGrad)" stroke="#0f172a" stroke-width="2.2" />
+                  
+                  <circle cx="48" cy="42" r="22" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.85" />
+                  <ellipse cx="48" cy="42" rx="22" ry="9" fill="none" stroke="#38bdf8" stroke-width="1.4" transform="rotate(35 48 42)" />
+                  <circle cx="48" cy="42" r="5" fill="#fbbf24" />
+                  <text x="256" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc" letter-spacing="1.5">MATTER</text>
+                  <text x="256" y="62" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#cbd5e1">(Anything that has mass and occupies space)</text>
+                </g>
 
+                
+                <path d="M 480 118 L 480 156 M 176 156 L 784 156 M 176 156 L 176 184 M 480 156 L 480 184 M 784 156 L 784 184" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#flowArrow)" />
+
+                
+                <g filter="url(#cardShadow)" transform="translate(56, 192)">
+                  <rect x="0" y="0" width="240" height="106" rx="12" fill="url(#atomGrad)" stroke="#2563eb" stroke-width="2" />
+                  <circle cx="38" cy="36" r="14" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                  <circle cx="38" cy="36" r="4" fill="#1e3a8a" />
+                  <text x="142" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#1e3a8a">ATOMS</text>
+                  <text x="120" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e40af">(Single Units)</text>
+                  <text x="120" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">e.g., Na, Fe</text>
+                </g>
+
+                
+                <g filter="url(#cardShadow)" transform="translate(360, 192)">
+                  <rect x="0" y="0" width="240" height="106" rx="12" fill="url(#molGrad)" stroke="#059669" stroke-width="2" />
+                  <circle cx="34" cy="34" r="10" fill="#34d399" stroke="#047857" stroke-width="1.4" />
+                  <circle cx="54" cy="40" r="8" fill="#6ee7b7" stroke="#047857" stroke-width="1.4" />
+                  <line x1="42" y1="36" x2="47" y2="38" stroke="#047857" stroke-width="2" />
+                  <text x="144" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#065f46">MOLECULES</text>
+                  <text x="120" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#047857">(Atoms Joined)</text>
+                  <text x="120" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">e.g., H2O, O2</text>
+                </g>
+
+                
+                <g filter="url(#cardShadow)" transform="translate(664, 192)">
+                  <rect x="0" y="0" width="240" height="106" rx="12" fill="url(#ionGrad)" stroke="#d97706" stroke-width="2" />
+                  <circle cx="42" cy="35" r="13" fill="#fbbf24" stroke="#b45309" stroke-width="1.5" />
+                  <text x="42" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#78350f">±</text>
+                  <text x="144" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#78350f">IONS</text>
+                  <text x="120" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#92400e">(Charged Particles)</text>
+                  <text x="120" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">e.g., Na+, Cl-</text>
+                </g>
+
+                
+                <path d="M 480 298 L 480 344 M 330 344 L 630 344 M 330 344 L 330 376 M 630 344 L 630 376" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#flowArrow)" />
+
+                
+                <path d="M 784 298 L 784 344 M 714 344 L 854 344 M 714 344 L 714 376 M 854 344 L 854 376" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#flowArrow)" />
+
+                
+                <g filter="url(#cardShadow)" transform="translate(226, 384)">
+                  <rect x="0" y="0" width="208" height="114" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2" />
+                  <rect x="0" y="0" width="208" height="32" rx="10" fill="#ccfbf1" />
+                  <text x="104" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#115e59">ELEMENTS</text>
+                  <text x="104" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#0f766e">(Same Atoms)</text>
+                  <text x="104" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">e.g., O2, N2</text>
+                </g>
+
+                
+                <g filter="url(#cardShadow)" transform="translate(526, 384)">
+                  <rect x="0" y="0" width="208" height="114" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+                  <rect x="0" y="0" width="208" height="32" rx="10" fill="#e0f2fe" />
+                  <text x="104" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#075985">COMPOUNDS</text>
+                  <text x="104" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#0369a1">(Diff. Atoms)</text>
+                  <text x="104" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">e.g., HCl</text>
+                </g>
+
+                
+                <g filter="url(#cardShadow)" transform="translate(652, 384)">
+                  <rect x="0" y="0" width="124" height="114" rx="12" fill="url(#catGrad)" stroke="#ea580c" stroke-width="2" />
+                  <text x="62" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#9a3412">CATIONS</text>
+                  <text x="62" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#c2410c">(Positive)</text>
+                  <text x="62" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">e.g., Na+</text>
+                </g>
+
+                
+                <g filter="url(#cardShadow)" transform="translate(792, 384)">
+                  <rect x="0" y="0" width="124" height="114" rx="12" fill="url(#anGrad)" stroke="#db2777" stroke-width="2" />
+                  <text x="62" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#9d174d">ANIONS</text>
+                  <text x="62" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#be185d">(Negative)</text>
+                  <text x="62" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">e.g., Cl-</text>
+                </g>
+              </svg>
+              <p style="margin-top: 6px; font-size: 0.9rem;">
+                <strong>Matter</strong> branches into <strong>Atoms</strong>, <strong>Molecules</strong> (further divided into <strong>Elements</strong> and <strong>Compounds</strong>), and <strong>Ions</strong> (<strong>Cations</strong> and <strong>Anions</strong>).
+              </p>
+            </figure>
+          </div>
             <div style="background-color: white;">
                 
             <hr>
