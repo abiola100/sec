@@ -1239,6 +1239,16 @@ footer{
     font-family: 'Brush Script MT',cursive;
  }
 
+ .google-auto-placed,
+ins.adsbygoogle,
+ins.adsbygoogle iframe {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
 @media (max-width: 820px){
 
     .quiz-Class{
